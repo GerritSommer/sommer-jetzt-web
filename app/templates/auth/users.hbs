@@ -1,0 +1,11 @@
+{{page-title "Users"}}
+
+<h2>List all users</h2>
+
+<ul>
+  {{#each @model as |user|}}
+    <li>{{user.name}}</li>
+  {{/each}}
+</ul>
+
+{{outlet}}
