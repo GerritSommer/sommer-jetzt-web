@@ -1,7 +1,14 @@
 {{page-title "EmberUi"}}
 
-{{! The following component displays Ember's default welcome message. }}
-<WelcomePage />
-{{! Feel free to remove this! }}
-
+<div>
+  {{#if this.session.isAuthenticated}}
+    Welcome: <b>{{this.current.user.name}}</b> <br>
+    <button type="button" {{on "click" this.invalidateSession}}>Sign out</button>
+  {{else}}
+    You are logged out:
+    <LinkTo @route="login.index">
+      Sign in
+    </LinkTo>
+  {{/if}}
+</div>
 {{outlet}}

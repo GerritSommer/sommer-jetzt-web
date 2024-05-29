@@ -6,4 +6,10 @@ export default class Router extends EmberRouter {
   rootURL = config.rootURL;
 }
 
-Router.map(function () {});
+Router.map(function () {
+  this.route('auth', function () {
+    this.route('index', { path: '' }, function () {})
+  });
+
+  this.route('login', function() {});
+});
