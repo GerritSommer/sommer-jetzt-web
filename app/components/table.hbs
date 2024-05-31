@@ -1,0 +1,17 @@
+<table
+  class="min-w-full divide-y divide-gray-200 dark:divide-neutral-700 rounded-lg shadow-md bg-white"
+>
+  {{#if (has-block "header")}}
+    <thead>
+      {{yield to="header"}}
+    </thead>
+  {{/if}}
+  {{#if (has-block "body")}}
+    <tbody class="divide-y divide-gray-200 dark:divide-neutral-700">
+      {{yield to="body"}}
+    </tbody>
+  {{/if}}
+  {{#if (has-block "footer")}}
+    {{yield to="footer"}}
+  {{/if}}
+</table>

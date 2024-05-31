@@ -10,7 +10,10 @@ Router.map(function () {
   this.route('auth', function () {
     this.route('index', { path: '' }, function () {});
     this.route('users', function () {
-      this.route('user');
+      this.route('user', { path: '/:user_id' }, function () {
+        this.route('edit');
+      });
+      this.route('new');
     });
   });
 

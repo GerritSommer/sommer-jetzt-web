@@ -1,44 +1,54 @@
 {{page-title "Users"}}
-{{outlet}}
-<Layout::Main>
-  <Typography::H2>
-    Users
-  </Typography::H2>
-  <table
-    class="min-w-full divide-y divide-gray-200 dark:divide-neutral-700 rounded-lg shadow-md bg-white"
-  >
-    <thead>
-      <tr>
-        <th
-          scope="col"
-          class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase dark:text-neutral-500 bg-slate-50 rounded-tl-lg"
-        >
-          ID
-        </th>
-        <th
-          scope="col"
-          class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase dark:text-neutral-500 bg-slate-50 rounded-tr-lg"
-        >
-          Name
-        </th>
-      </tr>
-    </thead>
-    <tbody class="divide-y divide-gray-200 dark:divide-neutral-700">
-      {{#each @model as |user|}}
+<div class="flex items-stretch flex-1">
+  <Layout::Main class="flex-1">
+    <Typography::H2>
+      Users
+    </Typography::H2>
+    <Table>
+      <:header>
         <tr>
-          <td
-            class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800 dark:text-neutral-200"
-          >
-            #
-            {{user.id}}
-          </td>
-          <td
-            class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-neutral-200"
-          >
-            {{user.name}}
-          </td>
+          <Table::Header::Th>
+            Name
+          </Table::Header::Th>
+          <Table::Header::Th>
+            Role
+          </Table::Header::Th>
+          <Table::Header::Th>
+            Created
+          </Table::Header::Th>
+          <Table::Header::Th>
+            Last updated
+          </Table::Header::Th>
         </tr>
-      {{/each}}
-    </tbody>
-  </table>
-</Layout::Main>
+      </:header>
+      <:body>
+        {{#each @model as |user|}}
+          <tr>
+            <Table::Body::Td scope="row" class="font-medium">
+              <LinkTo
+                @route="auth.users.user"
+                @model={{user}}
+                class="text-blue-600"
+              >
+                <span class="text-sm">
+                  {{concat "#" user.id}}
+                </span>
+                {{user.name}}
+              </LinkTo>
+            </Table::Body::Td>
+            <Table::Body::Td>
+              {{user.role}}
+            </Table::Body::Td>
+            <Table::Body::Td>
+              {{this.formatDate user.createdAt}}
+            </Table::Body::Td>
+            <Table::Body::Td>
+              {{this.formatDate user.updatedAt}}
+            </Table::Body::Td>
+          </tr>
+        {{/each}}
+      </:body>
+    </Table>
+  </Layout::Main>
+  {{outlet}}
+</div>
