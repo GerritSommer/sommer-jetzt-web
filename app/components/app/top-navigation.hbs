@@ -1,0 +1,19 @@
+<header class="w-full">
+  <nav
+    aria-label="settings navigation"
+    class="mt-2 mb-1 flex items-center px-8"
+  >
+    <h1 class="flex items-center">
+      <LinkTo @route="application">
+        {{svg-jar "sun" width="2em" height="2em" color="#FFC300"}}
+        <span class="sr-only">
+          Root page
+        </span>
+      </LinkTo>
+    </h1>
+    <App::TopNavigation::Right />
+  </nav>
+  <nav aria-label="site navigation">
+    <App::TopNavigation::Tabs />
+  </nav>
+</header>

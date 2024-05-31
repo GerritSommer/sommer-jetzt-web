@@ -1,33 +1,7 @@
 {{page-title "EmberUi"}}
 
-<nav>
-  <ul>
-    {{#if this.session.isAuthenticated}}
-      <li>
-        Welcome:
-        <b>
-          {{this.current.user.name}}
-        </b>
-      </li>
-      <li>
-        <button type="button" {{on "click" this.invalidateSession}}>
-          Sign out
-        </button>
-      </li>
-      <li>
-        <LinkTo @route="auth.users">
-          Users
-        </LinkTo>
-      </li>
-    {{else}}
-      <li>
-        You are logged out:
-        <LinkTo @route="login.index">
-          Sign in
-        </LinkTo>
-      </li>
-    {{/if}}
-  </ul>
+<App::TopNavigation />
 
-</nav>
 {{outlet}}
+
+<BasicDropdownWormhole />

@@ -1,0 +1,59 @@
+<ul class="flex gap-2 ml-auto">
+  <li>
+    <Dropdown>
+      <:trigger as |dropdown|>
+        <dropdown.Trigger>
+          <button type="button" class="text-3xl text-gray-600">
+            {{svg-jar "user-circle"}}
+            <span class="sr-only">
+              User settings
+            </span>
+          </button>
+        </dropdown.Trigger>
+      </:trigger>
+      <:content as |dropdown|>
+        <dropdown.Content
+          class="bg-white border border-gray-200 rounded shadow-sm min-w-48"
+        >
+          <ul>
+            {{#if this.session.isAuthenticated}}
+              <li class="p-2 border-b border-gray-200">
+                <p>
+                  <span class="text-xs text-gray-600">
+                    Welcome
+                  </span>
+                  <br />
+                  <span>
+                    {{this.current.user.name}}
+                  </span>
+                </p>
+              </li>
+              <li class="p-2">
+                <button
+                  type="button"
+                  class="flex gap-1 items-center w-full"
+                  {{on "click" this.invalidateSession}}
+                >
+                  Sign out
+                  <span class="inline-block">
+                    {{svg-jar "sign-out"}}
+                  </span>
+                </button>
+              </li>
+            {{else}}
+              <li>
+                You are logged out:
+                <LinkTo @route="login.index">
+                  <span>
+                    {{svg-jar "sign-in"}}
+                  </span>
+                  Sign in
+                </LinkTo>
+              </li>
+            {{/if}}
+          </ul>
+        </dropdown.Content>
+      </:content>
+    </Dropdown>
+  </li>
+</ul>

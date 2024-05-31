@@ -1,11 +1,44 @@
 {{page-title "Users"}}
-
-<h2>List all users</h2>
-
-<ul>
-  {{#each @model as |user|}}
-    <li>{{user.name}}</li>
-  {{/each}}
-</ul>
-
 {{outlet}}
+<Layout::Main>
+  <Typography::H2>
+    Users
+  </Typography::H2>
+  <table
+    class="min-w-full divide-y divide-gray-200 dark:divide-neutral-700 rounded-lg shadow-md bg-white"
+  >
+    <thead>
+      <tr>
+        <th
+          scope="col"
+          class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase dark:text-neutral-500 bg-slate-50 rounded-tl-lg"
+        >
+          ID
+        </th>
+        <th
+          scope="col"
+          class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase dark:text-neutral-500 bg-slate-50 rounded-tr-lg"
+        >
+          Name
+        </th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-200 dark:divide-neutral-700">
+      {{#each @model as |user|}}
+        <tr>
+          <td
+            class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800 dark:text-neutral-200"
+          >
+            #
+            {{user.id}}
+          </td>
+          <td
+            class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-neutral-200"
+          >
+            {{user.name}}
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</Layout::Main>

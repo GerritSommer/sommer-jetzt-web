@@ -1,0 +1,23 @@
+<ul class="flex gap-3 border-b border-b-gray-100 px-8">
+  <li class="-mb-px">
+    <LinkTo
+      @route="index"
+      @activeClass="border-b border-b-gray-800 pb-2"
+      @current-when="index"
+      class="inline-block"
+    >
+      Home
+    </LinkTo>
+  </li>
+  {{#if this.session.isAuthenticated}}
+    <li class="-mb-px">
+      <LinkTo
+        @route="auth.users"
+        @activeClass="border-b border-b-gray-800 pb-2"
+        class="inline-block"
+      >
+        Users
+      </LinkTo>
+    </li>
+  {{/if}}
+</ul>

@@ -1,0 +1,24 @@
+<div class="flex">
+  <BasicDropdown @horizontalPosition="auto-right" as |dropdown|>
+    {{#if (has-block "trigger")}}
+      {{yield dropdown to="trigger"}}
+    {{else}}
+      <dropdown.Trigger class="trigger-bootstrap-feel">
+        {{@label}}
+        legacy
+        <span class="caret"></span>
+      </dropdown.Trigger>
+    {{/if}}
+    {{#if (has-block "content")}}
+      {{yield dropdown to="content"}}
+    {{else}}
+      <dropdown.Content class="content-bootstrap-feel">
+        {{#each @options as |option|}}
+          <p>
+            I look like bootstrap, right?
+          </p>
+        {{/each}}
+      </dropdown.Content>
+    {{/if}}
+  </BasicDropdown>
+</div>
