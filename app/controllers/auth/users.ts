@@ -1,6 +1,13 @@
 import Controller from '@ember/controller';
+import { tracked } from '@glimmer/tracking';
 
 export default class AuthUsersController extends Controller {
+  queryParams = ['number', 'size'];
+
+  @tracked number = 1;
+  @tracked size = null;
+  @tracked meta = {};
+
   formatDate = (date?: Date) => {
     return date
       ? new Intl.DateTimeFormat(undefined, {

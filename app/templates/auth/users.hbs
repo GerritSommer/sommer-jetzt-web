@@ -22,7 +22,7 @@
         </tr>
       </:header>
       <:body>
-        {{#each @model as |user|}}
+        {{#each this.model as |user|}}
           <tr>
             <Table::Body::Td scope="row" class="font-medium">
               <LinkTo
@@ -49,6 +49,7 @@
         {{/each}}
       </:body>
     </Table>
+    <Table::Pagination @meta={{this.meta}} />
   </Layout::Main>
   {{outlet}}
 </div>

@@ -1,0 +1,67 @@
+{{! Showing 1 to 10 of 97 results }}
+<div class="flex items-center gap-4 mx-2">
+  <span class="text-sm text-gray-600">
+    {{this.indexOfFirstItem}}
+    -
+    {{this.indexOfLastItem}}
+    of
+    {{this.totalItems}}
+    items
+  </span>
+  <label>
+    Size:
+    <input
+      type="number"
+      value={{this.size}}
+      class="p-2 border"
+      {{on "change" this.changeSize}}
+    />
+  </label>
+  <nav
+    role="navigation"
+    aria-label="Pagination Navigation"
+    class="flex my-1 ml-auto"
+  >
+    <ul class="flex gap-1">
+      <li>
+        <LinkTo
+          @query={{hash number=this.previousPage}}
+          disabled={{not this.hasPreviousPage}}
+          class="relative inline-flex items-center rounded-l-md px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0"
+        >
+          <span class="sr-only">
+            Previous
+          </span>
+          prev
+        </LinkTo>
+      </li>
+      {{#each this.pagesCount as |page|}}
+        <li>
+          {{#let (eq page this.currentPage) as |isCurrentPage|}}
+            <LinkTo
+              @query={{hash number=page}}
+              aria-label="Go to page {{page}}"
+              class="block border rounded p-2"
+              @activeClass="border-blue-600"
+              aria-current={{if isCurrentPage "true" "false"}}
+            >
+              {{page}}
+            </LinkTo>
+          {{/let}}
+        </li>
+      {{/each}}
+      <li>
+        <LinkTo
+          @query={{hash number=this.nextPage}}
+          disabled={{not this.hasNextPage}}
+          class="relative inline-flex items-center rounded-r-md px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0"
+        >
+          <span class="sr-only">
+            next
+          </span>
+          next
+        </LinkTo>
+      </li>
+    </ul>
+  </nav>
+</div>

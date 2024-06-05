@@ -1,5 +1,5 @@
 <table
-  class="min-w-full divide-y divide-gray-200 dark:divide-neutral-700 rounded-lg shadow-md bg-white"
+  class="min-w-full divide-y divide-gray-200 rounded-lg shadow-md bg-white"
 >
   {{#if (has-block "header")}}
     <thead>
@@ -7,7 +7,7 @@
     </thead>
   {{/if}}
   {{#if (has-block "body")}}
-    <tbody class="divide-y divide-gray-200 dark:divide-neutral-700">
+    <tbody class="divide-y divide-gray-200">
       {{yield to="body"}}
     </tbody>
   {{/if}}
