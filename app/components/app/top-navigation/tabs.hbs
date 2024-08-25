@@ -1,20 +1,12 @@
-<ul class="flex gap-3 border-b border-b-gray-100 px-8">
-  <li class="-mb-px">
-    <LinkTo
-      @route="index"
-      @activeClass="border-b border-b-gray-800 pb-2"
-      @current-when="index"
-      class="inline-block"
-    >
-      Home
-    </LinkTo>
-  </li>
+<ul
+  class="flex gap-3 border-b px-10 bg-slate-50 py-2 text-sm border-t border-slate-300"
+>
   {{#if this.session.isAuthenticated}}
     <li class="-mb-px">
       <LinkTo
         @route="auth.users"
-        @activeClass="border-b border-b-gray-800 pb-2"
-        class="inline-block"
+        class="inline-block text-slate-600 font-bold"
+        {{! @activeClass="border-b border-b-gray-800" }}
       >
         Users
       </LinkTo>

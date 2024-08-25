@@ -1,19 +1,30 @@
 <header class="w-full">
   <nav
     aria-label="settings navigation"
-    class="mt-2 mb-1 flex items-center px-8"
+    class="mt-3 mb-2 flex items-center px-8"
   >
     <h1 class="flex items-center">
-      <LinkTo @route="application">
-        {{svg-jar "sun" width="2em" height="2em" color="#FFC300"}}
-        <span class="sr-only">
-          Root page
+      <LinkTo @route="application" class="flex items-center gap-3">
+        {{svg-jar "sun" width="2em" height="2em" color="#000"}}
+        <span class="flex text-xl font-bold">
+          sommer
+          <small>
+            .jetzt
+          </small>
         </span>
       </LinkTo>
     </h1>
+    <ul class="ml-6 flex gap-2">
+      <li>
+        <LinkTo
+          @route="auth"
+          class="py-1 px-2 rounded"
+          @activeClass="bg-slate-100"
+        >
+          Admin
+        </LinkTo>
+      </li>
+    </ul>
     <App::TopNavigation::Right />
-  </nav>
-  <nav aria-label="site navigation">
-    <App::TopNavigation::Tabs />
   </nav>
 </header>

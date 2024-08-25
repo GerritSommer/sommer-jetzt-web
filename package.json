@@ -37,6 +37,7 @@
     "@glimmer/tracking": "^1.1.2",
     "@glint/environment-ember-loose": "^1.2.1",
     "@glint/template": "^1.2.1",
+    "@tailwindcss/forms": "^0.5.7",
     "@tsconfig/ember": "^3.0.2",
     "@types/ember": "^4.0.8",
     "@types/ember__application": "^4.0.9",

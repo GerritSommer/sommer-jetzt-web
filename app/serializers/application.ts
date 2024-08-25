@@ -8,6 +8,11 @@ import type { ModelSchema } from 'ember-data';
 type UnknownObject = Record<string, any>;
 
 export default class ApplicationSerializer extends JSONAPISerializer {
+  attrs = {
+    updatedAt: { serialize: false },
+    createdAt: { serialize: false },
+  };
+
   normalizeArrayResponse(
     store: Store,
     primaryModelClass: ModelSchema<string | number>,
@@ -25,7 +30,6 @@ export default class ApplicationSerializer extends JSONAPISerializer {
 
     if ('meta' in normalizedDocument && normalizedDocument['meta']) {
       normalizedDocument['meta'] = camelizeKeys(normalizedDocument['meta']);
-      console.log(normalizedDocument['meta']);
     }
 
     return normalizedDocument;

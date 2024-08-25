@@ -1,10 +1,11 @@
-<ul class="flex gap-2 ml-auto">
+<ul class="flex gap-4 ml-auto items-center">
+  <li></li>
   <li>
     <Dropdown>
       <:trigger as |dropdown|>
         <dropdown.Trigger>
           <button type="button" class="text-3xl text-gray-600">
-            {{svg-jar "user-circle"}}
+            {{svg-jar "user-circle" class="text-black" stroke-width="12"}}
             <span class="sr-only">
               User settings
             </span>
@@ -13,22 +14,30 @@
       </:trigger>
       <:content as |dropdown|>
         <dropdown.Content
-          class="bg-white border border-gray-200 rounded shadow-sm min-w-48"
+          class="border border-gray-200 shadow flex cursor-default select-none items-center rounded px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
         >
           <ul>
             {{#if this.session.isAuthenticated}}
-              <li class="p-2 border-b border-gray-200">
+              <li
+                class="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+              >
                 <p>
                   <span class="text-xs text-gray-600">
                     Welcome
                   </span>
                   <br />
-                  <span>
+                  <LinkTo
+                    @route="auth.users.user"
+                    @model={{this.current.user}}
+                    class="text-blue-700"
+                  >
                     {{this.current.user.name}}
-                  </span>
+                  </LinkTo>
                 </p>
               </li>
-              <li class="p-2">
+              <li
+                class="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+              >
                 <button
                   type="button"
                   class="flex gap-1 items-center w-full"
@@ -41,7 +50,9 @@
                 </button>
               </li>
             {{else}}
-              <li>
+              <li
+                class="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+              >
                 You are logged out:
                 <LinkTo @route="login.index">
                   <span>

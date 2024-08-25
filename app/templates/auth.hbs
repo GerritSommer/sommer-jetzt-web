@@ -1,2 +1,14 @@
 {{page-title "Auth"}}
+<ul class="flex gap-3 px-10 py-2 text-sm">
+  <li class="-mb-px">
+    <LinkTo
+      @route="auth.users"
+      class="inline-block"
+      @activeClass="font-bold"
+      {{! @activeClass="border-b border-b-gray-800" }}
+    >
+      Users
+    </LinkTo>
+  </li>
+</ul>
 {{outlet}}

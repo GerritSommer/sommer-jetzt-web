@@ -1,6 +1,7 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import type StoreService from '../../../services/store';
+import type { ModelFrom } from '../../../helpers/types/model-from';
 
 export default class AuthUsersUserRoute extends Route {
   @service declare store: StoreService;
@@ -10,3 +11,5 @@ export default class AuthUsersUserRoute extends Route {
     return cachedUser || this.store.findRecord('user', params.user_id);
   }
 }
+
+export type UserRouteModel = ModelFrom<AuthUsersUserRoute>;

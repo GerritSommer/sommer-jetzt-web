@@ -2,8 +2,7 @@
 // eslint-disable-next-line ember/use-ember-data-rfc-395-imports
 import EmberStoreService from 'ember-data/store';
 
-export default class StoreService extends EmberStoreService {
-}
+export default class StoreService extends EmberStoreService {}
 
 // Don't remove this declaration
 declare module '@ember/service' {

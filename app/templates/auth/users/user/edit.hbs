@@ -1,2 +1,53 @@
 {{page-title "Edit"}}
-{{outlet}}
+<form {{on "submit" this.submit}}>
+  <div class="flex items-center mb-4">
+    <LinkTo @route="auth.users.user" class="text-blue-700 underline">
+      Cancel
+    </LinkTo>
+    <div class="ml-auto">
+      <button type="submit" class="text-blue-700 font-semibold underline">
+        Save
+      </button>
+    </div>
+  </div>
+  <Typography::H2>
+    Edit user
+  </Typography::H2>
+  <label class="mb-8">
+    Name
+    <input type="text" name="name" value={{this.model.name}} class="block" />
+  </label>
+  <fieldset class="mb-4">
+    <legend>
+      Role
+    </legend>
+    <input
+      id="admin-role"
+      type="radio"
+      value="admin"
+      checked={{eq this.model.role "admin"}}
+      name="role"
+      disabled={{or
+        (eq this.model.role "admin")
+        (eq this.model.id this.current.user.id)
+      }}
+    />
+    <label for="admin-role">
+      Admin
+    </label>
+    <input
+      id="guest-role"
+      type="radio"
+      value="guest"
+      checked={{eq this.model.role "guest"}}
+      name="role"
+      disabled={{or
+        (eq this.model.role "admin")
+        (eq this.model.id this.current.user.id)
+      }}
+    />
+    <label for="guest-role">
+      Guest
+    </label>
+  </fieldset>
+</form>
