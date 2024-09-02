@@ -9,6 +9,7 @@
       "ember-ui/tests/*": ["tests/*"],
       "ember-ui/*": ["app/*"],
       "*": ["types/*"]
-    }
+    },
+    "target": "ES2022"
   }
 }

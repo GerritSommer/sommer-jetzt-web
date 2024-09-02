@@ -52,3 +52,9 @@ function camelizeKeys(obj: UnknownObject) {
 
   return result;
 }
+
+declare module 'ember-data/types/registries/serializer' {
+  export default interface SerializerRegistry {
+    application: ApplicationSerializer;
+  }
+}

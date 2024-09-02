@@ -1,13 +1,14 @@
 import Controller from '@ember/controller';
 import { action, setProperties } from '@ember/object';
-import type { ModelFrom } from '../../../../helpers/types/model-from';
-import type { UserRouteModel } from '../../../../routes/auth/users/user';
 import { service } from '@ember/service';
 import type RouterService from '@ember/routing/router-service';
 import type CurrentService from '../../../../services/current';
+import type { AuthUsersUserEditRouteModel } from '../../../../routes/auth/users/user/edit';
+import type UserModel from '../../../../models/user';
 
 export default class AuthUsersUserEditController extends Controller {
-  declare model: ModelFrom<UserRouteModel>;
+  declare model: AuthUsersUserEditRouteModel;
+
   @service declare router: RouterService;
   @service declare current: CurrentService;
 
@@ -24,6 +25,7 @@ export default class AuthUsersUserEditController extends Controller {
     const formData = new FormData(formElement);
     const formChanges = Object.fromEntries(formData);
 
+    // @ts-expect-error This can not be types yet
     setProperties(this.model, formChanges);
 
     try {

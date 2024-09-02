@@ -17,3 +17,9 @@ export default class UserModel extends Model {
     return this.current.user && this.id === this.current.user?.id;
   }
 }
+
+declare module 'ember-data/types/registries/model' {
+  export default interface ModelRegistry {
+    user: UserModel;
+  }
+}

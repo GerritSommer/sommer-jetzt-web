@@ -33,7 +33,7 @@ export default class TablePaginationComponent extends Component<Args> {
   }
 
   get lastPage() {
-    return this.pagesCount.at(-1);
+    return this.pagesCount.at(-1) || 0;
   }
 
   get previousPage() {
