@@ -10,15 +10,15 @@ module('Integration | Component | app/top-navigation/right', function (hooks) {
     // Set any properties with this.set('myProperty', 'value');
     // Handle any actions with this.set('myAction', function(val) { ... });
 
-    await render(hbs`<App::TopNavigation::Right />`);
+    await render(hbs`<TopNavigation::Right />`);
 
     assert.dom().hasText('');
 
     // Template block usage:
     await render(hbs`
-      <App::TopNavigation::Right>
+      <TopNavigation::Right>
         template block text
-      </App::TopNavigation::Right>
+      </TopNavigation::Right>
     `);
 
     assert.dom().hasText('template block text');
