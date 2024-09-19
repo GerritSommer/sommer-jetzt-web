@@ -7,20 +7,27 @@ module('Integration | Component | table', function (hooks) {
   setupRenderingTest(hooks);
 
   test('it renders', async function (assert) {
-    // Set any properties with this.set('myProperty', 'value');
-    // Handle any actions with this.set('myAction', function(val) { ... });
-
-    await render(hbs`<Table />`);
-
-    assert.dom().hasText('');
-
-    // Template block usage:
     await render(hbs`
       <Table>
-        template block text
+        <:header>
+          <tr><th>header</th></tr>
+        </:header>
+        <:body>
+          <tr><td>body</td></tr>
+        </:body>
+        <:footer>
+          <tfoot>
+            <tr>
+              <td>foot</td>
+            </tr>
+          </tfoot>
+        </:footer>
       </Table>
     `);
 
-    assert.dom().hasText('template block text');
+    assert.dom('table').exists();
+    assert.dom('table thead tr th').exists('The table header is rendered');
+    assert.dom('table tbody tr td').exists('The table body is rendered');
+    assert.dom('table tfoot tr td').exists('The table footer is rendered');
   });
 });

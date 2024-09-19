@@ -2,18 +2,18 @@
   <li></li>
   <li>
     <Dropdown>
-      <:trigger as |dropdown|>
-        <dropdown.Trigger>
+      <:trigger as |DropdownTrigger|>
+        <DropdownTrigger>
           <button type="button" class="text-3xl text-gray-600">
-            {{svg-jar "user-circle" class="text-black" stroke-width="12"}}
+            {{svg-jar "user-circle" class="text-black"}}
             <span class="sr-only">
               User settings
             </span>
           </button>
-        </dropdown.Trigger>
+        </DropdownTrigger>
       </:trigger>
-      <:content as |dropdown|>
-        <dropdown.Content
+      <:content as |DropdownContent|>
+        <DropdownContent
           class="border border-gray-200 shadow flex cursor-default select-none items-center rounded px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
         >
           <ul>
@@ -63,7 +63,7 @@
               </li>
             {{/if}}
           </ul>
-        </dropdown.Content>
+        </DropdownContent>
       </:content>
     </Dropdown>
   </li>

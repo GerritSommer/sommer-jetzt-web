@@ -1,22 +1,26 @@
 import Component from '@glimmer/component';
-import type { MetaData } from '../../controllers/types';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
 import type RouterService from '@ember/routing/router-service';
 import { assert } from '@ember/debug';
-
-interface Args {
-  meta: MetaData;
-}
+import type { DataArrayMeta } from 'global';
 
 function countArray(size: number) {
   return Array.from(Array(size).keys()).map((n) => n + 1);
 }
+interface TablePaginationComponentSignature {
+  Element: HTMLElement;
+  Args: {
+    meta: DataArrayMeta;
+  };
+}
 
-export default class TablePaginationComponent extends Component<Args> {
+export default class TablePaginationComponent extends Component<TablePaginationComponentSignature> {
   @service declare router: RouterService;
 
   get pagesCount() {
+    console.log(countArray(this.args.meta.page.pagesCount));
+
     return countArray(this.args.meta.page.pagesCount);
   }
 
@@ -44,12 +48,20 @@ export default class TablePaginationComponent extends Component<Args> {
     return this.previousPage > 1;
   }
 
+  get isFirstPage() {
+    return !this.hasPreviousPage;
+  }
+
   get nextPage() {
     return Math.min(this.lastPage, this.currentPage + 1);
   }
 
   get hasNextPage() {
     return this.nextPage <= this.lastPage;
+  }
+
+  get isLastPage() {
+    return !this.hasNextPage;
   }
 
   get indexOfFirstItem() {
@@ -68,5 +80,12 @@ export default class TablePaginationComponent extends Component<Args> {
 
     const size = event.target.value;
     this.router.transitionTo({ queryParams: { size: size } });
+  }
+}
+
+declare module '@glint/environment-ember-loose/registry' {
+  export default interface Registry {
+    TablePagination: typeof TablePaginationComponent;
+    'Table::Pagination': typeof TablePaginationComponent;
   }
 }

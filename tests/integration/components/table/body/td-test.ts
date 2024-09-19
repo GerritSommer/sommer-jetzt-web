@@ -6,15 +6,7 @@ import { hbs } from 'ember-cli-htmlbars';
 module('Integration | Component | table/body/td', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('it renders', async function (assert) {
-    // Set any properties with this.set('myProperty', 'value');
-    // Handle any actions with this.set('myAction', function(val) { ... });
-
-    await render(hbs`<Table::Body::Td />`);
-
-    assert.dom().hasText('');
-
-    // Template block usage:
+  test('it renders block content', async function (assert) {
     await render(hbs`
       <Table::Body::Td>
         template block text

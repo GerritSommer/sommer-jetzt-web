@@ -1,11 +1,16 @@
 import Component from '@glimmer/component';
 import { service } from '@ember/service';
-import type CurrentService from '../../../services/current';
-import type SessionService from '../../../services/session';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
+import type SessionService from '../../services/session';
+import type CurrentService from '../../services/current';
 
-export default class AppTopNavigationRightComponent extends Component {
+interface TopNavigationRightSignature {
+  Element: HTMLUListElement;
+  Blocks: { trigger: [] };
+}
+
+export default class TopNavigationRightComponent extends Component<TopNavigationRightSignature> {
   @service declare session: SessionService;
   @service declare current: CurrentService;
 
@@ -25,5 +30,12 @@ export default class AppTopNavigationRightComponent extends Component {
     } else {
       this.icon = 'theme-auto';
     }
+  }
+}
+
+declare module '@glint/environment-ember-loose/registry' {
+  export default interface Registry {
+    TopNavigationRight: typeof TopNavigationRightComponent;
+    'TopNavigation::Right': typeof TopNavigationRightComponent;
   }
 }

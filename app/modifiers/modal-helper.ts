@@ -33,3 +33,9 @@ export default class ModalHelperModifier extends Modifier<ModalHelperModifierSig
     }
   }
 }
+
+declare module '@glint/environment-ember-loose/registry' {
+  export default interface Registry {
+    'modal-helper': typeof ModalHelperModifier;
+  }
+}

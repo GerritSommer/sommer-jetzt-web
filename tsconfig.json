@@ -11,5 +11,8 @@
       "*": ["types/*"]
     },
     "target": "ES2022"
+  },
+  "glint": {
+    "environment": "ember-loose"
   }
 }

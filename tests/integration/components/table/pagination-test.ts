@@ -1,26 +1,59 @@
 import { module, test } from 'qunit';
-import { setupRenderingTest } from 'ember-ui/tests/helpers';
+import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
+
+import type { DataArrayMeta } from 'global';
+import type { TestContext } from '@ember/test-helpers';
+
+interface Context extends TestContext {
+  meta: DataArrayMeta;
+}
 
 module('Integration | Component | table/pagination', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('it renders', async function (assert) {
-    // Set any properties with this.set('myProperty', 'value');
-    // Handle any actions with this.set('myAction', function(val) { ... });
+  test('it shows the page summary and action buttons', async function (this: Context, assert) {
+    this.meta = {
+      page: {
+        number: 1,
+        size: 10,
+        itemsCount: 100,
+        pagesCount: 10,
+      },
+      sort: {
+        property: 'sort-property',
+        direction: 'ASC',
+      },
+    };
 
-    await render(hbs`<Table::Pagination />`);
+    await render<Context>(hbs`
+    <Table::Pagination @meta={{this.meta}} />
+  `);
 
-    assert.dom().hasText('');
+    assert.dom('[data-test-table-pagination-settings]').exists();
+    assert.dom('[data-test-table-pagination-navigation]').exists();
 
-    // Template block usage:
-    await render(hbs`
-      <Table::Pagination>
-        template block text
-      </Table::Pagination>
-    `);
+    assert
+      .dom('[data-test-table-pagination-settings-summary]')
+      .hasText(
+        `${this.meta.page.number} - ${this.meta.page.size} of ${this.meta.page.itemsCount} items`,
+      );
+    assert
+      .dom('[data-test-table-pagination-settings-size-input]')
+      .hasValue(this.meta.page.size.toString());
 
-    assert.dom().hasText('template block text');
+    assert
+      .dom('[data-test-table-pagination-navigation="previous-page"]')
+      .hasClass('disabled');
+
+    assert
+      .dom('[data-test-table-pagination-navigation="page"]')
+      .exists({ count: 10 })
+      .doesNotHaveClass('disabled');
+
+    assert
+      .dom('[data-test-table-pagination-navigation="next-page"]')
+      .doesNotHaveClass('disabled');
   });
 });
