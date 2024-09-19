@@ -19,8 +19,6 @@ export default class TablePaginationComponent extends Component<TablePaginationC
   @service declare router: RouterService;
 
   get pagesCount() {
-    console.log(countArray(this.args.meta.page.pagesCount));
-
     return countArray(this.args.meta.page.pagesCount);
   }
 

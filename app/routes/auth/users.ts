@@ -10,15 +10,6 @@ import type { ModelFrom } from '../../helpers/types/model-from';
 export default class AuthUsersRoute extends Route {
   @service declare store: StoreService;
 
-  queryParams = {
-    number: {
-      refreshModel: true,
-    },
-    size: {
-      refreshModel: true,
-    },
-  };
-
   async model(params: { number: number; size: number }) {
     return (await this.store.query('user', {
       page: params,

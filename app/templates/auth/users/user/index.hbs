@@ -1,13 +1,14 @@
-<div class="flex items-center">
-  <Typography::H2>
-    {{@model.name}}
-  </Typography::H2>
-  <div class="ml-auto">
-    <LinkTo @route="auth.users.user.edit" class="text-blue-700">
-      Edit
-    </LinkTo>
-  </div>
+<div class="flex items-center mb-4">
+  <LinkTo @route="auth.users" class="text-blue-700">
+    back
+  </LinkTo>
+  <LinkTo @route="auth.users.user.edit" class="text-blue-700 ml-auto">
+    Edit
+  </LinkTo>
 </div>
+<Typography::H2>
+  {{@model.name}}
+</Typography::H2>
 <strong>
   {{@model.role}}
 </strong>
