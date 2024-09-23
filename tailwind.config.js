@@ -2,7 +2,11 @@
 module.exports = {
   content: ['./app/**/*.{gjs,gts,hbs,html,js,ts}'],
   theme: {
-    extend: {},
+    extend: {
+      strokeWidth: {
+        3: '3px',
+      },
+    },
   },
   plugins: [require('@tailwindcss/forms')],
 };

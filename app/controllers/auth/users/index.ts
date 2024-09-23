@@ -1,18 +1,20 @@
+import { service } from '@ember/service';
 import Controller from '@ember/controller';
-import { tracked } from '@glimmer/tracking';
 import type { ModelFrom } from 'ember-ui/helpers/types/model-from';
 import type AuthUsersRoute from 'ember-ui/routes/auth/users';
+import type StoreService from 'ember-ui/services/store';
 
 export default class AuthUsersIndexController extends Controller {
+  @service declare store: StoreService;
+
   declare model: ModelFrom<AuthUsersRoute>;
-
-  queryParams = ['number', 'size'];
-
-  @tracked number = 1;
-  @tracked size = null;
 
   get meta() {
     return this.model.meta;
+  }
+
+  get sortDirection() {
+    const la = this.store;
   }
 
   get users() {

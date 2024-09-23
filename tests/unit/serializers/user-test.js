@@ -18,7 +18,7 @@ module('Unit | Serializer | user', function (hooks) {
     let record = store.createRecord('user', {});
 
     let serializedRecord = record.serialize();
-    debugger;
+
     assert.ok(serializedRecord);
   });
 });

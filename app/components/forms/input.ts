@@ -1,8 +1,35 @@
 import templateOnlyComponent from '@ember/component/template-only';
 
+export type InputType =
+  | 'button'
+  | 'checkbox'
+  | 'color'
+  | 'date'
+  | 'datetime-local'
+  | 'email'
+  | 'file'
+  | 'hidden'
+  | 'image'
+  | 'month'
+  | 'number'
+  | 'password'
+  | 'radio'
+  | 'range'
+  | 'reset'
+  | 'search'
+  | 'submit'
+  | 'tel'
+  | 'text'
+  | 'time'
+  | 'url'
+  | 'week';
+
 interface FormsInputSignature {
-  Element: HTMLDivElement;
-  Args: { value: string | number | null };
+  Element: HTMLInputElement;
+  Args: {
+    value: string | number | null;
+    type?: InputType;
+  };
 }
 
 const FormsInput = templateOnlyComponent<FormsInputSignature>();

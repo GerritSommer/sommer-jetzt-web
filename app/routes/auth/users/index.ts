@@ -1,15 +1,6 @@
 import Route from '@ember/routing/route';
 
 export default class AuthUsersIndexRoute extends Route {
-  queryParams = {
-    number: {
-      refreshModel: true,
-    },
-    size: {
-      refreshModel: true,
-    },
-  };
-
   model() {
     return this.modelFor('auth.users');
   }

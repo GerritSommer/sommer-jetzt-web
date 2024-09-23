@@ -1,25 +1,20 @@
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
-import type RouterService from '@ember/routing/router-service';
 import { assert } from '@ember/debug';
-import type { DataArrayMeta } from 'global';
+import truncatePagination from 'ember-ui/utils/truncate-pagination';
 
-function countArray(size: number) {
-  return Array.from(Array(size).keys()).map((n) => n + 1);
-}
-interface TablePaginationComponentSignature {
-  Element: HTMLElement;
-  Args: {
-    meta: DataArrayMeta;
-  };
-}
+import type RouterService from '@ember/routing/router-service';
 
 export default class TablePaginationComponent extends Component<TablePaginationComponentSignature> {
   @service declare router: RouterService;
 
   get pagesCount() {
-    return countArray(this.args.meta.page.pagesCount);
+    return truncatePagination(
+      this.currentPage,
+      this.args.meta.page.pagesCount,
+      { offset: 2 },
+    );
   }
 
   get size() {
@@ -43,7 +38,7 @@ export default class TablePaginationComponent extends Component<TablePaginationC
   }
 
   get hasPreviousPage() {
-    return this.previousPage > 1;
+    return this.previousPage >= 1;
   }
 
   get isFirstPage() {

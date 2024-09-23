@@ -1,6 +1,64 @@
 {{! Showing 1 to 10 of 97 results }}
-<div class="flex items-center gap-4 mx-2" data-test-table-pagination-settings>
-  <span
+<nav
+  class="flex items-center gap-4 border-t border-gray-200 py-4"
+  data-test-table-pagination-settings
+>
+  <div class="py-4">
+    <LinkTo
+      data-test-table-pagination-navigation="previous-page"
+      @query={{hash number=this.previousPage}}
+      @disabled={{this.isFirstPage}}
+      class="relative inline-flex py-2 items-center rounded gap-2 text-xs font-medium text-gray-400 uppercase hover:text-gray-600 focus:outline-offset-0"
+    >
+      <span>
+        {{svg-jar "arrow-left" class="stroke-3"}}
+      </span>
+      <span>
+        Previous
+      </span>
+    </LinkTo>
+  </div>
+  <div class="mx-auto inline-flex gap-8">
+    {{#each this.pagesCount as |page|}}
+      {{#if (lt page 1)}}
+        <span>
+          ...
+        </span>
+      {{else}}
+        {{#let (eq page this.currentPage) as |isCurrentPage|}}
+          <LinkTo
+            @query={{hash number=page}}
+            data-test-table-pagination-navigation="page"
+            aria-label="Go to page {{page}}"
+            aria-current={{if isCurrentPage "true" "false"}}
+            class="cursor-pointer rounded w-8 h-8 text-gray-400 border border-transparent inline-flex items-center text-center justify-center hover:text-gray-600"
+            @activeClass="bg-gradient-to-tr from-white to-gray-50 text-gray-600 border-inherit"
+          >
+            <span>
+              {{page}}
+            </span>
+          </LinkTo>
+        {{/let}}
+      {{/if}}
+    {{/each}}
+  </div>
+  <div>
+    <LinkTo
+      data-test-table-pagination-navigation="next-page"
+      @query={{hash number=this.nextPage}}
+      @disabled={{this.isLastPage}}
+      class="relative inline-flex py-2 items-center rounded gap-2 text-xs font-medium uppercase focus:outline-offset-0 text-gray-400 disabled:opacity-50
+        {{unless this.isLastPage "hover:text-gray-400"}}"
+    >
+      <span>
+        Next
+      </span>
+      <span>
+        {{svg-jar "arrow-right" class="stroke-3"}}
+      </span>
+    </LinkTo>
+  </div>
+  {{!-- <span
     class="text-sm text-gray-600"
     data-test-table-pagination-settings-summary
   >
@@ -71,5 +129,5 @@
         </LinkTo>
       </li>
     </ul>
-  </nav>
-</div>
+  </nav> --}}
+</nav>

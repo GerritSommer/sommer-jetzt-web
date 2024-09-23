@@ -10,9 +10,43 @@ import type { ModelFrom } from '../../helpers/types/model-from';
 export default class AuthUsersRoute extends Route {
   @service declare store: StoreService;
 
-  async model(params: { number: number; size: number }) {
+  queryParams = {
+    number: {
+      refreshModel: true,
+    },
+    size: {
+      refreshModel: true,
+    },
+    sortProperty: {
+      refreshModel: true,
+    },
+    sortDirection: {
+      refreshModel: true,
+    },
+    role: {
+      refreshModel: true,
+    },
+  };
+
+  async model(params: {
+    number: number;
+    size: number;
+    sortDirection: string;
+    sortProperty: string;
+    role: string;
+  }) {
+    const {
+      number,
+      size,
+      role,
+      sortDirection: direction,
+      sortProperty: property,
+    } = params;
+
     return (await this.store.query('user', {
-      page: params,
+      page: { number, size },
+      sort: { direction, property },
+      role,
     })) as DS.AdapterPopulatedRecordArray<UserModel> & { meta: DataArrayMeta };
   }
 }
