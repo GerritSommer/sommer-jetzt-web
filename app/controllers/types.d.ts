@@ -1,9 +1,9 @@
 export interface MetaData {
-  page: {
-    number: number;
-    size: number;
-    itemsCount: number;
-    pagesCount: number;
+  pagination: {
+    current: number;
+    next: number;
+    last: number;
+    records: number;
   };
   sort: {
     property: string;

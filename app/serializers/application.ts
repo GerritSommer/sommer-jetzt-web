@@ -5,7 +5,7 @@ import { typeOf } from '@ember/utils';
 import type Store from '@ember-data/store';
 import type { ModelSchema } from 'ember-data';
 
-type UnknownObject = Record<string, any>;
+export type UnknownObject = Record<string, any>;
 
 export default class ApplicationSerializer extends JSONAPISerializer {
   attrs = {

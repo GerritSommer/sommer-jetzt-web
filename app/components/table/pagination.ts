@@ -5,28 +5,33 @@ import { assert } from '@ember/debug';
 import truncatePagination from 'ember-ui/utils/truncate-pagination';
 
 import type RouterService from '@ember/routing/router-service';
+import type { DataArrayMeta } from 'global';
+
+export interface TablePaginationComponentSignature {
+  Element: HTMLElement;
+  Args: {
+    meta: DataArrayMeta;
+  };
+}
 
 export default class TablePaginationComponent extends Component<TablePaginationComponentSignature> {
   @service declare router: RouterService;
 
   get pagesCount() {
-    return truncatePagination(
-      this.currentPage,
-      this.args.meta.page.pagesCount,
-      { offset: 2 },
-    );
+    const pages = Math.max(1, Math.ceil(this.totalItems / this.size));
+    return truncatePagination(this.currentPage, pages, { offset: 2 });
   }
 
   get size() {
-    return this.args.meta.page.size;
+    return this.args.meta.pagination.perPage;
   }
 
   get totalItems() {
-    return this.args.meta.page.itemsCount;
+    return this.args.meta.pagination.records;
   }
 
   get currentPage() {
-    return this.args.meta.page.number;
+    return this.args.meta.pagination.current;
   }
 
   get lastPage() {
@@ -42,7 +47,7 @@ export default class TablePaginationComponent extends Component<TablePaginationC
   }
 
   get isFirstPage() {
-    return !this.hasPreviousPage;
+    return this.currentPage <= 1;
   }
 
   get nextPage() {
@@ -50,7 +55,7 @@ export default class TablePaginationComponent extends Component<TablePaginationC
   }
 
   get hasNextPage() {
-    return this.nextPage <= this.lastPage;
+    return this.nextPage < this.lastPage;
   }
 
   get isLastPage() {

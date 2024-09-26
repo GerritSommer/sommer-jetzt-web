@@ -1,24 +1,38 @@
 import { service } from '@ember/service';
 import Controller from '@ember/controller';
+
 import type { ModelFrom } from 'ember-ui/helpers/types/model-from';
-import type AuthUsersRoute from 'ember-ui/routes/auth/users';
 import type StoreService from 'ember-ui/services/store';
+import type RouterService from '@ember/routing/router-service';
+import type AuthUsersIndexRoute from 'ember-ui/routes/auth/users/index';
 
 export default class AuthUsersIndexController extends Controller {
   @service declare store: StoreService;
+  @service declare router: RouterService;
 
-  declare model: ModelFrom<AuthUsersRoute>;
+  declare model: ModelFrom<AuthUsersIndexRoute>;
 
   get meta() {
-    return this.model.meta;
-  }
-
-  get sortDirection() {
-    const la = this.store;
+    return this.model.users.meta;
   }
 
   get users() {
-    return this.model;
+    return this.model.users;
+  }
+
+  get params() {
+    return this.model.queryParams;
+  }
+
+  get search() {
+    return this.params.search;
+  }
+
+  /**
+   * @todo debounce this
+   */
+  set search(value) {
+    this.router.transitionTo({ queryParams: { search: value } });
   }
 
   formatDate = (date?: Date) => {

@@ -8,7 +8,8 @@
       data-test-table-pagination-navigation="previous-page"
       @query={{hash number=this.previousPage}}
       @disabled={{this.isFirstPage}}
-      class="relative inline-flex py-2 items-center rounded gap-2 text-xs font-medium text-gray-400 uppercase hover:text-gray-600 focus:outline-offset-0"
+      class="{{if this.isFirstPage "cursor-not-allowed" "hover:text-gray-400"}}
+         relative inline-flex py-2 items-center rounded gap-2 text-xs font-medium text-gray-400 uppercase focus:outline-offset-0"
     >
       <span>
         {{svg-jar "arrow-left" class="stroke-3"}}
@@ -31,7 +32,9 @@
             data-test-table-pagination-navigation="page"
             aria-label="Go to page {{page}}"
             aria-current={{if isCurrentPage "true" "false"}}
-            class="cursor-pointer rounded w-8 h-8 text-gray-400 border border-transparent inline-flex items-center text-center justify-center hover:text-gray-600"
+            class="{{if isCurrentPage "cursor-not-allowed" "hover:text-gray-400"
+              }}
+               rounded w-8 h-8 text-gray-400 border border-transparent inline-flex items-center text-center justify-center hover:text-gray-600"
             @activeClass="bg-gradient-to-tr from-white to-gray-50 text-gray-600 border-inherit"
           >
             <span>
@@ -47,8 +50,8 @@
       data-test-table-pagination-navigation="next-page"
       @query={{hash number=this.nextPage}}
       @disabled={{this.isLastPage}}
-      class="relative inline-flex py-2 items-center rounded gap-2 text-xs font-medium uppercase focus:outline-offset-0 text-gray-400 disabled:opacity-50
-        {{unless this.isLastPage "hover:text-gray-400"}}"
+      class="{{if this.isLastPage "cursor-not-allowed" "hover:text-gray-400"}}
+         relative inline-flex py-2 items-center rounded gap-2 text-xs font-medium uppercase focus:outline-offset-0 text-gray-400 disabled:opacity-50"
     >
       <span>
         Next

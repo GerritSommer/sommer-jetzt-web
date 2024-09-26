@@ -50,6 +50,7 @@ export default class HttpCookieAuthenticator extends Base {
 
     if (response.ok) {
       const userPayload = await response.json();
+      console.table({ ...userPayload });
 
       this.store.pushPayload(userPayload) as UserModel;
       const user = this.store.peekRecord('user', userPayload.data.id);
