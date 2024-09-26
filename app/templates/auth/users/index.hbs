@@ -1,9 +1,17 @@
 {{page-title "Users"}}
 <div class="flex items-stretch flex-1">
   <Layout::Main class="flex-1">
-    <Typography::H2>
-      Users
-    </Typography::H2>
+    <div class="flex">
+      <Typography::H2>
+        Users
+      </Typography::H2>
+      <div class="ml-auto">
+        <Link @type="button" @variant="primary" @route="auth.users.new">
+          {{svg-jar "plus" class="inline-block"}}
+          New user
+        </Link>
+      </div>
+    </div>
     <div class="flex mb-8">
       <Forms::Input
         @type="search"
