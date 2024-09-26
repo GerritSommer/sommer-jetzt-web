@@ -58,15 +58,70 @@
             </DropdownContent>
           </:content>
         </Dropdown>
+        <Dropdown>
+          <:trigger as |DropdownTrigger|>
+            <DropdownTrigger>
+              <Forms::Button
+                @variant="secondary"
+                class="inline-flex items-center gap-1 font-medium"
+              >
+                <span>
+                  Items per page
+                </span>
+                <span>
+                  {{svg-jar "chevron-down" class="text-lg"}}
+                </span>
+              </Forms::Button>
+            </DropdownTrigger>
+          </:trigger>
+          <:content as |DropdownContent|>
+            <DropdownContent
+              class="min-w-36 bg-gradient-to-tr from-white to-slate-50 text-slate-600 border border-gray-200 shadow flex cursor-default select-none items-center rounded outline-none transition-colors"
+            >
+              <ul class="text-sm font-medium w-full py-1">
+                <li>
+                  <LinkTo
+                    @query={{hash size=10}}
+                    class="block hover:bg-gray-200 px-2 py-1"
+                  >
+                    10
+                  </LinkTo>
+                </li>
+                <li>
+                  <LinkTo
+                    @query={{hash size=25}}
+                    class="block hover:bg-gray-200 px-2 py-1"
+                  >
+                    25
+                  </LinkTo>
+                </li>
+                <li>
+                  <LinkTo
+                    @query={{hash size=50}}
+                    class="block hover:bg-gray-200 px-2 py-1"
+                  >
+                    50
+                  </LinkTo>
+                </li>
+                <li>
+                  <LinkTo
+                    @query={{hash size=100}}
+                    class="block hover:bg-gray-200 px-2 py-1"
+                  >
+                    100
+                  </LinkTo>
+                </li>
+              </ul>
+            </DropdownContent>
+          </:content>
+        </Dropdown>
       </div>
     </div>
     <Table>
       <:header>
         <tr>
           <Table::Header::Th class="group/table-header-cell">
-            <span>
-              Name
-            </span>
+            Name
             <Table::Header::SortButton
               @property="name"
               @sort={{this.meta.sort}}
@@ -83,7 +138,7 @@
               class="invisible group-hover/table-header-cell:visible"
             />
           </Table::Header::Th>
-          <Table::Header::Th class="group/table-header-cell">
+          <Table::Header::Th class="group/table-header-cell text-right">
             <span>
               Last updated
             </span>
@@ -93,7 +148,7 @@
               class="invisible group-hover/table-header-cell:visible"
             />
           </Table::Header::Th>
-          <Table::Header::Th class="group/table-header-cell">
+          <Table::Header::Th class="group/table-header-cell text-right">
             <span>
               Created
             </span>
@@ -123,10 +178,10 @@
             <Table::Body::Td>
               {{user.role}}
             </Table::Body::Td>
-            <Table::Body::Td>
+            <Table::Body::Td class="text-right">
               {{this.formatDate user.updatedAt}}
             </Table::Body::Td>
-            <Table::Body::Td>
+            <Table::Body::Td class="text-right">
               {{this.formatDate user.createdAt}}
             </Table::Body::Td>
           </tr>
