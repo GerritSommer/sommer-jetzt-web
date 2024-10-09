@@ -12,6 +12,6 @@ export default class CurrentService extends Service {
 // like `@service('current') declare altName: CurrentService;`.
 declare module '@ember/service' {
   interface Registry {
-    'current': CurrentService;
+    current: CurrentService;
   }
 }

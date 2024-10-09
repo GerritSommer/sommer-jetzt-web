@@ -13,6 +13,11 @@
   <Typography::H2>
     Edit user
   </Typography::H2>
+  {{#if this.model.avatarUrl}}
+    <div>
+      <img src={{this.model.avatarUrl}} alt="" />
+    </div>
+  {{/if}}
   <label class="mb-8">
     Name
     <input type="text" name="name" value={{this.model.name}} class="block" />
@@ -50,4 +55,16 @@
       Guest
     </label>
   </fieldset>
+  <Forms::Button type="submit">
+    Save changes
+  </Forms::Button>
+</form>
+<form {{on "submit" this.handleUpload}}>
+  <label class="mb-8">
+    Avatar
+    <input type="file" name="avatar" class="block" />
+  </label>
+  <Forms::Button type="submit">
+    Upload
+  </Forms::Button>
 </form>

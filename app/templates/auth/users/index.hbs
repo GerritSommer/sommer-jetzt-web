@@ -177,9 +177,10 @@
                 @model={{user}}
                 class="text-blue-600 flex items-center gap-2"
               >
-                <span>
-                  {{svg-jar "user-circle" class="text-black text-2xl"}}
-                </span>
+                <Users::Avatar
+                  @user={{user}}
+                  class="w-2em h-2em text-slate-200"
+                />
                 {{user.name}}
               </LinkTo>
             </Table::Body::Td>

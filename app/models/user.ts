@@ -13,6 +13,8 @@ export default class UserModel extends Model {
   @attr('date') declare createdAt: Date;
   @attr('date') declare updatedAt: Date;
 
+  @attr('string') declare avatarUrl: string;
+
   get isCurrentUser() {
     return this.current.user && this.id === this.current.user?.id;
   }

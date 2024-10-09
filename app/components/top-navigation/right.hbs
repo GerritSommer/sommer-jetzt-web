@@ -5,7 +5,10 @@
       <:trigger as |DropdownTrigger|>
         <DropdownTrigger>
           <button type="button" class="text-3xl text-gray-600">
-            {{svg-jar "user-circle" class="text-black"}}
+            <Users::Avatar
+              @user={{this.current.user}}
+              class="w-1em h-1em text-slate-300"
+            />
             <span class="sr-only">
               User settings
             </span>

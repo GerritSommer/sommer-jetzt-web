@@ -8,7 +8,7 @@
       data-test-table-pagination-navigation="previous-page"
       @query={{hash number=this.previousPage}}
       @disabled={{this.isFirstPage}}
-      class="{{if this.isFirstPage "cursor-not-allowed" "hover:text-gray-400"}}
+      class="{{if this.isFirstPage "cursor-not-allowed" "hover:text-gray-600"}}
          relative inline-flex py-2 items-center rounded gap-2 text-xs font-medium text-gray-400 uppercase focus:outline-offset-0"
     >
       <span>
@@ -32,9 +32,9 @@
             data-test-table-pagination-navigation="page"
             aria-label="Go to page {{page}}"
             aria-current={{if isCurrentPage "true" "false"}}
-            class="{{if isCurrentPage "cursor-not-allowed" "hover:text-gray-400"
+            class="{{if isCurrentPage "cursor-not-allowed" "hover:text-gray-600"
               }}
-               rounded w-8 h-8 text-gray-400 border border-transparent inline-flex items-center text-center justify-center hover:text-gray-600"
+               rounded w-8 h-8 text-gray-400 border border-transparent inline-flex items-center text-center justify-center"
             @activeClass="bg-gradient-to-tr from-white to-gray-50 text-gray-600 border-inherit"
           >
             <span>
@@ -50,8 +50,12 @@
       data-test-table-pagination-navigation="next-page"
       @query={{hash number=this.nextPage}}
       @disabled={{this.isLastPage}}
-      class="{{if this.isLastPage "cursor-not-allowed" "hover:text-gray-400"}}
-         relative inline-flex py-2 items-center rounded gap-2 text-xs font-medium uppercase focus:outline-offset-0 text-gray-400 disabled:opacity-50"
+      class="{{if
+          this.isLastPage
+          "cursor-not-allowed disabled:opacity-50"
+          "hover:text-gray-600"
+        }}
+         relative inline-flex py-2 items-center rounded gap-2 text-xs font-medium uppercase focus:outline-offset-0 text-gray-400"
     >
       <span>
         Next
@@ -61,76 +65,4 @@
       </span>
     </LinkTo>
   </div>
-  {{!-- <span
-    class="text-sm text-gray-600"
-    data-test-table-pagination-settings-summary
-  >
-    {{this.indexOfFirstItem}}
-    -
-    {{this.indexOfLastItem}}
-    of
-    {{this.totalItems}}
-    items
-  </span>
-  <label>
-    Size:
-    <input
-      data-test-table-pagination-settings-size-input
-      type="number"
-      value={{this.size}}
-      class="p-2 border"
-      {{on "change" this.changeSize}}
-    />
-  </label>
-  <nav
-    data-test-table-pagination-navigation
-    role="navigation"
-    aria-label="Pagination Navigation"
-    class="flex my-1 ml-auto"
-  >
-    <ul class="flex gap-1">
-      <li>
-        <LinkTo
-          data-test-table-pagination-navigation="previous-page"
-          @query={{hash number=this.previousPage}}
-          @disabled={{this.isFirstPage}}
-          class="relative inline-flex items-center rounded-l-md px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0"
-        >
-          <span class="sr-only">
-            Previous
-          </span>
-          prev
-        </LinkTo>
-      </li>
-      {{#each this.pagesCount as |page|}}
-        <li>
-          {{#let (eq page this.currentPage) as |isCurrentPage|}}
-            <LinkTo
-              @query={{hash number=page}}
-              data-test-table-pagination-navigation="page"
-              aria-label="Go to page {{page}}"
-              class="block border rounded p-2"
-              @activeClass="border-blue-600"
-              aria-current={{if isCurrentPage "true" "false"}}
-            >
-              {{page}}
-            </LinkTo>
-          {{/let}}
-        </li>
-      {{/each}}
-      <li>
-        <LinkTo
-          data-test-table-pagination-navigation="next-page"
-          @query={{hash number=this.nextPage}}
-          @disabled={{this.isLastPage}}
-          class="relative inline-flex items-center rounded-r-md px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0"
-        >
-          <span class="sr-only">
-            next
-          </span>
-          next
-        </LinkTo>
-      </li>
-    </ul>
-  </nav> --}}
 </nav>
