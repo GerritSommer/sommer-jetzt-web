@@ -24,7 +24,7 @@ export interface DataArrayMeta {
 export interface QueryParams {
   page?: { number: number; size: number };
   sort?: { sortDirection: string; sortProperty: string };
-  filter: Record<string, string>;
+  filter?: Record<string, string>;
 }
 
 declare module '@glint/environment-ember-loose/registry' {

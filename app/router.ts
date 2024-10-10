@@ -15,6 +15,12 @@ Router.map(function () {
       });
       this.route('new');
     });
+    this.route('blog-posts', { path: 'blog' }, function () {
+      this.route('blog-post', { path: '/:blog_post_id' }, function () {
+        this.route('edit');
+      });
+      this.route('new');
+    });
   });
 
   this.route('login', function () {});

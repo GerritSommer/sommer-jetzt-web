@@ -4,10 +4,7 @@ import type StoreService from '../../services/store';
 import type UserModel from '../../models/user';
 // eslint-disable-next-line ember/use-ember-data-rfc-395-imports
 import type DS from 'ember-data';
-import type {
-  CollectionQueryParams,
-  DataArrayMeta,
-} from '../../../types/global';
+import type { QueryParams, DataArrayMeta } from '../../../types/global';
 import type { ModelFrom } from '../../helpers/types/model-from';
 import type { UserRole } from '../../models/user';
 
@@ -46,7 +43,7 @@ export default class AuthUsersRoute extends Route {
 
   async model(params: AuthUsersQueryParams) {
     const { number, size, sortDirection, sortProperty, search, role } = params;
-    const query: CollectionQueryParams = {
+    const query: QueryParams = {
       page: { number, size },
       sort: { sortDirection, sortProperty },
     };
