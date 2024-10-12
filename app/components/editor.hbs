@@ -1,0 +1,13 @@
+<div>
+  <Editor::Menu
+    @editorAction={{this.editorAction}}
+    @canUndo={{this.canUndo}}
+    @canRedo={{this.canRedo}}
+  />
+  <div {{this.setupEditor}}></div>
+  <div>
+    <Forms::Button {{on "click" this.saveContent}}>
+      Save post
+    </Forms::Button>
+  </div>
+</div>

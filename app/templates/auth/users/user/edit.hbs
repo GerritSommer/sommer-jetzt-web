@@ -1,5 +1,5 @@
 {{page-title "Edit"}}
-<form {{on "submit" this.submit}}>
+<form {{on "submit" @submit}}>
   <div class="flex items-center mb-4">
     <LinkTo @route="auth.users.user" class="text-blue-700 underline">
       Cancel
@@ -13,14 +13,14 @@
   <Typography::H2>
     Edit user
   </Typography::H2>
-  {{#if this.model.avatarUrl}}
+  {{#if @model.avatarUrl}}
     <div>
-      <img src={{this.model.avatarUrl}} alt="" />
+      <img src={{@model.avatarUrl}} alt="" />
     </div>
   {{/if}}
   <label class="mb-8">
     Name
-    <input type="text" name="name" value={{this.model.name}} class="block" />
+    <input type="text" name="name" value={{@model.name}} class="block" />
   </label>
   <fieldset class="mb-4">
     <legend>
@@ -30,12 +30,9 @@
       id="admin-role"
       type="radio"
       value="admin"
-      checked={{eq this.model.role "admin"}}
+      checked={{eq @model.role "admin"}}
       name="role"
-      disabled={{or
-        (eq this.model.role "admin")
-        (eq this.model.id this.current.user.id)
-      }}
+      disabled={{or (eq @model.role "admin") (eq @model.id @current.user.id)}}
     />
     <label for="admin-role">
       Admin
@@ -44,12 +41,9 @@
       id="guest-role"
       type="radio"
       value="guest"
-      checked={{eq this.model.role "guest"}}
+      checked={{eq @model.role "guest"}}
       name="role"
-      disabled={{or
-        (eq this.model.role "admin")
-        (eq this.model.id this.current.user.id)
-      }}
+      disabled={{or (eq @model.role "admin") (eq @model.id @current.user.id)}}
     />
     <label for="guest-role">
       Guest
@@ -59,7 +53,7 @@
     Save changes
   </Forms::Button>
 </form>
-<form {{on "submit" this.handleUpload}}>
+<form {{on "submit" @handleUpload}}>
   <label class="mb-8">
     Avatar
     <input type="file" name="avatar" class="block" />
