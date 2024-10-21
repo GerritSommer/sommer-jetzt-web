@@ -114,6 +114,7 @@ body {
   padding: 1em;
 }
 
+/* Themes: https://github.com/highlightjs/highlight.js/tree/main/src/styles */
 .tiptap pre {
   background: #444;
   border-radius: 0.5rem;
