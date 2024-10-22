@@ -3,6 +3,12 @@ import { service } from '@ember/service';
 import type CurrentService from '../services/current';
 
 export type UserRole = 'admin' | 'guest';
+export interface Avatar {
+  file_name: string;
+  url: string;
+  created_at: Date;
+  updated_at: Date;
+}
 
 export default class UserModel extends Model {
   @service declare current: CurrentService;
@@ -13,7 +19,7 @@ export default class UserModel extends Model {
   @attr('date') declare createdAt: Date;
   @attr('date') declare updatedAt: Date;
 
-  @attr('string') declare avatarUrl: string;
+  @attr() declare avatar: Avatar;
 
   get isCurrentUser() {
     return this.current.user && this.id === this.current.user?.id;
