@@ -1,0 +1,83 @@
+<Modal @isModalOpen={{@showModal}} @closeModal={{@onClose}}>
+  {{#let
+    (file-queue name="blog-post-images" onFileAdded=this.uploadImage) as |queue|
+  }}
+    <FileDropzone
+      @queue={{queue}}
+      @onDrop={{this.uploadImage}}
+      @filter={{this.validateFile}} as |dropzone|
+    >
+      <div class="min-w-96 px-4 {{if dropzone.active "rounded-lg ring-2"}}">
+        <div class="flex items-center gap-2 sticky top-0 pt-4 bg-white">
+          <h3
+            class="text-base text-xl font-semibold leading-6 mb-2 text-left flex-1 sticky top-0"
+          >
+            Upload image
+          </h3>
+          <button
+            type="button"
+            class="w-6 h-6 rounded hover:bg-gray-100 flex items-center justify-center text-lg -right-3 -top-3 relative hover-bg-gray-200"
+            {{on "click" @toggleModal}}
+          >
+            {{svg-jar "close"}}
+          </button>
+        </div>
+        <h4 class="text-base mb-6 text-gray-500">
+          The image and it will be added to the current cursor position
+        </h4>
+        <div
+          class="rounded-lg border-2 border-dashed border-gray-800 border-xl min-h-32 flex flex-col items-center justify-center"
+        >
+          <span class="text-4xl mb-2 text-gray-500">
+            {{svg-jar "upload"}}
+          </span>
+          <div class="text-sm text-gray-600">
+            {{#if dropzone.active}}
+              <span class="font-medium">
+                Drop to upload
+              </span>
+              {{!-- {{else if queue.files.length}}
+              Uploading
+              {{queue.files.length}}
+              files. (
+              {{queue.progress}}
+              %)
+              <br />
+              Estimated time remaining: --}}
+              {{!this.estimatedTimeRemaining queue}}
+            {{else}}
+              <form aria-label="File upload" class="inline">
+                <label
+                  class="underline font-medium hover:text-gray-800 hover:cursor-pointer"
+                >
+                  Choose a photo
+                  <input
+                    type="file"
+                    class="hidden"
+                    {{queue.selectFile filter=this.validateFile}}
+                  />
+                </label>
+              </form>
+              or drag and drop
+            {{/if}}
+            <p class="text-xs">
+              Max file size: 10mb
+            </p>
+          </div>
+        </div>
+        {{#if (or true this.files.length)}}
+          <ul>
+            {{#each this.files as |file|}}
+              <Files::Upload::File @file={{file}} />
+            {{/each}}
+          </ul>
+        {{/if}}
+      </div>
+      <div class="sticky bottom-0 py-2 bg-white">
+        <Forms::Button>
+          Close
+        </Forms::Button>
+      </div>
+    </FileDropzone>
+  {{/let}}
+</Modal>

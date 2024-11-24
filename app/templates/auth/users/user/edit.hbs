@@ -1,5 +1,5 @@
 {{page-title "Edit"}}
-<form {{on "submit" @submit}}>
+<form {{on "submit" this.submit}}>
   <div class="flex items-center mb-4">
     <LinkTo @route="auth.users.user" class="text-blue-700 underline">
       Cancel
@@ -53,7 +53,7 @@
     Save changes
   </Forms::Button>
 </form>
-<form {{on "submit" @handleUpload}}>
+<form {{on "submit" this.handleUpload}}>
   <label class="mb-8">
     Avatar
     <input type="file" name="avatar" class="block" />

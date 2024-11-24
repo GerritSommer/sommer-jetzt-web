@@ -3,6 +3,7 @@
     @editorAction={{this.editorAction}}
     @canUndo={{this.canUndo}}
     @canRedo={{this.canRedo}}
+    @hasImagePicker={{this.toggleImagePicker}}
   />
   <div {{this.setupEditor}}></div>
   <div>
@@ -11,3 +12,10 @@
     </Forms::Button>
   </div>
 </div>
+showImagePicker
+<Files::Upload
+  @uploadImage={{@onAddImage}}
+  @showModal={{this.showImagePicker}}
+  @toggleModal={{this.toggleImagePicker}}
+  @images={{@images}}
+/>

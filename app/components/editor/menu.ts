@@ -8,6 +8,7 @@ interface EditorMenuSignature {
     editorAction: (action: TextAction) => void;
     canUndo?: boolean;
     canRedo?: boolean;
+    hasImagePicker?: () => void;
   };
 }
 

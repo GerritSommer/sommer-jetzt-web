@@ -1,0 +1,20 @@
+{
+  "name": "ember-data-types",
+  "version": "5.4.0-alpha.113",
+  "files": [
+    "ember-data-logo-dark.svg",
+    "ember-data-logo-light.svg",
+    "LICENSE.md",
+    "README.md",
+    "unstable-preview-types"
+  ],
+  "private": false,
+  "description": "Type Declarations for ember-data",
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com:emberjs/data.git",
+    "directory": "packages/-ember-data"
+  }
+}

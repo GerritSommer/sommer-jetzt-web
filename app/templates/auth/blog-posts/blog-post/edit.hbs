@@ -9,5 +9,10 @@
           Create post
         </Link>
       </div> --}}
-  <Editor @onSave={{this.onSave}} @content={{@model.body}} />
+  <Editor
+    @onSave={{this.onSave}}
+    @content={{@model.body}}
+    @onAddImage={{this.uploadImage}}
+    @images={{@model.images}}
+  />
 </Layout::Main>

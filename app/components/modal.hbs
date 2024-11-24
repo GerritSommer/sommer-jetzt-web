@@ -1,5 +1,6 @@
 <dialog
-  class="px-4 pb-4 pt-5 relative transform overflow-hidden rounded-lg bg-white text-center shadow-xl transition-all"
+  class="relative transform rounded-lg bg-white text-center shadow-xl transition-all max-w-screen-md"
+  ...attributes
   {{modal-helper open=@isModalOpen}}
 >
   {{yield this.closeModal}}

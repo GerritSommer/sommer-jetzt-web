@@ -6,13 +6,57 @@
     // work with TypeScript.
     "baseUrl": ".",
     "paths": {
-      "ember-ui/tests/*": ["tests/*"],
-      "ember-ui/*": ["app/*"],
-      "*": ["types/*"]
+      "ember-ui/tests/*": [
+        "tests/*"
+      ],
+      "ember-ui/*": [
+        "app/*"
+      ],
+      "*": [
+        "types/*"
+      ],
+      "fetch": [
+        "node_modules/ember-fetch"
+      ]
     },
-    "target": "ES2022"
+    "types": [
+      "./node_modules/@ember-data-types/adapter/unstable-preview-types",
+      "./node_modules/@ember-data-types/graph/unstable-preview-types",
+      "./node_modules/@ember-data-types/json-api/unstable-preview-types",
+      "./node_modules/@ember-data-types/legacy-compat/unstable-preview-types",
+      "./node_modules/@ember-data-types/model/unstable-preview-types",
+      "./node_modules/@ember-data-types/request-utils/unstable-preview-types",
+      "./node_modules/@ember-data-types/request/unstable-preview-types",
+      "./node_modules/@ember-data-types/serializer/unstable-preview-types",
+      "./node_modules/@ember-data-types/store/unstable-preview-types",
+      "./node_modules/@ember-data-types/tracking/unstable-preview-types",
+      "./node_modules/@warp-drive-types/core-types/unstable-preview-types",
+      "./node_modules/ember-data-types/unstable-preview-types",
+      "@ember-data-types/adapter/unstable-preview-types",
+      "@ember-data-types/graph/unstable-preview-types",
+      "@ember-data-types/json-api/unstable-preview-types",
+      "@ember-data-types/legacy-compat/unstable-preview-types",
+      "@ember-data-types/model/unstable-preview-types",
+      "@ember-data-types/request-utils/unstable-preview-types",
+      "@ember-data-types/request/unstable-preview-types",
+      "@ember-data-types/serializer/unstable-preview-types",
+      "@ember-data-types/store/unstable-preview-types",
+      "@ember-data-types/tracking/unstable-preview-types",
+      "@warp-drive-types/core-types/unstable-preview-types",
+      "ember-data-types/unstable-preview-types",
+      "ember-source/types",
+      "ember-source/types"
+      // "vite/client"
+    ],
+    "target": "ES2022", // ESNEXT
+    "module": "ES2022",
+    "experimentalDecorators": true
   },
   "glint": {
     "environment": "ember-loose"
-  }
+  },
+  "exclude": [
+    "blueprints",
+    "tmp"
+  ]
 }

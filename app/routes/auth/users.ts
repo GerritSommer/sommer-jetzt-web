@@ -41,8 +41,9 @@ export default class AuthUsersRoute extends Route {
     },
   };
 
-  async model(params: AuthUsersQueryParams) {
-    const { number, size, sortDirection, sortProperty, search, role } = params;
+  model(parameters: AuthUsersQueryParams) {
+    const { number, size, sortDirection, sortProperty, search, role } =
+      parameters;
     const query: QueryParams = {
       page: { number, size },
       sort: { sortDirection, sortProperty },
@@ -60,11 +61,11 @@ export default class AuthUsersRoute extends Route {
       };
     }
 
-    return (await this.store.query(
-      'user',
-      query,
-    )) as DS.AdapterPopulatedRecordArray<UserModel> & { meta: DataArrayMeta };
+    return this.store.query('user', query);
   }
 }
 
 export type AuthUsersRouteModel = ModelFrom<AuthUsersRoute>;
+//  as DS.AdapterPopulatedRecordArray<AuthUsersIndexRouteModel> & {
+//       meta: DataArrayMeta;
+//     }

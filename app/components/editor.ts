@@ -1,5 +1,7 @@
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
+import { service } from '@ember/service';
+import type Store from '@ember-data/store';
 
 import { modifier } from 'ember-modifier';
 import { Editor } from '@tiptap/core';
@@ -20,6 +22,11 @@ import TextAlign from '@tiptap/extension-text-align';
 import { tracked } from '@glimmer/tracking';
 import { CodeBlockLowlight } from '@tiptap/extension-code-block-lowlight';
 import { common, createLowlight } from 'lowlight';
+import Dropcursor from '@tiptap/extension-dropcursor';
+import Image from '@tiptap/extension-image';
+import type ModelRegistry from 'ember-data/types/registries/model';
+import type { UploadFile } from 'ember-file-upload/upload-file';
+import type { File } from 'ember-ui/models/user';
 
 export type TextAction =
   | 'bold'
@@ -43,12 +50,14 @@ export type TextAction =
   | 'alignRight'
   | 'alignJustify'
   | 'undo'
-  | 'redo';
+  | 'redo'
+  | 'toggleImagePicker';
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 export interface ActionOptions {
   level?: HeadingLevel;
   color?: string;
+  url?: string;
 }
 
 // TODO: dropdowns for headings and colors
@@ -60,16 +69,20 @@ interface EditorComponentSignature {
   Args: {
     onSave: (content: string) => void;
     content: string;
+    onAddImage?: (file: UploadFile) => void;
+    images: File[];
+    // model: ModelRegistry[keyof ModelRegistry];
   };
 }
 
 export default class EditorComponent extends Component<EditorComponentSignature> {
+  @service declare store: Store;
+
   declare editor: Editor;
 
-  @tracked
-  canUndo = false;
-  @tracked
-  canRedo = false;
+  @tracked canUndo = false;
+  @tracked canRedo = false;
+  @tracked showImagePicker = false;
 
   setupEditor = modifier((element) => {
     if (this.editor) return;
@@ -125,6 +138,8 @@ export default class EditorComponent extends Component<EditorComponentSignature>
           types: ['heading', 'paragraph'],
         }),
         Highlight,
+        Image,
+        Dropcursor,
       ],
       content: this.args.content,
       onUpdate: this.updateReactiveProperties,
@@ -137,10 +152,39 @@ export default class EditorComponent extends Component<EditorComponentSignature>
     this.canRedo = this.editor?.can().chain().focus().redo().run();
   }
 
+  // @action
+  // async onAddImage(file) {
+  //   const applicationAdapter = this.store.adapterFor('application');
+  //   const { namespace, host } = applicationAdapter;
+  //   try {
+  //     const response = await file.upload(
+  //       `${host}/${namespace}/blog_posts/2/upload_images`,
+  //       {
+  //         fileKey: 'blog_post[images]',
+  //         withCredentials: true,
+  //       },
+  //     );
+  //     const data = await response.json();
+  //     if (response.ok) {
+  //       const post = this.store.peekRecord('blog-post', data.data.id);
+  //       debugger;
+  //     } else {
+  //       console.log(data);
+  //     }
+  //   } catch (response) {
+  //     console.error(`File upload failed: ${response}`);
+  //   }
+  // }
+
   @action
   saveContent() {
     const content = this.editor.getHTML();
     this.args.onSave(content);
+  }
+
+  @action
+  toggleImagePicker() {
+    this.showImagePicker = !this.showImagePicker;
   }
 
   @action
@@ -232,6 +276,9 @@ export default class EditorComponent extends Component<EditorComponentSignature>
         break;
       case 'redo':
         this.editor.chain().focus().redo().run();
+        break;
+      case 'toggleImagePicker':
+        this.toggleImagePicker();
         break;
     }
   }

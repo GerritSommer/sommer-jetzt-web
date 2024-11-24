@@ -4,12 +4,12 @@ import { service } from '@ember/service';
 import { reject, resolve } from 'rsvp';
 import { getOwner } from '@ember/owner';
 
-import type Store from '@ember-data/store';
 import type CurrentService from '../services/current';
 import type UserModel from '../models/user';
+import type StoreService from 'ember-ui/services/store';
 
 export default class HttpCookieAuthenticator extends Base {
-  @service declare store: Store;
+  @service declare store: StoreService;
   @service declare current: CurrentService;
 
   authenticationPath = 'api/sessions';
