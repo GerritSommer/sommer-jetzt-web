@@ -7,9 +7,13 @@
   />
   <div {{this.setupEditor}}></div>
   <div>
-    <Forms::Button {{on "click" this.saveContent}}>
+    <button
+      class="button primary"
+      type="button"
+      {{on "click" this.saveContent}}
+    >
       Save post
-    </Forms::Button>
+    </button>
   </div>
 </div>
 showImagePicker

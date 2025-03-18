@@ -6,10 +6,14 @@
         Users
       </Typography::H2>
       <div class="ml-auto">
-        <Link @type="button" @variant="primary" @route="auth.users.new">
+        <LinkTo @route="auth.users.new" class="button primary">
           {{svg-jar "plus" class="inline-block"}}
           New user
-        </Link>
+        </LinkTo>
+        {{!-- <Link @type="button" @variant="primary" @route="auth.users.new">
+          {{svg-jar "plus" class="inline-block"}}
+          New user
+        </Link> --}}
       </div>
     </div>
     <div class="flex mb-8">
@@ -23,9 +27,9 @@
         <Dropdown>
           <:trigger as |DropdownTrigger|>
             <DropdownTrigger>
-              <Forms::Button
-                @variant="secondary"
-                class="inline-flex items-center gap-1 font-medium"
+              <button
+                class="button"
+                {{! class="inline-flex items-center gap-1 font-medium" }}
               >
                 <span>
                   Roles
@@ -33,7 +37,7 @@
                 <span>
                   {{svg-jar "chevron-down" class="text-lg"}}
                 </span>
-              </Forms::Button>
+              </button>
             </DropdownTrigger>
           </:trigger>
           <:content as |DropdownContent|>
@@ -66,12 +70,13 @@
             </DropdownContent>
           </:content>
         </Dropdown>
-        <Dropdown>
+        {{!-- <Dropdown>
           <:trigger as |DropdownTrigger|>
             <DropdownTrigger>
-              <Forms::Button
-                @variant="secondary"
-                class="inline-flex items-center gap-1 font-medium"
+              <button
+                class="button"
+                type="button"
+                {{! class="inline-flex items-center gap-1 font-medium" }}
               >
                 <span>
                   Items per page
@@ -79,7 +84,7 @@
                 <span>
                   {{svg-jar "chevron-down" class="text-lg"}}
                 </span>
-              </Forms::Button>
+              </button>
             </DropdownTrigger>
           </:trigger>
           <:content as |DropdownContent|>
@@ -122,7 +127,7 @@
               </ul>
             </DropdownContent>
           </:content>
-        </Dropdown>
+        </Dropdown>--}}
       </div>
     </div>
     <Table>
@@ -142,7 +147,7 @@
             </span>
             <Table::Header::SortButton
               @property="role"
-              @sort={{this.meta.sort}}
+              @sort={{this.model.meta.sort}}
               class="invisible group-hover/table-header-cell:visible"
             />
           </Table::Header::Th>
@@ -152,7 +157,7 @@
             </span>
             <Table::Header::SortButton
               @property="updatedAt"
-              @sort={{this.meta.sort}}
+              @sort={{this.model.meta.sort}}
               class="invisible group-hover/table-header-cell:visible"
             />
           </Table::Header::Th>
@@ -162,7 +167,7 @@
             </span>
             <Table::Header::SortButton
               @property="createdAt"
-              @sort={{this.meta.sort}}
+              @sort={{this.model.meta.sort}}
               class="invisible group-hover/table-header-cell:visible"
             />
           </Table::Header::Th>
@@ -197,6 +202,6 @@
         {{/each}}
       </:body>
     </Table>
-    <Table::Pagination @meta={{this.meta}} />
+    <Table::Pagination @meta={{this.model.meta}} />
   </Layout::Main>
 </div>

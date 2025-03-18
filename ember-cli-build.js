@@ -9,6 +9,9 @@ module.exports = function (defaults) {
     'ember-simple-auth': {
       useSessionSetupMethod: true,
     },
+    autoImport: {
+      forbidEval: true,
+    },
 
     // Add options here
   });

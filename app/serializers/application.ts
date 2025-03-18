@@ -8,10 +8,10 @@ import type { ModelSchema } from 'ember-data';
 export type UnknownObject = Record<string, any>;
 
 export default class ApplicationSerializer extends JSONAPISerializer {
-  attrs = {
-    updatedAt: { serialize: false },
-    createdAt: { serialize: false },
-  };
+  // attrs = {
+  //   updatedAt: { serialize: false },
+  //   createdAt: { serialize: false },
+  // };
 
   normalizeArrayResponse(
     store: Store,

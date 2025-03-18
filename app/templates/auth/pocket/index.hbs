@@ -3,8 +3,10 @@
   <Layout::Main class="flex-1">
     <div class="flex">
       <Typography::H2>
-        Users
+        {{@model.meta.pagination.records}}
+        saved links
       </Typography::H2>
+      <p></p>
       {{!-- <div class="ml-auto">
         <Link @type="button" @variant="primary" @route="auth.users.new">
           {{svg-jar "plus" class="inline-block"}}
@@ -12,28 +14,50 @@
         </Link>
       </div> --}}
     </div>
-    <div class="flex mb-8">
+    <div class="flex items-center gap-2 mb-8">
       <Forms::Input
         @type="search"
         @value={{this.search}}
         class="min-w-96"
         placeholder="Search"
       />
-      {{!-- <div class="ml-auto">
+      {{#if this.isLoading}}
+        is loading
+      {{/if}}
+      <div class="ml-auto flex gap-2 items-center">
+        {{!-- <p class="text-sm">
+          {{#if this.selected.length}}
+            {{this.selected.length}}user selected
+          {{else}}
+            <i class="text-gray-400">
+              nothing selected
+            </i>
+          {{/if}}
+        </p> --}}
+        <button
+          class="button"
+          type="button"
+          disabled={{this.selectionEmpty}}
+          {{on "click" (fn this.deleteItems this.selected)}}
+          {{! class="inline-flex items-center gap-1 font-medium" }}
+        >
+          Delete
+        </button>
         <Dropdown>
           <:trigger as |DropdownTrigger|>
             <DropdownTrigger>
-              <Forms::Button
-                @variant="secondary"
-                class="inline-flex items-center gap-1 font-medium"
+              <button
+                class="button"
+                type="button"
+                {{! class="inline-flex items-center gap-1 font-medium" }}
               >
                 <span>
-                  Roles
+                  {{this.sort}}
                 </span>
                 <span>
                   {{svg-jar "chevron-down" class="text-lg"}}
                 </span>
-              </Forms::Button>
+              </button>
             </DropdownTrigger>
           </:trigger>
           <:content as |DropdownContent|>
@@ -42,92 +66,44 @@
             >
               <ul class="text-sm font-medium py-1.5 w-full">
                 <li class="px-2 py-1">
-                  <LinkTo @query={{hash role=""}}>
-                    All roles
+                  <LinkTo @query={{hash sort="newest"}}>
+                    Newest
                   </LinkTo>
                 </li>
                 <hr />
                 <li class="px-2 py-1">
-                  <LinkTo @query={{hash role="admin"}}>
-                    Admin
+                  <LinkTo @query={{hash sort="oldest"}}>
+                    Oldest
                   </LinkTo>
                 </li>
                 <li class="px-2 py-1">
-                  <LinkTo @query={{hash role="owner"}}>
-                    Owner
+                  <LinkTo @query={{hash sort="title"}}>
+                    Title (alphabetic)
                   </LinkTo>
                 </li>
                 <li class="px-2 py-1">
-                  <LinkTo @query={{hash role="guest"}}>
-                    Guest
+                  <LinkTo @query={{hash sort="site"}}>
+                    Site (alphabetic)
                   </LinkTo>
                 </li>
               </ul>
             </DropdownContent>
           </:content>
         </Dropdown>
-        <Dropdown>
-          <:trigger as |DropdownTrigger|>
-            <DropdownTrigger>
-              <Forms::Button
-                @variant="secondary"
-                class="inline-flex items-center gap-1 font-medium"
-              >
-                <span>
-                  Items per page
-                </span>
-                <span>
-                  {{svg-jar "chevron-down" class="text-lg"}}
-                </span>
-              </Forms::Button>
-            </DropdownTrigger>
-          </:trigger>
-          <:content as |DropdownContent|>
-            <DropdownContent
-              class="min-w-36 bg-gradient-to-tr from-white to-slate-50 text-slate-600 border border-gray-200 shadow flex cursor-default select-none items-center rounded outline-none transition-colors"
-            >
-              <ul class="text-sm font-medium w-full py-1">
-                <li>
-                  <LinkTo
-                    @query={{hash size=10}}
-                    class="block hover:bg-gray-200 px-2 py-1"
-                  >
-                    10
-                  </LinkTo>
-                </li>
-                <li>
-                  <LinkTo
-                    @query={{hash size=25}}
-                    class="block hover:bg-gray-200 px-2 py-1"
-                  >
-                    25
-                  </LinkTo>
-                </li>
-                <li>
-                  <LinkTo
-                    @query={{hash size=50}}
-                    class="block hover:bg-gray-200 px-2 py-1"
-                  >
-                    50
-                  </LinkTo>
-                </li>
-                <li>
-                  <LinkTo
-                    @query={{hash size=100}}
-                    class="block hover:bg-gray-200 px-2 py-1"
-                  >
-                    100
-                  </LinkTo>
-                </li>
-              </ul>
-            </DropdownContent>
-          </:content>
-        </Dropdown>
-      </div> --}}
+      </div>
     </div>
     <Table>
       <:header>
         <tr>
+          <Table::Header::Th class="group/table-header-cell">
+            <Forms::Checkbox
+              @isChecked={{this.allSelected}}
+              @onChange={{this.selectAll}}
+              @label="Select all"
+              @hideLabel={{true}}
+              @indeterminate={{this.someSelected}}
+            />
+          </Table::Header::Th>
           <Table::Header::Th class="group/table-header-cell">
             Preview
             {{!-- <Table::Header::SortButton
@@ -157,36 +133,48 @@
         {{#each @model as |pocket|}}
           <tr>
             <Table::Body::Td>
-              {{#if pocket.hasImage}}
+              <Forms::Checkbox
+                @isChecked={{includes this.selected pocket}}
+                @onChange={{fn this.select pocket}}
+                @label="Select item"
+                @hideLabel={{true}}
+              />
+            </Table::Body::Td>
+            <Table::Body::Td>
+              {{#if pocket.topImageUrl}}
                 <img
                   src={{pocket.topImageUrl}}
                   target="_blank"
                   alt=""
-                  class="h-24 w-24"
+                  class="h-24 w-24 object-cover"
                 />
+              {{else}}
+                <div class="h-24 w-24 rounded bg-gray-400"></div>
               {{/if}}
             </Table::Body::Td>
             <Table::Body::Td scope="row" class="font-medium">
-              <a href={{pocket.resolvedUrl}}>
+              <a href={{pocket.resolvedUrl}} target="_blank" class="truncate">
+                {{pocket.givenTitle}}
+                <br />
                 {{pocket.resolvedTitle}}
               </a>
-              {{!-- <LinkTo
-                @route="auth.users.user"
-                @model={{user}}
-                class="text-blue-600 flex items-center gap-2"
-              >
-                <Users::Avatar
-                  @user={{user}}
-                  class="w-2em h-2em text-slate-200"
-                />
-                {{user.name}}
-              </LinkTo> --}}
+              <p class="whitespace-normal">
+                {{pocket.excerpt}}
+              </p>
             </Table::Body::Td>
-            <Table::Body::Td class="text-right" />
+            <Table::Body::Td class="text-right">
+              <button
+                class="button"
+                {{on "click" (fn this.deleteItem pocket)}}
+                {{! class="inline-flex items-center gap-1 font-medium" }}
+              >
+                Delete
+              </button>
+            </Table::Body::Td>
           </tr>
         {{/each}}
       </:body>
     </Table>
-    <Table::Pagination @meta={{this.meta}} />
+    <Table::Pagination @meta={{@model.meta}} />
   </Layout::Main>
 </div>

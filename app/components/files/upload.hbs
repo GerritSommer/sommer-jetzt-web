@@ -16,8 +16,9 @@
           </h3>
           <button
             type="button"
-            class="w-6 h-6 rounded hover:bg-gray-100 flex items-center justify-center text-lg -right-3 -top-3 relative hover-bg-gray-200"
+            class="button"
             {{on "click" @toggleModal}}
+            {{! class="w-6 h-6 rounded hover:bg-gray-100 flex items-center justify-center text-lg -right-3 -top-3 relative hover-bg-gray-200" }}
           >
             {{svg-jar "close"}}
           </button>
@@ -74,9 +75,9 @@
         {{/if}}
       </div>
       <div class="sticky bottom-0 py-2 bg-white">
-        <Forms::Button>
+        <button class="button">
           Close
-        </Forms::Button>
+        </button>
       </div>
     </FileDropzone>
   {{/let}}

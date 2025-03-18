@@ -33,7 +33,7 @@ interface QueryParams {
 
 export default class ApplicationAdapter extends JSONAPIAdapter {
   namespace = 'api';
-  host = 'http://localhost:3000';
+  host = 'https://localhost:3000';
   useFetch = true;
 
   ajaxOptions(

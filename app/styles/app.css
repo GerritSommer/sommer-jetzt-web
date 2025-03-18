@@ -1,5 +1,7 @@
 /* Ember supports plain CSS out of the box. More info: https://cli.emberjs.com/release/advanced-use/stylesheets/ */
 @import "components/ember-power-select.css";
+@import "base/button.css";
+@import "base/input.css";
 /* @import "ember-basic-dropdown/vendor/ember-basic-dropdown.css"; */
 .ember-basic-dropdown-content {
   position: absolute;

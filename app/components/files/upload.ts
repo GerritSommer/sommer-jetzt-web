@@ -36,7 +36,6 @@ export default class FilesUploadComponent extends Component<Args> {
     const remainingBytes = size - loaded;
     const remainingMs = remainingBytes / rate;
 
-    console.log(remainingMs);
     return remainingMs;
     // const duration = intervalToDuration({ start: 0, end: remainingMs });
 
