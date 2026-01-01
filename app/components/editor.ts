@@ -24,7 +24,6 @@ import { CodeBlockLowlight } from '@tiptap/extension-code-block-lowlight';
 import { common, createLowlight } from 'lowlight';
 import Dropcursor from '@tiptap/extension-dropcursor';
 import Image from '@tiptap/extension-image';
-import type ModelRegistry from 'ember-data/types/registries/model';
 import type { UploadFile } from 'ember-file-upload/upload-file';
 import type { File } from 'ember-ui/models/user';
 
@@ -142,7 +141,7 @@ export default class EditorComponent extends Component<EditorComponentSignature>
         Dropcursor,
       ],
       content: this.args.content,
-      onUpdate: this.updateReactiveProperties,
+      onUpdate: () => this.updateReactiveProperties(),
     });
   });
 

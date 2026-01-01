@@ -17,33 +17,40 @@ module.exports = function (defaults) {
   });
 
   return require('@embroider/compat').compatBuild(app, Webpack, {
-    staticAddonTestSupportTrees: true,
+    staticEmberSource: true,
     staticAddonTrees: true,
-    staticHelpers: true,
-    staticModifiers: true,
-    staticComponents: true,
-    // staticEmberSource: true,
-    splitAtRoutes: ['route.name'], // can also be a RegExp
-    packagerOptions: {
-      webpackConfig: {
-        module: {
-          rules: [
-            {
-              test: /\.css$/i,
-              use: [
-                {
-                  loader: 'postcss-loader',
-                  options: {
-                    postcssOptions: {
-                      config: 'postcss.config.js',
-                    },
-                  },
-                },
-              ],
-            },
-          ],
-        },
-      },
-    },
+    staticAddonTestSupportTrees: true,
   });
+
+  // return require('@embroider/compat').compatBuild(app, Webpack, {
+
+  //   staticAddonTestSupportTrees: true,
+  //   staticAddonTrees: true,
+  //   staticHelpers: true,
+  //   staticModifiers: true,
+  //   staticComponents: true,
+  //   // staticEmberSource: true,
+  //   splitAtRoutes: ['route.name'], // can also be a RegExp
+  //   // packagerOptions: {
+  //   //   webpackConfig: {
+  //   //     module: {
+  //   //       rules: [
+  //   //         {
+  //   //           test: /\.css$/i,
+  //   //           use: [
+  //   //             {
+  //   //               loader: 'postcss-loader',
+  //   //               options: {
+  //   //                 postcssOptions: {
+  //   //                   config: 'postcss.config.js',
+  //   //                 },
+  //   //               },
+  //   //             },
+  //   //           ],
+  //   //         },
+  //   //       ],
+  //   //     },
+  //   //   },
+  //   // },
+  // });
 };

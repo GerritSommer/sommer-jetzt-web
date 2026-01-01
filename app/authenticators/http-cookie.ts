@@ -6,7 +6,18 @@ import { getOwner } from '@ember/owner';
 
 import type CurrentService from '../services/current';
 import type UserModel from '../models/user';
-import type StoreService from 'ember-ui/services/store';
+import type StoreService from '@ember-data/store';
+
+type JsonApiAttributes = Record<string, unknown>;
+
+type UserPayload = {
+  data: {
+    id: string;
+    type: string;
+    attributes?: JsonApiAttributes;
+    relationships?: Record<string, unknown>;
+  };
+} & Record<string, unknown>;
 
 export default class HttpCookieAuthenticator extends Base {
   @service declare store: StoreService;
@@ -17,7 +28,9 @@ export default class HttpCookieAuthenticator extends Base {
   get applicationAdapter() {
     const owner = getOwner(this);
 
-    if (!owner) throw 'no application adapter resolved';
+    if (!owner) {
+      throw new Error('no application adapter resolved');
+    }
 
     // TODO: How do I resolve the correct type? Shouldn't this work automatically
     return owner.lookup('adapter:application') as ApplicationAdapter;
@@ -30,10 +43,12 @@ export default class HttpCookieAuthenticator extends Base {
   async restore() {
     const response = await this.sendRequest('GET');
     if (response.ok) {
-      const userPayload = await response.json();
+      const userPayload = (await response.json()) as UserPayload;
 
-      this.store.pushPayload(userPayload) as UserModel;
-      const user = this.store.peekRecord('user', userPayload.data.id);
+      this.store.pushPayload(userPayload);
+      const user = this.store.peekRecord('user', userPayload.data.id) as
+        | UserModel
+        | null;
 
       if (user) {
         this.current.user = user;
@@ -49,11 +64,12 @@ export default class HttpCookieAuthenticator extends Base {
     const response = await this.sendRequest('POST', options);
 
     if (response.ok) {
-      const userPayload = await response.json();
-      console.table({ ...userPayload });
+      const userPayload = (await response.json()) as UserPayload;
 
-      this.store.pushPayload(userPayload) as UserModel;
-      const user = this.store.peekRecord('user', userPayload.data.id);
+      this.store.pushPayload(userPayload);
+      const user = this.store.peekRecord('user', userPayload.data.id) as
+        | UserModel
+        | null;
       if (user) {
         this.current.user = user;
       }

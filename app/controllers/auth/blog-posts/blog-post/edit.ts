@@ -3,7 +3,7 @@ import { action } from '@ember/object';
 import { service } from '@ember/service';
 import type { UploadFile } from 'ember-file-upload/upload-file';
 import type { AuthBlogPostsBlogPostRouteModel } from 'ember-ui/routes/auth/blog-posts/blog-post';
-import type StoreService from 'ember-ui/services/store';
+import type StoreService from '@ember-data/store';
 
 export default class AuthBlogPostsBlogPostEditController extends Controller {
   @service declare store: StoreService;

@@ -5,7 +5,7 @@ import type RouterService from '@ember/routing/router-service';
 import { debounce } from '@ember/runloop';
 import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
-import type StoreService from '../../../services/store';
+import type StoreService from '@ember-data/store';
 import fetch from 'fetch';
 import type PocketModel from '../../../models/pocket';
 

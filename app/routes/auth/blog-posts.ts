@@ -1,7 +1,7 @@
 import { service } from '@ember/service';
 import Route from '@ember/routing/route';
 
-import type StoreService from 'ember-ui/services/store';
+import type StoreService from '@ember-data/store';
 import type { ModelFrom } from 'ember-ui/helpers/types/model-from';
 import type BlogPostModel from 'ember-ui/models/blog-post';
 import type { DataArrayMeta } from 'global';

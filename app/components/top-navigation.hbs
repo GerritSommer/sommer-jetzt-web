@@ -1,12 +1,11 @@
-<header class="w-full">
+<header class="top-navigation">
   <nav
     aria-label="settings navigation"
-    class="mt-3 mb-2 flex items-center px-8"
   >
-    <h1 class="flex items-center">
-      <LinkTo @route="application" class="flex items-center gap-3">
+    <h1>
+      <LinkTo @route="application">
         {{svg-jar "sun" width="2em" height="2em" class="text-black"}}
-        <span class="flex text-xl font-bold">
+        <span>
           sommer
           <small>
             .jetzt
@@ -14,17 +13,33 @@
         </span>
       </LinkTo>
     </h1>
-    <ul class="ml-6 flex gap-2">
+    <ul>
       <li>
         <LinkTo
           @route="auth"
-          class="py-1 px-2 rounded"
-          @activeClass="bg-slate-100"
+          @activeClass="is-active"
         >
           Admin
+        </LinkTo>
+      </li>
+      <li>
+        <LinkTo
+          @route="auth.users"
+          @activeClass="is-active"
+        >
+          Users
+        </LinkTo>
+      </li>
+      <li>
+        <LinkTo
+          @route="auth.blog-posts"
+          @activeClass="is-active"
+        >
+          Blog
         </LinkTo>
       </li>
     </ul>
     <TopNavigation::Right />
   </nav>
+
 </header>

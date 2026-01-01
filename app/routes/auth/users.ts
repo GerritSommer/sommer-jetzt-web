@@ -1,6 +1,6 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
-import type StoreService from '../../services/store';
+import type StoreService from '@ember-data/store';
 import type UserModel from '../../models/user';
 // eslint-disable-next-line ember/use-ember-data-rfc-395-imports
 import type DS from 'ember-data';

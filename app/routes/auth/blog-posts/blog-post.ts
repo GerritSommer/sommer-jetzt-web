@@ -1,7 +1,7 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import type { ModelFrom } from 'ember-ui/helpers/types/model-from';
-import type StoreService from 'ember-ui/services/store';
+import type StoreService from '@ember-data/store';
 
 export default class AuthBlogPostsBlogPostRoute extends Route {
   @service declare store: StoreService;

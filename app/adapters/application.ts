@@ -1,9 +1,6 @@
 import JSONAPIAdapter from '@ember-data/adapter/json-api';
 import { underscore } from '@ember/string';
-import type { ModelSchema } from 'ember-data';
 import type ModelRegistry from 'ember-data/types/registries/model';
-import type { UnknownObject } from 'ember-ui/serializers/application';
-import type RSVP from 'rsvp';
 
 interface QueryParams {
   filter?: { property: string; value: string };
@@ -53,7 +50,6 @@ export default class ApplicationAdapter extends JSONAPIAdapter {
   urlForQuery<K extends keyof ModelRegistry>(query: QueryParams, modelName: K) {
     // https://github.com/stas/jsonapi.rb?tab=readme-ov-file#filtering-and-sorting
     if (query.sort && typeof query.sort !== 'string') {
-      query;
       const { sortDirection, sortProperty } = query.sort;
       const modifier = sortDirection === 'desc' ? '-' : '';
       query.sort = `${modifier}${underscore(sortProperty)}`;

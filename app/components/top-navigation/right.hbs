@@ -1,12 +1,12 @@
-<ul class="flex gap-4 ml-auto items-center">
+<ul class="top-right-navigation">
   <li>
     <Dropdown>
       <:trigger as |DropdownTrigger|>
         <DropdownTrigger>
-          <button type="button" class="text-3xl text-gray-600">
+          <button type="button">
             <Users::Avatar
               @user={{this.current.user}}
-              class="w-1em h-1em text-slate-300"
+              class="small"
             />
             <span class="sr-only">
               User settings
@@ -15,9 +15,7 @@
         </DropdownTrigger>
       </:trigger>
       <:content as |DropdownContent|>
-        <DropdownContent
-          class="border border-gray-200 shadow flex cursor-default select-none items-center rounded px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
-        >
+        <DropdownContent>
           <ul>
             {{#if this.session.isAuthenticated}}
               <li

@@ -4,7 +4,7 @@ import Route from '@ember/routing/route';
 import type Transition from '@ember/routing/transition';
 import { service } from '@ember/service';
 import type { ModelFrom } from 'ember-ui/helpers/types/model-from';
-import type StoreService from 'ember-ui/services/store';
+import type StoreService from '@ember-data/store';
 
 export interface AuthPocketParams {
   // state: 'unread' | 'archive' | 'all';

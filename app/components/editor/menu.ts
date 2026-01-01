@@ -1,5 +1,5 @@
 import templateOnlyComponent from '@ember/component/template-only';
-import type { ActionOptions, TextAction } from '../editor';
+import type { TextAction } from '../editor';
 
 interface EditorMenuSignature {
   Element: HTMLElement;

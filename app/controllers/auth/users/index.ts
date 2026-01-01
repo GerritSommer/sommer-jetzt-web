@@ -2,7 +2,7 @@ import { service } from '@ember/service';
 import Controller from '@ember/controller';
 
 import type { ModelFrom } from 'ember-ui/helpers/types/model-from';
-import type StoreService from 'ember-ui/services/store';
+import type StoreService from '@ember-data/store';
 import type RouterService from '@ember/routing/router-service';
 import type AuthUsersIndexRoute from 'ember-ui/routes/auth/users/index';
 import { tracked } from '@glimmer/tracking';
