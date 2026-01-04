@@ -6,7 +6,9 @@ module('Unit | Controller | auth/blog-posts/blog-post/edit', function (hooks) {
 
   // TODO: Replace this with your real tests.
   test('it exists', function (assert) {
-    let controller = this.owner.lookup('controller:auth/blog-posts/blog-post/edit');
+    const controller = this.owner.lookup(
+      'controller:auth/blog-posts/blog-post/edit',
+    );
     assert.ok(controller);
   });
 });

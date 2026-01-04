@@ -1,9 +1,14 @@
 <ul class="top-right-navigation">
   <li>
-    <Dropdown>
+    <Dropdown @placement="bottom-end">
       <:trigger as |DropdownTrigger|>
-        <DropdownTrigger>
-          <button type="button">
+        <DropdownTrigger as |trigger|>
+          <button
+            type="button"
+            {{trigger.register}}
+            {{on "click" trigger.onClick}}
+            {{on "keydown" trigger.onKeydown}}
+          >
             <Users::Avatar
               @user={{this.current.user}}
               class="small"
@@ -15,11 +20,16 @@
         </DropdownTrigger>
       </:trigger>
       <:content as |DropdownContent|>
-        <DropdownContent>
-          <ul>
+        <DropdownContent as |content|>
+          <ul
+            class="dropdown-menu"
+            tabindex="-1"
+            {{content.register}}
+            {{on "keydown" content.onKeydown}}
+          >
             {{#if this.session.isAuthenticated}}
               <li
-                class="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+                class="dropdown-menu__item"
               >
                 <p>
                   <span class="text-xs text-gray-600">
@@ -36,7 +46,7 @@
                 </p>
               </li>
               <li
-                class="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+                class="dropdown-menu__item"
               >
                 <button
                   type="button"
@@ -51,7 +61,7 @@
               </li>
             {{else}}
               <li
-                class="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+                class="dropdown-menu__item"
               >
                 You are logged out:
                 <LinkTo @route="login.index">

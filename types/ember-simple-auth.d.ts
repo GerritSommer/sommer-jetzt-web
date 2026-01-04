@@ -20,7 +20,10 @@ declare module 'ember-simple-auth/services/session' {
 
     authenticate(authenticator: string, ...args: unknown[]): Promise<void>;
     invalidate(...args: unknown[]): Promise<unknown>;
-    requireAuthentication(transition: Transition, routeOrCallback: string | Callback): boolean;
+    requireAuthentication(
+      transition: Transition,
+      routeOrCallback: string | Callback,
+    ): boolean;
     prohibitAuthentication(routeOrCallback: string | Callback): boolean;
     handleAuthentication(routeAfterAuthentication: string): void;
     handleInvalidation(routeAfterInvalidation: string): void;
@@ -81,7 +84,7 @@ declare module 'ember-simple-auth/session-stores/adaptive' {
 declare module 'ember-simple-auth/session-stores/ephemeral' {
   import BaseSessionStore from 'ember-simple-auth/session-stores/base';
 
-  export default class extends BaseSessionStore { }
+  export default class extends BaseSessionStore {}
 }
 
 declare module 'ember-simple-auth/session-stores/session-storage' {
@@ -95,7 +98,7 @@ declare module 'ember-simple-auth/session-stores/session-storage' {
 declare module 'ember-simple-auth/authenticators/test' {
   import BaseAuthenticator from 'ember-simple-auth/authenticators/base';
 
-  export default class extends BaseAuthenticator { }
+  export default class extends BaseAuthenticator {}
 }
 
 declare module 'ember-simple-auth/authenticators/devise' {
@@ -112,7 +115,7 @@ declare module 'ember-simple-auth/authenticators/devise' {
 declare module 'ember-simple-auth/authenticators/oauth2-implicit-grant' {
   import BaseAuthenticator from 'ember-simple-auth/authenticators/base';
 
-  export default class extends BaseAuthenticator { }
+  export default class extends BaseAuthenticator {}
 }
 
 declare module 'ember-simple-auth/authenticators/oauth2-password-grant' {
@@ -129,7 +132,7 @@ declare module 'ember-simple-auth/authenticators/oauth2-password-grant' {
 declare module 'ember-simple-auth/authenticators/torii' {
   import BaseAuthenticator from 'ember-simple-auth/authenticators/base';
 
-  export default class extends BaseAuthenticator { }
+  export default class extends BaseAuthenticator {}
 }
 
 declare module 'ember-simple-auth/test-support' {

@@ -4,7 +4,7 @@ import type { ModelFrom } from '../../../../helpers/types/model-from';
 
 export default class AuthUsersUserEditRoute extends Route {
   model() {
-    return this.modelFor('auth.users.user') as AuthUsersUserRouteModel;
+    return this.modelFor('auth.users.user');
   }
 }
 

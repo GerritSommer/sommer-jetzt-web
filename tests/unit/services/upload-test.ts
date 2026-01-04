@@ -6,7 +6,7 @@ module('Unit | Service | upload', function (hooks) {
 
   // TODO: Replace this with your real tests.
   test('it exists', function (assert) {
-    let service = this.owner.lookup('service:upload');
+    const service = this.owner.lookup('service:upload');
     assert.ok(service);
   });
 });

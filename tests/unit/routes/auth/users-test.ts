@@ -5,7 +5,7 @@ module('Unit | Route | auth/users', function (hooks) {
   setupTest(hooks);
 
   test('it exists', function (assert) {
-    let route = this.owner.lookup('route:auth/users');
+    const route = this.owner.lookup('route:auth/users');
     assert.ok(route);
   });
 });

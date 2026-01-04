@@ -5,7 +5,7 @@ module('Unit | Route | auth/pocket', function (hooks) {
   setupTest(hooks);
 
   test('it exists', function (assert) {
-    let route = this.owner.lookup('route:auth/pocket');
+    const route = this.owner.lookup('route:auth/pocket');
     assert.ok(route);
   });
 });

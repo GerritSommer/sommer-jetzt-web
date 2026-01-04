@@ -12,7 +12,6 @@ module.exports = function (defaults) {
     autoImport: {
       forbidEval: true,
     },
-
     // Add options here
   });
 
@@ -20,6 +19,14 @@ module.exports = function (defaults) {
     staticEmberSource: true,
     staticAddonTrees: true,
     staticAddonTestSupportTrees: true,
+    staticHelpers: true,
+    staticModifiers: true,
+    staticComponents: true,
+    // splitAtRoutes: ['route1', 'route2'],
+    packagerOptions: {
+      webpackConfig: {},
+    },
+    extraPublicTrees: [],
   });
 
   // return require('@embroider/compat').compatBuild(app, Webpack, {

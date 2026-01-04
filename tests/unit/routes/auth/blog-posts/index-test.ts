@@ -5,7 +5,7 @@ module('Unit | Route | auth/blog-posts/index', function (hooks) {
   setupTest(hooks);
 
   test('it exists', function (assert) {
-    let route = this.owner.lookup('route:auth/blog-posts/index');
+    const route = this.owner.lookup('route:auth/blog-posts/index');
     assert.ok(route);
   });
 });

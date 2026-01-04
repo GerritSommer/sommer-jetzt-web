@@ -6,7 +6,7 @@ module('Unit | Controller | auth/pocket', function (hooks) {
 
   // TODO: Replace this with your real tests.
   test('it exists', function (assert) {
-    let controller = this.owner.lookup('controller:auth/pocket');
+    const controller = this.owner.lookup('controller:auth/pocket');
     assert.ok(controller);
   });
 });

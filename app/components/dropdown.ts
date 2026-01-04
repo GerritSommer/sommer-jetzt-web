@@ -1,22 +1,20 @@
-import templateOnlyComponent from '@ember/component/template-only';
-import type { ComponentLike } from '@glint/template';
-import type { BasicDropdownContentSignature } from 'ember-basic-dropdown/components/basic-dropdown-content';
-import type { BasicDropdownTriggerSignature } from 'ember-basic-dropdown/components/basic-dropdown-trigger';
+import Component from '@glimmer/component';
+import { guidFor } from '@ember/object/internals';
 
 interface DropdownSignature {
-  Element: HTMLElement;
-  Blocks: {
-    trigger: [ComponentLike<BasicDropdownTriggerSignature>];
-    content: [ComponentLike<BasicDropdownContentSignature>];
-  };
+  Element: HTMLDivElement;
   Args: {
-    label?: string | number;
+    label?: string;
+  };
+  Blocks: {
+    default: [];
   };
 }
 
-const Dropdown = templateOnlyComponent<DropdownSignature>();
-
-export default Dropdown;
+export default class Dropdown extends Component<DropdownSignature> {
+  menuId = `dropdown-menu-${guidFor(this)}`;
+  anchorName = `--dropdown-anchor-${guidFor(this)}`;
+}
 
 declare module '@glint/environment-ember-loose/registry' {
   export default interface Registry {

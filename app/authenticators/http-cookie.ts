@@ -46,9 +46,10 @@ export default class HttpCookieAuthenticator extends Base {
       const userPayload = (await response.json()) as UserPayload;
 
       this.store.pushPayload(userPayload);
-      const user = this.store.peekRecord('user', userPayload.data.id) as
-        | UserModel
-        | null;
+      const user = this.store.peekRecord(
+        'user',
+        userPayload.data.id,
+      ) as UserModel | null;
 
       if (user) {
         this.current.user = user;
@@ -67,9 +68,10 @@ export default class HttpCookieAuthenticator extends Base {
       const userPayload = (await response.json()) as UserPayload;
 
       this.store.pushPayload(userPayload);
-      const user = this.store.peekRecord('user', userPayload.data.id) as
-        | UserModel
-        | null;
+      const user = this.store.peekRecord(
+        'user',
+        userPayload.data.id,
+      ) as UserModel | null;
       if (user) {
         this.current.user = user;
       }

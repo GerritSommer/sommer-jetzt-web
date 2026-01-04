@@ -21,7 +21,7 @@ Router.map(function () {
       });
       this.route('new');
     });
-    this.route('pocket', function() {
+    this.route('pocket', function () {
       this.route('verified');
     });
   });
