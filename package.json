@@ -73,7 +73,6 @@
     "ember-cli-terser": "^4.0.2",
     "ember-cli-update": "^2.0.1",
     "ember-data": "~5.3.10",
-    "ember-fetch": "^8.1.2",
     "ember-file-upload": "^9.1.0",
     "ember-load-initializers": "^3.0.1",
     "ember-modifier": "^4.2.0",

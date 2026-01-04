@@ -1,6 +1,5 @@
 import Service from '@ember/service';
 import { service } from '@ember/service';
-import fetch from 'fetch';
 
 import type Store from '@ember-data/store';
 
