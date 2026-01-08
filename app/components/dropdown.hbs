@@ -1,4 +1,19 @@
-<div class="dropdown">
-  <button popovertarget="mypopover">Toggle the popover</button>
-<menu id="mypopover" popover>Popover content</menu>
-</div>
+<BasicDropdown as |dropdown|>
+  {{!-- <button
+    type="button"
+    class="trigger-bootstrap-feel"
+    {{on "click" dropdown.actions.toggle}}
+  >
+    {{yield to="trigger"}}
+  </button> --}}
+  {{#if (has-block "custom-trigger")}}
+    {{yield dropdown to="custom-trigger"}}
+  {{else}}
+    <dropdown.Trigger class="trigger-bootstrap-feel">
+      {{yield to="trigger"}}
+    </dropdown.Trigger>
+  {{/if}}
+  <dropdown.Content class="content-bootstrap-feel slide-fade">
+    {{yield dropdown to="content"}}
+  </dropdown.Content>
+</BasicDropdown>

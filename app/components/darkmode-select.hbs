@@ -1,0 +1,54 @@
+<Dropdown @placement="bottom-end">
+  <:custom-trigger as |dropdown|>
+    <button
+      type="button"
+      class="darkmode-select-trigger"
+      data-ebd-id="{{dropdown.uniqueId}}-trigger"
+      {{on "click" dropdown.actions.toggle}}
+      aria-label="Change theme ({{this.triggerLabel}})"
+    >
+      {{svg-jar this.triggerIcon width="1.5em" height="1.5em"}}
+    </button>
+  </:custom-trigger>
+  <:content as |dropdown|>
+    <ul class="darkmode-select-menu" role="listbox" aria-label="Theme options">
+      {{#each this.options as |option|}}
+        <li>
+          <button
+            type="button"
+            role="option"
+            class="darkmode-select-option
+              {{if (eq this.theme.preference option.value) 'is-active'}}"
+            aria-selected={{eq this.theme.preference option.value}}
+            {{on "click" (fn this.chooseTheme option.value)}}
+            {{on "click" dropdown.actions.toggle}}
+          >
+            <span class="darkmode-select-option-icon">
+              {{svg-jar option.icon width="1.25em" height="1.25em"}}
+            </span>
+            <span class="darkmode-select-option-body">
+              <span class="darkmode-select-option-title">
+                {{option.label}}
+              </span>
+              <small>
+                {{option.description}}
+                {{#if
+                  (and
+                    (eq option.value "system")
+                    (eq this.theme.preference option.value)
+                  )
+                }}
+                  {{#if (eq this.theme.appliedTheme "dark")}}
+                    Dark mode
+                  {{else}}
+                    Light mode
+                  {{/if}}
+                {{/if}}
+              </small>
+            </span>
+          </button>
+        </li>
+      {{/each}}
+    </ul>
+  </:content>
+</Dropdown>

@@ -1,0 +1,9 @@
+.avatar img {
+  position: relative;
+  border-radius: calc(infinity * 1px);
+  object-fit: cover;
+  object-position: center;
+  border: 2px solid currentcolor;
+  width: 1em;
+  height: 1em;
+}

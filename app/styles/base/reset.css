@@ -14,13 +14,13 @@
 
 /* Only show focus outline when the user is tabbing (not when clicking) */
 
+*:focus-visible {
+  outline: 1px solid #414a66;
+}
+
 /* Except for input and textarea */
 *:focus:not(:is(input, textarea)) {
   outline: none;
-}
-
-*:focus-visible {
-  outline: 1px solid blue;
 }
 
 html {
@@ -37,6 +37,7 @@ html {
 
   /* Prevent the browser from synthesizing missing typefaces */
   font-synthesis: none;
+  /* stylelint-disable-next-line property-no-unknown */
   font-smooth: always;
   -webkit-font-smoothing: subpixel-antialiased;
   -moz-osx-font-smoothing: auto;
@@ -104,13 +105,26 @@ iframe {
 
 input,
 textarea,
-button,
-button:disabled {
+button {
   font: inherit;
   color: inherit;
   border: none;
   border-radius: 0;
   background: none;
+}
+
+button,
+button:disabled {
+  appearance: none;
+  border-radius: 0;
+  text-align: inherit;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  cursor: pointer;
+  border: none;
+  color: inherit;
+  font: inherit;
 }
 
 fieldset {
@@ -125,4 +139,10 @@ a {
 ul,
 ol {
   list-style: none;
+}
+
+hr {
+  border: 0;
+  margin: 0;
+  height: 1px;
 }

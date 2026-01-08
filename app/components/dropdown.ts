@@ -1,23 +1,22 @@
 import Component from '@glimmer/component';
-import { guidFor } from '@ember/object/internals';
+import type { BasicDropdownDefaultBlock } from 'ember-basic-dropdown/components/basic-dropdown';
 
-interface DropdownSignature {
-  Element: HTMLDivElement;
+interface Signature {
   Args: {
-    label?: string;
+    placement?: string; // e.g. 'bottom-start'
+    disabled?: boolean;
   };
   Blocks: {
-    default: [];
+    trigger?: [];
+    'custom-trigger'?: [BasicDropdownDefaultBlock];
+    content: [BasicDropdownDefaultBlock];
   };
 }
 
-export default class Dropdown extends Component<DropdownSignature> {
-  menuId = `dropdown-menu-${guidFor(this)}`;
-  anchorName = `--dropdown-anchor-${guidFor(this)}`;
-}
+export default class DropdownComponent extends Component<Signature> {}
 
 declare module '@glint/environment-ember-loose/registry' {
   export default interface Registry {
-    Dropdown: typeof Dropdown;
+    Dropdown: typeof DropdownComponent;
   }
 }

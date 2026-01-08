@@ -1,0 +1,70 @@
+.darkmode-select-trigger {
+  background: transparent;
+  border: 0;
+  border-radius: 9999px;
+  color: var(--text-default);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  transition: background-color 0.2s ease;
+}
+
+.darkmode-select-trigger:hover,
+.darkmode-select-trigger:focus-visible {
+  cursor: pointer;
+  background-color: rgb(255 255 255 / 10%);
+  outline: none;
+}
+
+.darkmode-select-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 220px;
+}
+
+.darkmode-select-option {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 0.5rem;
+  color: inherit;
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  text-align: left;
+  width: 100%;
+}
+
+.darkmode-select-option:hover,
+.darkmode-select-option:focus-visible {
+  background-color: rgb(255 255 255 / 8%);
+  outline: none;
+  cursor: pointer;
+}
+
+.darkmode-select-option.is-active {
+  background-color: rgb(255 255 255 / 12%);
+  color: var(--text-default);
+}
+
+.darkmode-select-option-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+}
+
+.darkmode-select-option-title {
+  font-weight: 600;
+  display: block;
+}
+
+.darkmode-select-option-body small {
+  color: var(--text-soft);
+  display: block;
+}

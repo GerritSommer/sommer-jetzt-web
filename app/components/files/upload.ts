@@ -5,7 +5,7 @@ import { tracked } from '@glimmer/tracking';
 import type ModelRegistry from 'ember-data/types/registries/model';
 import type { Queue } from 'ember-file-upload/queue';
 import type FileQueueService from 'ember-file-upload/services/file-queue';
-import { UploadFile } from 'ember-file-upload/upload-file';
+import { UploadFile } from 'ember-file-upload';
 
 interface Args {
   uploadImage?: (file: UploadFile) => void;

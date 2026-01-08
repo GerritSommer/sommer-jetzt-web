@@ -10,6 +10,11 @@
   transition-duration: 150ms;
   padding: 0.5em 0.75em;
   border-radius: 0.375em;
+  box-shadow: inset 0 0.5px 0.5px 0 #000;
+  background: linear-gradient(#121212, #101010, #171717);
+  border: 0.5px solid rgb(11 11 13 / 20%);
+  filter: drop-shadow(0 0.75px 0.75px #333);
+  color: var(--text-default);
 
   &:disabled {
     pointer-events: none;
@@ -22,16 +27,8 @@
   }
 }
 
-.button {
-  box-shadow: inset 0 0.5px 0.5px 0 #fff;
-  background: linear-gradient(#ededed, #efefef, #e7e7e7);
-  border: 0.5px solid rgb(11 11 13 / 20%);
-  filter: drop-shadow(0 0.75px 0.75px #ccc);
-  color: #666;
-}
-
 .button.primary {
-  color: #fff;
+  color: #ccc;
   border: 0.5px solid rgb(11 11 13 / 25%);
   filter: drop-shadow(0 1px 1px #ccc);
   box-shadow: inset 0 0.5px 0.5px 0 rgb(212 212 216 / 35%);

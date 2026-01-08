@@ -1,10 +1,8 @@
 <header class="top-navigation">
-  <nav
-    aria-label="settings navigation"
-  >
+  <nav aria-label="settings navigation">
     <h1>
       <LinkTo @route="application">
-        {{svg-jar "sun" width="2em" height="2em" class="text-black"}}
+        {{svg-jar "sun" width="2em" height="2em"}}
         <span>
           sommer
           <small>
@@ -15,26 +13,17 @@
     </h1>
     <ul>
       <li>
-        <LinkTo
-          @route="auth"
-          @activeClass="is-active"
-        >
+        <LinkTo @route="auth" @activeClass="is-active">
           Admin
         </LinkTo>
       </li>
       <li>
-        <LinkTo
-          @route="auth.users"
-          @activeClass="is-active"
-        >
+        <LinkTo @route="auth.users" @activeClass="is-active">
           Users
         </LinkTo>
       </li>
       <li>
-        <LinkTo
-          @route="auth.blog-posts"
-          @activeClass="is-active"
-        >
+        <LinkTo @route="auth.blog-posts" @activeClass="is-active">
           Blog
         </LinkTo>
       </li>

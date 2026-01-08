@@ -11,8 +11,25 @@ This Ember CLI app keeps runtime code inside `app/`, with TypeScript entry point
 - `npm run test` — runs lint plus the Ember test suite in CI mode.
 - `npm run test:ember -- --server` — continuous testing with QUnit in the browser.
 
+## Addons in Use
+This app depends on `ember-truth-helpers`, Vite, Embroider, `svg-jar`, `ember-file-upload`, `ember-simple-auth`, and `tracked-built-ins`. Assume these APIs are available when building features and wire Glint types accordingly.
+
+## Additional CLI Commands
+- `npm run lint` / `npm run lint:fix` — run or auto-fix all linters.
+- `npm run lint:css` / `npm run lint:css:fix` — lint CSS or lint plus fix.
+- `npm run lint:hbs` / `npm run lint:hbs:fix` — lint or fix templates plus Glint.
+- `npm run lint:js` / `npm run lint:js:fix` — lint or fix JavaScript.
+- `npm run lint:types` — run the TypeScript checks.
+- `npm run lint:glint` — run Glint standalone.
+- `npm run start` — start the app locally.
+- `npm run test` — execute the full test suite.
+
 ## Coding Style & Naming Conventions
 Use TypeScript everywhere (Node >=18). Components, modifiers, services, and models follow Ember’s pod-friendly names: PascalCase for component class files (`components/MyWidget.ts`), kebab-case for templates (`components/my-widget.hbs`), and camelCase for helpers. Stick to 2-space indentation. Run ESLint (`npm run lint:js`), Ember Template Lint (`npm run lint:hbs`), Glint (`npm run lint:glint`), Stylelint for CSS, and `lint:types` for type safety. Prettier is configured; never hand-format differently. Template selectors should be `data-test-*` to work with `ember-test-selectors`.
+
+### Class and Modifier Conventions
+- Prefer modifiers instead of lifecycle hooks for DOM work.
+- Avoid using Ember class constructors or lifecycle hooks like `willDestroy`; rely on tracked state and modifiers instead.
 
 ## Testing Guidelines
 QUnit and `ember-qunit` drive tests in `tests/acceptance`, `tests/integration`, and `tests/unit`. Mirror file names of the subject under test (e.g., `components/my-widget-test.ts`). Keep logical groupings via `module('Component | my-widget', ...)` and prefer async test helpers from `@ember/test-helpers`. When adding UI, pair it with an acceptance test; new utilities/services need unit coverage. Run `npm run test` locally plus `npm run test:ember -- --server` during feature work to watch for regressions.

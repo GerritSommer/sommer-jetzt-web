@@ -1,5 +1,5 @@
 {{outlet}}
-<main>
+<main class="login-page">
   <h2>
     Sign in
   </h2>
@@ -8,7 +8,7 @@
       <label for="name">
         User name
       </label>
-      <Input id="name" @value={{this.name}} class="border" />
+      <Input id="name" @value={{this.name}} class="input" />
     </div>
     <div>
       <label for="password">
@@ -18,11 +18,11 @@
         id="password"
         @value={{this.password}}
         @type="password"
-        class="border"
+        class="input"
       />
     </div>
     <div>
-      <button type="submit">
+      <button type="submit" class="button">
         Sign in
       </button>
     </div>

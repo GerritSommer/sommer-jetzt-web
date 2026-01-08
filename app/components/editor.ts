@@ -24,7 +24,7 @@ import { CodeBlockLowlight } from '@tiptap/extension-code-block-lowlight';
 import { common, createLowlight } from 'lowlight';
 import Dropcursor from '@tiptap/extension-dropcursor';
 import Image from '@tiptap/extension-image';
-import type { UploadFile } from 'ember-file-upload/upload-file';
+import type { UploadFile } from 'ember-file-upload';
 import type { File } from 'ember-ui/models/user';
 
 export type TextAction =

@@ -1,5 +1,5 @@
 import Component from '@glimmer/component';
-import type { UploadFile } from 'ember-file-upload/upload-file';
+import type { UploadFile } from 'ember-file-upload';
 
 interface Args {
   file: UploadFile;

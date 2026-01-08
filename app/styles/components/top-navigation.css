@@ -1,0 +1,74 @@
+.top-navigation {
+  display: flex;
+  margin: 0 1.25em;
+  padding: 0.5em 0;
+
+  nav {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 1em;
+  }
+}
+
+.top-navigation h1 {
+  color: var(--text-default);
+  font-size: 1.25em;
+
+  svg {
+    font-size: 0.75em;
+    display: none;
+  }
+
+  a {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
+  }
+
+  span {
+    display: flex;
+    align-items: baseline;
+
+    small {
+      font-size: 0.75em;
+      font-weight: 400;
+    }
+  }
+}
+
+.top-navigation ul {
+  font-size: 0.9em;
+  display: flex;
+  gap: 1em;
+  align-items: center;
+
+  a {
+    text-decoration: none;
+    color: var(--text-soft);
+
+    &.is-active {
+      /* color: #fff; */
+      font-weight: bold;
+    }
+  }
+}
+
+.top-right-navigation {
+  display: flex;
+  gap: 1em;
+  margin-left: auto;
+  align-items: center;
+}
+
+.top-right-navigation .avatar img,
+.top-right-navigation .avatar svg {
+  width: 2em;
+  height: 2em;
+}
+
+.top-right-navigation > li button {
+  display: flex;
+  align-items: center;
+}

@@ -1,1 +1,6 @@
 import '@glint/environment-ember-loose';
+import type EmberBasicDropdownRegistry from 'ember-basic-dropdown/template-registry';
+
+declare module '@glint/environment-ember-loose/registry' {
+  export default interface Registry extends EmberBasicDropdownRegistry {}
+}

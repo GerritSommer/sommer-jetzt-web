@@ -1,79 +1,63 @@
 <ul class="top-right-navigation">
   <li>
-    <Dropdown @placement="bottom-end">
-      <:trigger as |DropdownTrigger|>
-        <DropdownTrigger as |trigger|>
-          <button
-            type="button"
-            {{trigger.register}}
-            {{on "click" trigger.onClick}}
-            {{on "keydown" trigger.onKeydown}}
-          >
-            <Users::Avatar
-              @user={{this.current.user}}
-              class="small"
-            />
-            <span class="sr-only">
-              User settings
-            </span>
-          </button>
-        </DropdownTrigger>
-      </:trigger>
-      <:content as |DropdownContent|>
-        <DropdownContent as |content|>
-          <ul
-            class="dropdown-menu"
-            tabindex="-1"
-            {{content.register}}
-            {{on "keydown" content.onKeydown}}
-          >
-            {{#if this.session.isAuthenticated}}
-              <li
-                class="dropdown-menu__item"
-              >
-                <p>
-                  <span class="text-xs text-gray-600">
-                    Welcome
-                  </span>
-                  <br />
-                  <LinkTo
-                    @route="auth.users.user"
-                    @model={{this.current.user}}
-                    class="text-blue-700"
-                  >
-                    {{this.current.user.name}}
-                  </LinkTo>
-                </p>
-              </li>
-              <li
-                class="dropdown-menu__item"
-              >
-                <button
-                  type="button"
-                  class="flex gap-1 items-center w-full"
-                  {{on "click" this.invalidateSession}}
+    <DarkmodeSelect />
+  </li>
+  <li>
+    <Dropdown>
+      <:custom-trigger as |dropdown|>
+        <button
+          type="button"
+          data-ebd-id="{{dropdown.uniqueId}}-trigger"
+          {{on "click" dropdown.actions.toggle}}
+        >
+          <Users::Avatar @user={{this.current.user}} class="small" />
+          <span class="sr-only">
+            User settings
+          </span>
+        </button>
+      </:custom-trigger>
+      <:content>
+        <ul>
+          {{#if this.session.isAuthenticated}}
+            <li class="dropdown-menu__item">
+              <p>
+                <span class="text-xs text-gray-600">
+                  Welcome
+                </span>
+                <br />
+                <LinkTo
+                  @route="auth.users.user"
+                  @model={{this.current.user}}
+                  class="text-blue-700"
                 >
-                  Sign out
-                  <span class="inline-block">
-                    {{svg-jar "sign-out"}}
-                  </span>
-                </button>
-              </li>
-            {{else}}
-              <li
-                class="dropdown-menu__item"
-              >
-                You are logged out:
-                <LinkTo @route="login.index">
-                  <span>
-                    {{svg-jar "sign-in"}}
-                  </span>
-                  Sign in
+                  {{this.current.user.name}}
                 </LinkTo>
-              </li>
-            {{/if}}
-          </ul>
-        </DropdownContent>
+              </p>
+            </li>
+            <li class="dropdown-menu__item">
+              <button
+                type="button"
+                class="flex gap-1 items-center w-full"
+                {{on "click" this.invalidateSession}}
+              >
+                Sign out
+                <span class="inline-block">
+                  {{svg-jar "sign-out"}}
+                </span>
+              </button>
+            </li>
+          {{else}}
+            <li class="dropdown-menu__item">
+              You are logged out:
+              <LinkTo @route="login.index" class="flex center-y gap">
+                <span>
+                  {{svg-jar "sign-in"}}
+                </span>
+                Sign in
+              </LinkTo>
+            </li>
+          {{/if}}
+        </ul>
       </:content>
     </Dropdown>
   </li>
