@@ -1,0 +1,134 @@
+import Component from '@glimmer/component';
+import { service } from '@ember/service';
+import { action } from '@ember/object';
+import type ThemeService from '../services/theme';
+import type { ThemePreference } from '../services/theme';
+import Dropdown from './dropdown';
+import { on } from '@ember/modifier';
+import eq from 'ember-truth-helpers/helpers/eq';
+import { fn } from '@ember/helper';
+import and from 'ember-truth-helpers/helpers/and';
+
+interface DarkmodeSelectSignature {
+  Element: HTMLDivElement;
+}
+
+interface ThemeOption {
+  value: ThemePreference;
+  icon: string;
+  label: string;
+  description: string;
+}
+
+export default class DarkmodeSelectComponent extends Component<DarkmodeSelectSignature> {
+  <template>
+    <Dropdown @placement="bottom-end">
+      <:custom-trigger as |dropdown|>
+        <button
+          type="button"
+          class="darkmode-select-trigger"
+          data-ebd-id="{{dropdown.uniqueId}}-trigger"
+          {{on "click" dropdown.actions.toggle}}
+          aria-label="Change theme ({{this.triggerLabel}})"
+        >
+        </button>
+      </:custom-trigger>
+      <:content as |dropdown|>
+        <ul
+          class="darkmode-select-menu"
+          role="listbox"
+          aria-label="Theme options"
+        >
+          {{#each this.options as |option|}}
+            <li>
+              <button
+                type="button"
+                role="option"
+                class="darkmode-select-option
+                  {{if (eq this.theme.preference option.value) 'is-active'}}"
+                aria-selected={{eq this.theme.preference option.value}}
+                {{on "click" (fn this.chooseTheme option.value)}}
+                {{on "click" dropdown.actions.toggle}}
+              >
+                <span class="darkmode-select-option-icon">
+                </span>
+                <span class="darkmode-select-option-body">
+                  <span class="darkmode-select-option-title">
+                    {{option.label}}
+                  </span>
+                  <small>
+                    {{option.description}}
+                    {{#if
+                      (and
+                        (eq option.value "system")
+                        (eq this.theme.preference option.value)
+                      )
+                    }}
+                      {{#if (eq this.theme.appliedTheme "dark")}}
+                        Dark mode
+                      {{else}}
+                        Light mode
+                      {{/if}}
+                    {{/if}}
+                  </small>
+                </span>
+              </button>
+            </li>
+          {{/each}}
+        </ul>
+      </:content>
+    </Dropdown>
+  </template>
+  @service declare theme: ThemeService;
+
+  options: ThemeOption[] = [
+    {
+      value: 'system',
+      icon: 'theme-auto',
+      label: 'System',
+      description: 'Use your device preference',
+    },
+    {
+      value: 'light',
+      icon: 'theme-light',
+      label: 'Light',
+      description: 'Bright background with dark text',
+    },
+    {
+      value: 'dark',
+      icon: 'theme-dark',
+      label: 'Dark',
+      description: 'Dim background with light text',
+    },
+  ];
+
+  get triggerIcon() {
+    if (this.theme.preference === 'system') {
+      return 'theme-auto';
+    }
+
+    return this.theme.preference === 'dark' ? 'theme-dark' : 'theme-light';
+  }
+
+  get triggerLabel() {
+    switch (this.theme.preference) {
+      case 'dark':
+        return 'Dark mode';
+      case 'light':
+        return 'Light mode';
+      default:
+        return 'System default';
+    }
+  }
+
+  @action
+  chooseTheme(value: ThemePreference) {
+    this.theme.setPreference(value);
+  }
+}
+
+declare module '@glint/environment-ember-loose/registry' {
+  export default interface Registry {
+    DarkmodeSelect: typeof DarkmodeSelectComponent;
+  }
+}

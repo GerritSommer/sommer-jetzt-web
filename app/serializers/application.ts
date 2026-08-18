@@ -3,7 +3,7 @@ import { camelize } from '@ember/string';
 import { typeOf } from '@ember/utils';
 
 import type Store from '@ember-data/store';
-import type { ModelSchema } from 'ember-data';
+import type { ModelSchema } from '@ember-data/store/types';
 
 export type UnknownObject = Record<string, any>;
 
@@ -51,10 +51,4 @@ function camelizeKeys(obj: UnknownObject) {
   }
 
   return result;
-}
-
-declare module 'ember-data/types/registries/serializer' {
-  export default interface SerializerRegistry {
-    application: ApplicationSerializer;
-  }
 }

@@ -1,10 +1,8 @@
 import Route from '@ember/routing/route';
-import type AuthPocketIndexController from '../../../controllers/auth/pocket';
+import type AuthPocketIndexController from '../../../controllers/auth/pocket/index';
 import type { ModelFrom } from '../../../helpers/types/model-from';
 import type Transition from '@ember/routing/transition';
 import type { AuthPocketParams } from '../pocket';
-import { action } from '@ember/object';
-import type { RouteInfo } from '@ember/routing/router-service';
 
 export default class AuthPocketIndexRoute extends Route {
   setupController(
@@ -12,19 +10,19 @@ export default class AuthPocketIndexRoute extends Route {
     model: AuthUsersIndexRouteModel,
     transition: Transition,
   ) {
-    const params = this.paramsFor('auth.pocket') as unknown as AuthPocketParams;
+    const params = this.paramsFor('auth.pocket');
 
-    if ('search' in params) {
-      controller.searchValue = params.search;
+    if (typeof params['search'] === 'string') {
+      controller.searchValue = params['search'];
     }
-    if ('number' in params) {
-      controller.number = params.number;
+    if (typeof params['number'] === 'number') {
+      controller.number = params['number'];
     }
-    if ('size' in params) {
-      controller.size = params.size;
+    if (typeof params['size'] === 'number') {
+      controller.size = params['size'];
     }
-    if ('sort' in params) {
-      controller.sort = params.sort;
+    if (isPocketSort(params['sort'])) {
+      controller.sort = params['sort'];
     }
 
     super.setupController(controller, model, transition);
@@ -32,3 +30,12 @@ export default class AuthPocketIndexRoute extends Route {
 }
 
 export type AuthUsersIndexRouteModel = ModelFrom<AuthPocketIndexRoute>;
+
+function isPocketSort(value: unknown): value is AuthPocketParams['sort'] {
+  return (
+    value === 'newest' ||
+    value === 'oldest' ||
+    value === 'title' ||
+    value === 'site'
+  );
+}

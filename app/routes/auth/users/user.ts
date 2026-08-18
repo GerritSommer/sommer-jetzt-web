@@ -2,13 +2,19 @@ import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import type StoreService from '@ember-data/store';
 import type { ModelFrom } from '../../../helpers/types/model-from';
+import type UserModel from '../../../models/user';
+import { stringParam } from '../../../utils/route-params';
 
 export default class AuthUsersUserRoute extends Route {
   @service declare store: StoreService;
 
-  async model(params: { user_id: string | number }) {
-    const cachedUser = this.store.peekRecord('user', params.user_id);
-    return cachedUser || (await this.store.findRecord('user', params.user_id));
+  async model(params: Record<string, unknown>) {
+    const userId = stringParam(params, 'user_id');
+    const cachedUser = this.store.peekRecord<UserModel>('user', userId);
+
+    return (
+      cachedUser || (await this.store.findRecord<UserModel>('user', userId))
+    );
   }
 }
 

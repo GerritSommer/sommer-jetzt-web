@@ -5,9 +5,3 @@ export default class PocketAdapter extends ApplicationAdapter {
     return modelName;
   }
 }
-
-declare module 'ember-data/types/registries/adapter' {
-  export default interface AdapterRegistry {
-    pocket: PocketAdapter;
-  }
-}

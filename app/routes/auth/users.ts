@@ -2,11 +2,10 @@ import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import type StoreService from '@ember-data/store';
 import type UserModel from '../../models/user';
-// eslint-disable-next-line ember/use-ember-data-rfc-395-imports
-import type DS from 'ember-data';
-import type { QueryParams, DataArrayMeta } from '../../../types/global';
+import type { QueryParams } from '../../../types/global';
 import type { ModelFrom } from '../../helpers/types/model-from';
 import type { UserRole } from '../../models/user';
+import { numberParam, stringParam } from '../../utils/route-params';
 
 export interface AuthUsersQueryParams {
   number: number;
@@ -41,9 +40,13 @@ export default class AuthUsersRoute extends Route {
     },
   };
 
-  model(parameters: AuthUsersQueryParams) {
-    const { number, size, sortDirection, sortProperty, search, role } =
-      parameters;
+  model(parameters: Record<string, unknown>) {
+    const number = numberParam(parameters, 'number', 1);
+    const size = numberParam(parameters, 'size', 10);
+    const sortDirection = sortDirectionParam(parameters);
+    const sortProperty = stringParam(parameters, 'sortProperty', 'name');
+    const search = stringParam(parameters, 'search');
+    const role = roleParam(parameters);
     const query: QueryParams = {
       page: { number, size },
       sort: { sortDirection, sortProperty },
@@ -61,11 +64,18 @@ export default class AuthUsersRoute extends Route {
       };
     }
 
-    return this.store.query('user', query);
+    return this.store.query<UserModel>('user', query);
   }
 }
 
 export type AuthUsersRouteModel = ModelFrom<AuthUsersRoute>;
-//  as DS.AdapterPopulatedRecordArray<AuthUsersIndexRouteModel> & {
-//       meta: DataArrayMeta;
-//     }
+
+function sortDirectionParam(params: Record<string, unknown>): 'asc' | 'desc' {
+  return params['sortDirection'] === 'asc' ? 'asc' : 'desc';
+}
+
+function roleParam(params: Record<string, unknown>): UserRole | '' {
+  const role = params['role'];
+
+  return role === 'admin' || role === 'guest' ? role : '';
+}

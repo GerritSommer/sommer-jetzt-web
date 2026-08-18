@@ -6,9 +6,3 @@ export default class UserSerializer extends ApplicationSerializer {
     createdAt: { serialize: false },
   };
 }
-
-declare module 'ember-data/types/registries/serializer' {
-  export default interface SerializerRegistry {
-    user: UserSerializer;
-  }
-}

@@ -14,7 +14,7 @@ export default class AuthUsersUserEditController extends Controller {
   @service declare upload: UploadService;
 
   @action
-  submit(event: SubmitEvent) {
+  async submit(event: SubmitEvent) {
     event.preventDefault();
     const formElement =
       event.currentTarget instanceof HTMLFormElement
@@ -31,11 +31,10 @@ export default class AuthUsersUserEditController extends Controller {
     // filename: "avatar_image.png",
     // content_type: "image/png",
 
-    // @ts-expect-error This can not be types yet
     setProperties(this.model, formChanges);
 
     try {
-      this.model.save();
+      await this.model.save();
       // this.router.transitionTo('auth.users');
     } catch {
       console.log(this.model.errors);
@@ -43,17 +42,22 @@ export default class AuthUsersUserEditController extends Controller {
   }
 
   @action
-  async handleUpload(e) {
-    e.preventDefault();
-    const files = [...e.target.querySelector('input[name=avatar]').files];
+  async handleUpload(event: SubmitEvent) {
+    event.preventDefault();
+    const formElement =
+      event.currentTarget instanceof HTMLFormElement
+        ? event.currentTarget
+        : null;
+    const avatarField = formElement?.elements.namedItem('avatar');
+    const input = avatarField instanceof HTMLInputElement ? avatarField : null;
+    const file = input?.files?.item(0);
+
+    if (!file) return;
 
     const formData = new FormData();
-    formData.append('users[avatar]', files.at(0));
+    formData.append('users[avatar]', file);
 
-    const response = await this.upload.upload(
-      formData,
-      `users/${this.model.id}/upload`,
-    );
+    await this.upload.upload(formData, `users/${this.model.id}/upload`);
 
     // formData.append(`images[]`, photo);
     // fetch('/spots', {

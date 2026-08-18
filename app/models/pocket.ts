@@ -1,10 +1,13 @@
 import Model, { attr } from '@ember-data/model';
+import type { Type } from '@warp-drive/core-types/symbols';
 import type {
   NumberTransform,
   StringTransform,
 } from '@ember-data/serializer/transform';
 
 export default class PocketModel extends Model {
+  declare [Type]: 'pocket';
+
   // item_id -> ID
   // A unique identifier matching the saved item. This id must be used to perform any actions through the v3/modify endpoint.
 

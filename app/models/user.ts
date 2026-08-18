@@ -1,6 +1,7 @@
 import Model, { attr } from '@ember-data/model';
 import { service } from '@ember/service';
 import type CurrentService from '../services/current';
+import type { Type } from '@warp-drive/core-types/symbols';
 
 export type UserRole = 'admin' | 'guest';
 export interface Avatar {
@@ -11,6 +12,8 @@ export interface Avatar {
 }
 
 export default class UserModel extends Model {
+  declare [Type]: 'user';
+
   @service declare current: CurrentService;
 
   @attr('string') declare name: string;
@@ -23,11 +26,5 @@ export default class UserModel extends Model {
 
   get isCurrentUser() {
     return this.current.user && this.id === this.current.user?.id;
-  }
-}
-
-declare module 'ember-data/types/registries/model' {
-  export default interface ModelRegistry {
-    user: UserModel;
   }
 }

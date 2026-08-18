@@ -1,10 +1,11 @@
 import JSONAPIAdapter from '@ember-data/adapter/json-api';
 import { underscore } from '@ember/string';
-import type ModelRegistry from 'ember-data/types/registries/model';
+import type { HTTPMethod } from '@warp-drive/core-types/request';
 import { csrfHeaders } from '../utils/csrf';
+import { API_HOST, API_NAMESPACE } from '../utils/api';
 
-interface QueryParams {
-  filter?: { property: string; value: string };
+type QueryParams = Record<string, unknown> & {
+  filter?: Record<string, string | string[]>;
   page?: { number: number; size: number };
   sort?:
     | {
@@ -12,7 +13,7 @@ interface QueryParams {
         sortProperty: string;
       }
     | string;
-}
+};
 
 /*
   Converts an array to a comma seperated string
@@ -30,17 +31,14 @@ interface QueryParams {
 // }
 
 export default class ApplicationAdapter extends JSONAPIAdapter {
-  namespace = 'api';
-  host = 'https://localhost:3000';
+  namespace = API_NAMESPACE;
+  host = API_HOST;
   useFetch = true;
-
-  get headers() {
-    return csrfHeaders();
-  }
+  headers = csrfHeaders();
 
   ajaxOptions(
     url: string,
-    method: string,
+    method: HTTPMethod,
     options?: { credentials?: 'include'; mode?: 'cors' },
   ) {
     const fetchOptions = options ? { ...options } : {};
@@ -52,7 +50,7 @@ export default class ApplicationAdapter extends JSONAPIAdapter {
     return super.ajaxOptions(url, method, fetchOptions);
   }
 
-  urlForQuery<K extends keyof ModelRegistry>(query: QueryParams, modelName: K) {
+  urlForQuery(query: QueryParams, modelName: string) {
     // https://github.com/stas/jsonapi.rb?tab=readme-ov-file#filtering-and-sorting
     if (query.sort && typeof query.sort !== 'string') {
       const { sortDirection, sortProperty } = query.sort;
@@ -96,11 +94,5 @@ export default class ApplicationAdapter extends JSONAPIAdapter {
     }
 
     return super.urlForQuery(query, modelName);
-  }
-}
-
-declare module 'ember-data/types/registries/adapter' {
-  export default interface AdapterRegistry {
-    application: ApplicationAdapter;
   }
 }

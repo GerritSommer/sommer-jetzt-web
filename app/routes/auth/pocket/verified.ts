@@ -1,7 +1,7 @@
 import Route from '@ember/routing/route';
 
 export default class AuthPocketVerifiedRoute extends Route {
-  async model(params) {
+  async model() {
     const response = await fetch(
       'https://localhost:3000/api/pocket/authorize',
       {

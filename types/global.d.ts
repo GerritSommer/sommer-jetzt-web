@@ -6,6 +6,7 @@ import type EmberTruthRegistry from 'ember-truth-helpers/template-registry';
 import type EmberFileUploadRegistry from 'ember-file-upload/template-registry';
 import type DropdownTriggerModifier from 'ember-ui/modifiers/dropdown-trigger';
 import type DropdownPopoverModifier from 'ember-ui/modifiers/dropdown-popover';
+import type { Value } from '@warp-drive/core-types/json/raw';
 
 export interface DataArrayMeta {
   pagination: {
@@ -23,11 +24,18 @@ export interface DataArrayMeta {
   };
 }
 
-export interface QueryParams {
-  page?: { number: number; size: number };
-  sort?: { sortDirection: string; sortProperty: string };
-  filter?: Record<string, string>;
-}
+export type QueryParams = {
+  [key: string]: Value | undefined;
+  page?: Record<string, Value> & { number: number; size: number };
+  sort?:
+    | (Record<string, Value> & {
+        sortDirection: 'asc' | 'desc';
+        sortProperty: string;
+      })
+    | string;
+  search?: string;
+  filter?: Record<string, string | string[]>;
+};
 
 declare module '@glint/environment-ember-loose/registry' {
   export default interface Registry

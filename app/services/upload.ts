@@ -1,18 +1,10 @@
 import Service from '@ember/service';
-import { service } from '@ember/service';
 
-import type Store from '@ember-data/store';
 import { csrfHeaders } from '../utils/csrf';
+import { API_BASE_URL } from '../utils/api';
 
 export default class UploadService extends Service {
-  @service declare store: Store;
-
-  upload(formData: FormData, path: string, options = {}) {
-    const applicationAdapter = this.store.adapterFor('application');
-    const { namespace, host } = applicationAdapter;
-    // namespace;
-    // host;
-
+  async upload(formData: FormData, path: string, options: RequestInit = {}) {
     const headers = csrfHeaders();
     const requestOptions: RequestInit = {
       method: 'POST',
@@ -25,16 +17,14 @@ export default class UploadService extends Service {
       requestOptions.headers = headers;
     }
 
-    fetch(`${host}/${namespace}/${path}`, {
+    const response = await fetch(`${API_BASE_URL}/${path}`, {
       ...requestOptions,
       ...options,
-    }).then((response) => {
-      if (response.ok) {
-        return response.json();
-      } else {
-        response.json().then((errors) => errors);
-      }
     });
+
+    const json: unknown = await response.json();
+
+    return json;
   }
 }
 

@@ -1,0 +1,61 @@
+import Component from '@glimmer/component';
+import { service } from '@ember/service';
+import type SessionService from 'ember-simple-auth/services/session';
+import type CurrentService from '../services/current';
+import { LinkTo } from '@ember/routing';
+import Right from './top-navigation/right';
+
+export default class TopNavigationComponent extends Component {
+  <template>
+    <header class="top-navigation">
+      <nav aria-label="settings navigation">
+        <h1>
+          <LinkTo @route="application">
+            <span>
+              sommer
+              <small>
+                .jetzt
+              </small>
+            </span>
+          </LinkTo>
+        </h1>
+        <ul>
+          <li>
+            <LinkTo
+              @route="auth"
+              @activeClass="is-active"
+              @current-when="auth.index"
+            >
+              Admin
+            </LinkTo>
+          </li>
+          <li>
+            <LinkTo @route="auth.users" @activeClass="is-active">
+              Users
+            </LinkTo>
+          </li>
+          <li>
+            <LinkTo @route="auth.blog-posts" @activeClass="is-active">
+              Blog
+            </LinkTo>
+          </li>
+          <li>
+            <LinkTo @route="design.colors" @activeClass="is-active">
+              Design colors
+            </LinkTo>
+          </li>
+        </ul>
+        <Right />
+      </nav>
+
+    </header>
+  </template>
+  @service declare session: SessionService<object>;
+  @service declare current: CurrentService;
+}
+
+declare module '@glint/environment-ember-loose/registry' {
+  export default interface Registry {
+    TopNavigation: typeof TopNavigationComponent;
+  }
+}

@@ -5,6 +5,10 @@ import type Transition from '@ember/routing/transition';
 import { service } from '@ember/service';
 import type { ModelFrom } from 'ember-ui/helpers/types/model-from';
 import type StoreService from '@ember-data/store';
+import type AuthPocketIndexController from '../../controllers/auth/pocket/index';
+import type PocketModel from '../../models/pocket';
+import type { QueryParams } from 'global';
+import { numberParam, stringParam } from '../../utils/route-params';
 
 export interface AuthPocketParams {
   // state: 'unread' | 'archive' | 'all';
@@ -70,20 +74,25 @@ export default class AuthPocketRoute extends Route {
     // },
   };
 
-  async model(params: AuthPocketParams) {
-    const { number, size, search, sort } = params;
+  async model(params: Record<string, unknown>) {
+    const number = numberParam(params, 'number', 1);
+    const size = numberParam(params, 'size', 30);
+    const search = stringParam(params, 'search');
+    const sort = pocketSortParam(params);
     const query: QueryParams = {
       page: { number, size },
       search,
       sort,
     };
 
-    return this.store.query('pocket', query);
+    return this.store.query<PocketModel>('pocket', query);
   }
 
   @action
   loading(transition: Transition) {
     const controller = this.controllerFor('auth.pocket.index');
+    assertAuthPocketIndexController(controller);
+
     controller.isLoading = true;
 
     transition.promise?.finally(function () {
@@ -93,3 +102,28 @@ export default class AuthPocketRoute extends Route {
 }
 
 export type AuthPocketRouteModel = ModelFrom<AuthPocketRoute>;
+
+function assertAuthPocketIndexController(
+  controller: Controller,
+): asserts controller is AuthPocketIndexController {
+  if (!('isLoading' in controller)) {
+    throw new Error('Expected auth.pocket.index controller');
+  }
+}
+
+function pocketSortParam(
+  params: Record<string, unknown>,
+): AuthPocketParams['sort'] {
+  const sort = params['sort'];
+
+  if (
+    sort === 'newest' ||
+    sort === 'oldest' ||
+    sort === 'title' ||
+    sort === 'site'
+  ) {
+    return sort;
+  }
+
+  return 'newest';
+}

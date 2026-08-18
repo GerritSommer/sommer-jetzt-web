@@ -1,60 +1,38 @@
 import Base from 'ember-simple-auth/authenticators/base';
-import ApplicationAdapter from '../adapters/application';
 import { service } from '@ember/service';
 import { reject, resolve } from 'rsvp';
-import { getOwner } from '@ember/owner';
 import { csrfHeaders } from '../utils/csrf';
+import { API_BASE_URL } from '../utils/api';
 
 import type CurrentService from '../services/current';
 import type UserModel from '../models/user';
-import type StoreService from '@ember-data/store';
+import type { CompatStore } from '@ember-data/legacy-compat';
+import type { ObjectValue } from '@warp-drive/core-types/json/raw';
 
-type JsonApiAttributes = Record<string, unknown>;
+type JsonApiAttributes = ObjectValue;
 
-type UserPayload = {
+interface UserPayload extends ObjectValue {
   data: {
     id: string;
-    type: string;
+    type: 'user';
     attributes?: JsonApiAttributes;
-    relationships?: Record<string, unknown>;
+    relationships?: ObjectValue;
   };
-} & Record<string, unknown>;
+}
 
 export default class HttpCookieAuthenticator extends Base {
-  @service declare store: StoreService;
+  @service declare store: CompatStore;
   @service declare current: CurrentService;
 
   authenticationPath = 'api/sessions';
 
-  get applicationAdapter() {
-    const owner = getOwner(this);
-
-    if (!owner) {
-      throw new Error('no application adapter resolved');
-    }
-
-    // TODO: How do I resolve the correct type? Shouldn't this work automatically
-    return owner.lookup('adapter:application') as ApplicationAdapter;
-  }
-
-  get host() {
-    return this.applicationAdapter.host;
-  }
-
   async restore() {
     const response = await this.sendRequest('GET');
     if (response.ok) {
-      const userPayload = (await response.json()) as UserPayload;
+      const userPayload: unknown = await response.json();
+      assertUserPayload(userPayload);
 
-      this.store.pushPayload(userPayload);
-      const user = this.store.peekRecord(
-        'user',
-        userPayload.data.id,
-      ) as UserModel | null;
-
-      if (user) {
-        this.current.user = user;
-      }
+      this.setCurrentUser(userPayload);
 
       return {};
     } else {
@@ -68,16 +46,10 @@ export default class HttpCookieAuthenticator extends Base {
     const response = await this.sendRequest('POST', options);
 
     if (response.ok) {
-      const userPayload = (await response.json()) as UserPayload;
+      const userPayload: unknown = await response.json();
+      assertUserPayload(userPayload);
 
-      this.store.pushPayload(userPayload);
-      const user = this.store.peekRecord(
-        'user',
-        userPayload.data.id,
-      ) as UserModel | null;
-      if (user) {
-        this.current.user = user;
-      }
+      this.setCurrentUser(userPayload);
 
       return {};
     } else {
@@ -109,6 +81,31 @@ export default class HttpCookieAuthenticator extends Base {
       options['body'] = JSON.stringify(body);
     }
 
-    return fetch(`${this.host}/${this.authenticationPath}`, options);
+    return fetch(`${API_BASE_URL}/sessions`, options);
+  }
+
+  private setCurrentUser(userPayload: UserPayload) {
+    this.store.pushPayload('user', userPayload);
+    const user = this.store.peekRecord<UserModel>('user', userPayload.data.id);
+
+    if (user) {
+      this.current.user = user;
+    }
+  }
+}
+
+function assertUserPayload(payload: unknown): asserts payload is UserPayload {
+  if (
+    typeof payload !== 'object' ||
+    payload === null ||
+    !('data' in payload) ||
+    typeof payload.data !== 'object' ||
+    payload.data === null ||
+    !('id' in payload.data) ||
+    typeof payload.data.id !== 'string' ||
+    !('type' in payload.data) ||
+    payload.data.type !== 'user'
+  ) {
+    throw new Error('Invalid user payload');
   }
 }

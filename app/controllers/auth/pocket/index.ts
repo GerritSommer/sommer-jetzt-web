@@ -1,16 +1,18 @@
-import type { ControllerQueryParam } from '@ember/controller';
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import type RouterService from '@ember/routing/router-service';
 import { debounce } from '@ember/runloop';
 import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
-import type StoreService from '@ember-data/store';
+import { buildQueryParams } from '@ember-data/request-utils';
 import type PocketModel from '../../../models/pocket';
+import type { AuthPocketRouteModel } from '../../../routes/auth/pocket';
+import { API_BASE_URL } from '../../../utils/api';
 
 export default class AuthPocketIndexController extends Controller {
   @service declare router: RouterService;
-  @service declare store: StoreService;
+
+  declare model: AuthPocketRouteModel;
 
   // declare model: PocketIndeMod;
 
@@ -80,18 +82,18 @@ export default class AuthPocketIndexController extends Controller {
   }
 
   @action
-  async deleteItem(item: PocketModel) {
-    this.deleteItems([item]);
+  deleteItem(item: PocketModel) {
+    void this.deleteItems([item]);
   }
 
   @action
   async deleteItems(items: PocketModel[]) {
     this.isLoading = true;
-    const adapter = this.store.adapterFor('pocket');
-    const url = adapter.urlForQuery(
+    const queryParams = buildQueryParams(
       { ids: items.map((item) => item.id) },
-      'pocket',
+      { arrayFormat: 'bracket' },
     );
+    const url = `${API_BASE_URL}/pocket?${queryParams}`;
     const body = { action: 'delete', ids: items.map((item) => item.id) };
 
     const options: RequestInit = {
