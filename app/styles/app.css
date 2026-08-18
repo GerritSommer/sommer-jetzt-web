@@ -74,7 +74,7 @@ main {
   }
 }
 
-/* aside {
+ aside {
   display: inline-flex;
   box-shadow: 0 1px 1px var(--ash-gray);
   margin: 1px;
@@ -93,15 +93,10 @@ main {
       margin: 1.5rem 0;
     }
   }
-} */
+} 
 
 .link {
   display: inline-flex;
   align-items: center;
   gap: 0.25em;
 }
-
-/* body, .ember-application {
-  display: flex;
-}
-*/

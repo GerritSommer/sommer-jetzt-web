@@ -10,7 +10,6 @@
     {{content-for "test-head"}}
 
     <link rel="stylesheet" href="/@embroider/virtual/vendor.css">
-    <link rel="stylesheet" href="/@embroider/virtual/app.css">
     <link rel="stylesheet" href="/@embroider/virtual/test-support.css">
 
     {{content-for "head-footer"}}
@@ -27,20 +26,11 @@
       </div>
     </div>
 
-    <script type="module" src="/@embroider/virtual/vendor.js"></script>
-    <script type="module" src="/@embroider/virtual/test-support.js"></script>
-    <script type="module">
-      await new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = '/testem.js';
-        script.dataset.embroiderIgnore = '';
-        script.addEventListener('load', () => resolve(void 0), { once: true });
-        script.addEventListener('error', () => reject(new Error('Failed to load testem.js')), { once: true });
-        document.head.appendChild(script);
-      });
-    </script>
-    
+    <script src="/testem.js" integrity="" data-embroider-ignore></script>
+    <script src="/@embroider/virtual/vendor.js"></script>
+    <script src="/@embroider/virtual/test-support.js"></script>
     <script type="module">import "ember-testing";</script>
+
     <script type="module">
       import { start } from './test-helper';
       import.meta.glob("./**/*.{js,ts,gjs,gts}", { eager: true });
@@ -48,6 +38,5 @@
     </script>
 
     {{content-for "body-footer"}}
-    
   </body>
 </html>

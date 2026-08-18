@@ -19,65 +19,13 @@ import Pagination from '../../../components/table/pagination';
     </nav>
   </aside>
 
-  <main>
+  <main class="has-no-overflowx">
     {{!-- <Forms::Input
     @type="search"
     @value={{this.search}}
     class="min-w-96"
     placeholder="Search"
   /> --}}
-    <Dropdown>
-      <:trigger as |DropdownTrigger|>
-        <DropdownTrigger as |trigger|>
-          <button
-            class="button"
-            type="button"
-            {{! class="inline-flex items-center gap-1 font-medium" }}
-            {{trigger.register}}
-            {{on "click" trigger.onClick}}
-            {{on "keydown" trigger.onKeydown}}
-          >
-            <span>
-              Roles
-            </span>
-            <span>
-            </span>
-          </button>
-        </DropdownTrigger>
-      </:trigger>
-      <:content as |DropdownContent|>
-        <DropdownContent as |content|>
-          <ul
-            class="text-sm font-medium py-1.5 w-full min-w-36 bg-gradient-to-tr from-white to-slate-50 text-slate-600 border border-gray-200 shadow flex flex-col cursor-default select-none items-stretch rounded outline-none transition-colors dropdown-content"
-            tabindex="-1"
-            {{content.register}}
-            {{on "keydown" content.onKeydown}}
-          >
-            <li class="px-2 py-1">
-              <LinkTo @query={{hash role=""}}>
-                All roles
-              </LinkTo>
-            </li>
-            <hr />
-            <li class="px-2 py-1">
-              <LinkTo @query={{hash role="admin"}}>
-                Admin
-              </LinkTo>
-            </li>
-            <li class="px-2 py-1">
-              <LinkTo @query={{hash role="owner"}}>
-                Owner
-              </LinkTo>
-            </li>
-            <li class="px-2 py-1">
-              <LinkTo @query={{hash role="guest"}}>
-                Guest
-              </LinkTo>
-            </li>
-          </ul>
-        </DropdownContent>
-      </:content>
-    </Dropdown>
     <div
       class="table-wrapper"
       tabindex="0"
@@ -169,9 +117,10 @@ import Pagination from '../../../components/table/pagination';
             </tr>
           {{/each}}
         </tbody>
-
+        <tfoot>
+          <Pagination @meta={{@controller.model.meta}} />
+        </tfoot>
       </table>
     </div>
-    <Pagination @meta={{@controller.model.meta}} />
   </main>
 </template>

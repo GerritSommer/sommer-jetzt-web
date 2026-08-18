@@ -1,11 +1,25 @@
 .table-wrapper {
-  overflow: scroll;
+  /*overflow: scroll;*/
   height: 100%;
 
+
   table {
-    border-collapse: collapse;
+    /*border-collapse: collapse;*/
     width: max(65rem, 100%);
-    table-layout: fixed;
+    height: 100%;
+    /*table-layout: fixed;*/
+    /*position: relative;*/
+  }
+
+  thead,
+  tfoot {
+    position: sticky;
+  }
+  thead {
+    inset-block-start: 0; /* "top" */
+  }
+  tfoot {
+    inset-block-end: 0; /* "bottom" */
   }
 
   th,
@@ -13,10 +27,15 @@
     text-align: start;
     font-size: 1.5em;
     font-weight: 200;
+    position: sticky;
   }
 
   caption {
     margin: 1.5rem;
+  }
+
+  tbody {
+    overflow: scroll;
   }
 
   thead th:not(:first-child),
@@ -43,7 +62,7 @@
 
   tfoot {
     border-block: 2px solid;
-    background: whitesmoke;
+    background: white;
   }
 
   tbody th,
