@@ -1,43 +1,281 @@
 :root {
-  --raisin-black: #28282e;
-  --platinum: #e2e2e3;
+  /* BRAND BASE */
+  --brand-raisin-black: #28282e;
   --soft-grey: #9c9c9c;
   --ash-grey: #afb7b0;
-  --bg-default-dark: var(--raisin-black);
-  --bg-default-light: var(--platinum);
-  --text-default-dark: var(--platinum);
-  --text-default-light: var(--raisin-black);
-  --text-soft-dark: var(--soft-grey);
-  --text-soft-light: var(--ash-grey);
-  --text-default: var(--text-default-light);
-  --text-soft: var(--text-soft-light);
-  --bg-default: var(--bg-default-light);
+  --white: #fff;
+
+  /* DESIGN COLORS */
+  --chalk: #fffffc;
+  --white-porcelain: #f8fbf8;
+  --unohana-flower: #f7fcfe;
+  --dough: #fbfaf5;
+  --silk-white-kneading: #f3f3f2;
+  --soshoku: #eae5e3;
+  --white-plum-grey: #e5e4e6;
+  --milky-white: #f3f3f3;
+  --purple-water: #e7e7eb;
+  --white-grey: #dcdddd;
+  --cotton: #edebdd;
+  --cherry-red: #810100;
+  --noir-black: #181717;
+  --charcoal-gray: #121212;
+  --dark-slate-gray: #191919;
+  --outer-space: #252525;
+  --rich-black: #a0a0a0a1;
+  --coffee-bean: #1b1b1b;
+  --dark-gray: #212427;
+  --oil-black: #0c0c0c;
+  --obsidian: #081215;
+  --ebony: #222428;
+  --black-chocolate: #100d08;
+  --gunmetal: #1d1f21;
+  --smokey-black: #101720;
+  --oxford-blue: #212a37;
+  --eerie-black: #232023;
+  --jet-black: #161618;
+  --iridium: #181818;
+  --arsenic: #13181c;
+  --charleston-green: #212124;
+  --jet: #2a2a2a;
+  --black-olive: #242526;
+  --black-olive-2: #242526;
+  --midnight-blue: #212121;
+  --nyanza: #f3ffe1;
+  --red: #ef233c;
+  --reseda-green: #667761;
+  --taupe-gray: #8d8d92;
+  --night: #131516;
+  --outer-space-2: #3a4849;
+  --ash-gray: #a5b5ab;
+  --linen: #f8ebe3;
+  --arylide-yellow: #f4e276;
+  --gunmetal-2: #273236;
+  --gunmetal-3: #293241;
+  --platinum: #e0e0e2;
+  --dim-gray: #6d686f;
+  --raisin-black: #1c1c23;
+  --indigo-dye: #2b4162;
+
+  /* BACKGROUNDS */
+  .bg-chalk {
+    background-color: var(--chalk);
+  }
+
+  .bg-white-porcelain {
+    background-color: var(--white-porcelain);
+  }
+
+  .bg-unohana-flower {
+    background-color: var(--unohana-flower);
+  }
+
+  .bg-dough {
+    background-color: var(--dough);
+  }
+
+  .bg-silk-white-kneading {
+    background-color: var(--silk-white-kneading);
+  }
+
+  .bg-soshoku {
+    background-color: var(--soshoku);
+  }
+
+  .bg-white-plum-grey {
+    background-color: var(--white-plum-grey);
+  }
+
+  .bg-milky-white {
+    background-color: var(--milky-white);
+  }
+
+  .bg-purple-water {
+    background-color: var(--purple-water);
+  }
+
+  .bg-white-grey {
+    background-color: var(--white-grey);
+  }
+
+  .bg-cotton {
+    background-color: var(--cotton);
+  }
+
+  .bg-cherry-red {
+    background-color: var(--cherry-red);
+  }
+
+  .bg-noir-black {
+    background-color: var(--noir-black);
+  }
+
+  .bg-charcoal-gray {
+    background-color: var(--charcoal-gray);
+  }
+
+  .bg-dark-slate-gray {
+    background-color: var(--dark-slate-gray);
+  }
+
+  .bg-outer-space {
+    background-color: var(--outer-space);
+  }
+
+  .bg-rich-black {
+    background-color: var(--rich-black);
+  }
+
+  .bg-coffee-bean {
+    background-color: var(--coffee-bean);
+  }
+
+  .bg-dark-gray {
+    background-color: var(--dark-gray);
+  }
+
+  .bg-oil-black {
+    background-color: var(--oil-black);
+  }
+
+  .bg-obsidian {
+    background-color: var(--obsidian);
+  }
+
+  .bg-ebony {
+    background-color: var(--ebony);
+  }
+
+  .bg-black-chocolate {
+    background-color: var(--black-chocolate);
+  }
+
+  .bg-gunmetal {
+    background-color: var(--gunmetal);
+  }
+
+  .bg-smokey-black {
+    background-color: var(--smokey-black);
+  }
+
+  .bg-oxford-blue {
+    background-color: var(--oxford-blue);
+  }
+
+  .bg-eerie-black {
+    background-color: var(--eerie-black);
+  }
+
+  .bg-jet-black {
+    background-color: var(--jet-black);
+  }
+
+  .bg-iridium {
+    background-color: var(--iridium);
+  }
+
+  .bg-arsenic {
+    background-color: var(--arsenic);
+  }
+
+  .bg-charleston-green {
+    background-color: var(--charleston-green);
+  }
+
+  .bg-jet {
+    background-color: var(--jet);
+  }
+
+  .bg-black-olive {
+    background-color: var(--black-olive);
+  }
+
+  .bg-black-olive-2 {
+    background-color: var(--black-olive-2);
+  }
+
+  .bg-midnight-blue {
+    background-color: var(--midnight-blue);
+  }
+
+  .bg-nyanza {
+    background-color: var(--nyanza);
+  }
+
+  .bg-red {
+    background-color: var(--red);
+  }
+
+  .bg-reseda-green {
+    background-color: var(--reseda-green);
+  }
+
+  .bg-taupe-gray {
+    background-color: var(--taupe-gray);
+  }
+
+  .bg-night {
+    background-color: var(--night);
+  }
+
+  .bg-outer-space-2 {
+    background-color: var(--outer-space-2);
+  }
+
+  .bg-ash-gray {
+    background-color: var(--ash-gray);
+  }
+
+  .bg-linen {
+    background-color: var(--linen);
+  }
+
+  .bg-arylide-yellow {
+    background-color: var(--arylide-yellow);
+  }
+
+  .bg-gunmetal-2 {
+    background-color: var(--gunmetal-2);
+  }
+
+  .bg-gunmetal-3 {
+    background-color: var(--gunmetal-3);
+  }
+
+  .bg-platinum {
+    background-color: var(--platinum);
+  }
+
+  .bg-dim-gray {
+    background-color: var(--dim-gray);
+  }
+
+  .bg-raisin-black {
+    background-color: var(--raisin-black);
+  }
+
+  .bg-indigo-dye {
+    background-color: var(--indigo-dye);
+  }
+
+  /* TEXT COLOR */
+  --text-color-default: var(--brand-raisin-black);
+  --text-color-soft: var(--soft-grey);
+
+  --text-color {
+    color: var(--gunmetal-2);
+  }
 
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-
-    --text-default: var(--text-default-dark);
-    --text-soft: var(--text-soft-dark);
-    --bg-default: var(--bg-default-dark);
-  }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --text-default: var(--text-default-dark);
-  --text-soft: var(--text-soft-dark);
-  --bg-default: var(--bg-default-dark);
-}
+  /* BACKGROUNDS */
+  --bg-normal: var(--brand-raisin-black);
 
-:root[data-theme="light"] {
-  color-scheme: light;
-
-  --text-default: var(--text-default-light);
-  --text-soft: var(--text-soft-light);
-  --bg-default: var(--bg-default-light);
+  /* TEXT COLOR */
+  --text-color-default: var(--platinum);
+  --text-color-soft: var(--soft-grey);
 }

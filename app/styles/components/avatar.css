@@ -3,7 +3,14 @@
   border-radius: calc(infinity * 1px);
   object-fit: cover;
   object-position: center;
-  border: 2px solid currentcolor;
+
+  /* border: 1px solid currentcolor; */
   width: 1em;
   height: 1em;
+  box-shadow: 0 0 1px var(--soft-grey);
+}
+
+.avatar.is-medium img {
+  width: 1.5em;
+  height: 1.5em;
 }

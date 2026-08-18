@@ -1,218 +1,167 @@
 {{page-title "Users"}}
-<div class="flex items-stretch flex-1">
-  <Layout::Main class="flex-1">
-    <div class="flex">
-      <Typography::H2>
-        Users
-      </Typography::H2>
-      <div class="ml-auto">
-        <LinkTo @route="auth.users.new" class="button primary">
-          {{svg-jar "plus" class="inline-block"}}
-          New user
-        </LinkTo>
-        {{!-- <Link @type="button" @variant="primary" @route="auth.users.new">
-          {{svg-jar "plus" class="inline-block"}}
-          New user
-        </Link> --}}
-      </div>
-    </div>
-    <div class="flex mb-8">
-      <Forms::Input
-        @type="search"
-        @value={{this.search}}
-        class="min-w-96"
-        placeholder="Search"
-      />
-      <div class="ml-auto">
-        <Dropdown>
-          <:trigger as |DropdownTrigger|>
-            <DropdownTrigger as |trigger|>
-              <button
-                class="button" type="button" {{! class="inline-flex items-center gap-1 font-medium" }}
-                {{trigger.register}}
-                {{on "click" trigger.onClick}}
-                {{on "keydown" trigger.onKeydown}}
-              >
-                <span>
-                  Roles
-                </span>
-                <span>
-                  {{svg-jar "chevron-down" class="text-lg"}}
-                </span>
-              </button>
-            </DropdownTrigger>
-          </:trigger>
-          <:content as |DropdownContent|>
-            <DropdownContent as |content|>
-              <ul
-                class="text-sm font-medium py-1.5 w-full min-w-36 bg-gradient-to-tr from-white to-slate-50 text-slate-600 border border-gray-200 shadow flex flex-col cursor-default select-none items-stretch rounded outline-none transition-colors dropdown-content"
-                tabindex="-1"
-                {{content.register}}
-                {{on "keydown" content.onKeydown}}
-              >
-                <li class="px-2 py-1">
-                  <LinkTo @query={{hash role=""}}>
-                    All roles
-                  </LinkTo>
-                </li>
-                <hr />
-                <li class="px-2 py-1">
-                  <LinkTo @query={{hash role="admin"}}>
-                    Admin
-                  </LinkTo>
-                </li>
-                <li class="px-2 py-1">
-                  <LinkTo @query={{hash role="owner"}}>
-                    Owner
-                  </LinkTo>
-                </li>
-                <li class="px-2 py-1">
-                  <LinkTo @query={{hash role="guest"}}>
-                    Guest
-                  </LinkTo>
-                </li>
-              </ul>
-            </DropdownContent>
-          </:content>
-        </Dropdown>
-        {{!-- <Dropdown>
-          <:trigger as |DropdownTrigger|>
-            <DropdownTrigger as |trigger|>
-              <button
-                class="button"
-                type="button"
-                {{! class="inline-flex items-center gap-1 font-medium" }}
-                {{trigger.register}}
-                {{on "click" trigger.onClick}}
-                {{on "keydown" trigger.onKeydown}}
-              >
-                <span>
-                  Items per page
-                </span>
-                <span>
-                  {{svg-jar "chevron-down" class="text-lg"}}
-                </span>
-              </button>
-            </DropdownTrigger>
-          </:trigger>
-          <:content as |DropdownContent|>
-            <DropdownContent as |content|>
-              <ul
-                class="text-sm font-medium w-full py-1 min-w-36 bg-gradient-to-tr from-white to-slate-50 text-slate-600 border border-gray-200 shadow flex flex-col cursor-default select-none items-stretch rounded outline-none transition-colors dropdown-content"
-                tabindex="-1"
-                {{content.register}}
-                {{on "keydown" content.onKeydown}}
-              >
-                <li>
-                  <LinkTo
-                    @query={{hash size=10}}
-                    class="block hover:bg-gray-200 px-2 py-1"
-                  >
-                    10
-                  </LinkTo>
-                </li>
-                <li>
-                  <LinkTo
-                    @query={{hash size=25}}
-                    class="block hover:bg-gray-200 px-2 py-1"
-                  >
-                    25
-                  </LinkTo>
-                </li>
-                <li>
-                  <LinkTo
-                    @query={{hash size=50}}
-                    class="block hover:bg-gray-200 px-2 py-1"
-                  >
-                    50
-                  </LinkTo>
-                </li>
-                <li>
-                  <LinkTo
-                    @query={{hash size=100}}
-                    class="block hover:bg-gray-200 px-2 py-1"
-                  >
-                    100
-                  </LinkTo>
-                </li>
-              </ul>
-            </DropdownContent>
-          </:content>
-        </Dropdown>--}}
-      </div>
-    </div>
-    <Table>
-      <:header>
-        <tr>
-          <Table::Header::Th class="group/table-header-cell">
-            Name
-            <Table::Header::SortButton
-              @property="name"
-              @sort={{@model.meta.sort}}
-              class="invisible group-hover/table-header-cell:visible"
-            />
-          </Table::Header::Th>
-          <Table::Header::Th class="group/table-header-cell">
+
+  <aside>
+    <nav aria-label="sub-navigation">
+      <ul>
+        <li>Users</li>
+        <li>Manage blog posts</li>
+        <li>Design colors</li>
+      </ul>
+    </nav>
+  </aside>
+  
+  <main>
+    {{!-- <Forms::Input
+    @type="search"
+    @value={{this.search}}
+    class="min-w-96"
+    placeholder="Search"
+  /> --}}
+    <Dropdown>
+      <:trigger as |DropdownTrigger|>
+        <DropdownTrigger as |trigger|>
+          <button
+            class="button"
+            type="button"
+            {{! class="inline-flex items-center gap-1 font-medium" }}
+            {{trigger.register}}
+            {{on "click" trigger.onClick}}
+            {{on "keydown" trigger.onKeydown}}
+          >
             <span>
-              Role
+              Roles
             </span>
-            <Table::Header::SortButton
-              @property="role"
-              @sort={{this.model.meta.sort}}
-              class="invisible group-hover/table-header-cell:visible"
-            />
-          </Table::Header::Th>
-          <Table::Header::Th class="group/table-header-cell text-right">
             <span>
-              Last updated
             </span>
-            <Table::Header::SortButton
-              @property="updatedAt"
-              @sort={{this.model.meta.sort}}
-              class="invisible group-hover/table-header-cell:visible"
-            />
-          </Table::Header::Th>
-          <Table::Header::Th class="group/table-header-cell text-right">
-            <span>
-              Created
-            </span>
-            <Table::Header::SortButton
-              @property="createdAt"
-              @sort={{this.model.meta.sort}}
-              class="invisible group-hover/table-header-cell:visible"
-            />
-          </Table::Header::Th>
-        </tr>
-      </:header>
-      <:body>
-        {{#each this.users as |user|}}
-          <tr>
-            <Table::Body::Td scope="row" class="font-medium">
-              <LinkTo
-                @route="auth.users.user"
-                @model={{user}}
-                class="text-blue-600 flex items-center gap-2"
-              >
-                <Users::Avatar
-                  @user={{user}}
-                  class="w-2em h-2em text-slate-200"
-                />
-                {{user.name}}
+          </button>
+        </DropdownTrigger>
+      </:trigger>
+      <:content as |DropdownContent|>
+        <DropdownContent as |content|>
+          <ul
+            class="text-sm font-medium py-1.5 w-full min-w-36 bg-gradient-to-tr from-white to-slate-50 text-slate-600 border border-gray-200 shadow flex flex-col cursor-default select-none items-stretch rounded outline-none transition-colors dropdown-content"
+            tabindex="-1"
+            {{content.register}}
+            {{on "keydown" content.onKeydown}}
+          >
+            <li class="px-2 py-1">
+              <LinkTo @query={{hash role=""}}>
+                All roles
               </LinkTo>
-            </Table::Body::Td>
-            <Table::Body::Td>
-              {{user.role}}
-            </Table::Body::Td>
-            <Table::Body::Td class="text-right">
-              {{this.formatDate user.updatedAt}}
-            </Table::Body::Td>
-            <Table::Body::Td class="text-right">
-              {{this.formatDate user.createdAt}}
-            </Table::Body::Td>
+            </li>
+            <hr />
+            <li class="px-2 py-1">
+              <LinkTo @query={{hash role="admin"}}>
+                Admin
+              </LinkTo>
+            </li>
+            <li class="px-2 py-1">
+              <LinkTo @query={{hash role="owner"}}>
+                Owner
+              </LinkTo>
+            </li>
+            <li class="px-2 py-1">
+              <LinkTo @query={{hash role="guest"}}>
+                Guest
+              </LinkTo>
+            </li>
+          </ul>
+        </DropdownContent>
+      </:content>
+    </Dropdown>
+    <div
+      class="table-wrapper"
+      tabindex="0"
+      role="region"
+      aria-labelledby="tableCaption_01"
+    >
+      <table>
+        <caption id="tableCaption_01">Users</caption>
+        <thead>
+          <tr>
+            <th scope="col">
+              <div class="flex gap-2 center-y">
+                <span>Name</span>
+                <Table::Header::SortButton
+                  @property="name"
+                  @sort={{@model.meta.sort}}
+                  class="invisible group-hover/table-header-cell:visible"
+                />
+              </div>
+            </th>
+
+            <th scope="col">
+              <div class="flex gap-2 center-y">
+                <span>
+                  Role
+                </span>
+                <Table::Header::SortButton
+                  @property="role"
+                  @sort={{this.model.meta.sort}}
+                  class="invisible group-hover/table-header-cell:visible"
+                />
+              </div>
+            </th>
+
+            <th scope="col">
+              <div class="flex gap-2 center-y is-right-aligned">
+                <span>
+                  Last updated
+                </span>
+                <Table::Header::SortButton
+                  @property="updatedAt"
+                  @sort={{this.model.meta.sort}}
+                  class="invisible group-hover/table-header-cell:visible"
+                />
+              </div>
+            </th>
+
+            <th scope="col">
+              <div class="flex gap-2 center-y is-right-aligned">
+                <span>
+                  Created
+                </span>
+                <Table::Header::SortButton
+                  @property="createdAt"
+                  @sort={{this.model.meta.sort}}
+                  class="invisible group-hover/table-header-cell:visible"
+                />
+              </div>
+            </th>
           </tr>
-        {{/each}}
-      </:body>
-    </Table>
+        </thead>
+
+        <tbody>
+          {{#each this.users as |user|}}
+            <tr>
+              <td scope="row">
+                <LinkTo
+                  @route="auth.users.user"
+                  @model={{user}}
+                  class="flex gap-2 center-y"
+                >
+                  <Users::Avatar @user={{user}} class="is-medium" />
+                  <span>{{user.name}}</span>
+                </LinkTo>
+              </td>
+              <td class="flex center-y">
+                {{user.role}}
+              </td>
+              <td>
+                <div class="flex center-y is-right-aligned">
+                  {{this.formatDate user.updatedAt}}
+                </div>
+              </td>
+              <td>
+                <div class="flex center-y is-right-aligned">
+                  {{this.formatDate user.createdAt}}
+                </div>
+              </td>
+            </tr>
+          {{/each}}
+        </tbody>
+
+      </table>
+    </div>
     <Table::Pagination @meta={{this.model.meta}} />
-  </Layout::Main>
-</div>
+  </main>

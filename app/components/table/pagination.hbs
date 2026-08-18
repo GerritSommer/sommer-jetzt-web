@@ -1,68 +1,47 @@
 {{! Showing 1 to 10 of 97 results }}
-<nav
-  class="flex items-center gap-4 border-t border-gray-200 py-4"
-  data-test-table-pagination-settings
->
-  <div class="py-4">
-    <LinkTo
-      data-test-table-pagination-navigation="previous-page"
-      @query={{hash number=this.previousPage}}
-      @disabled={{this.isFirstPage}}
-      class="{{if this.isFirstPage "cursor-not-allowed" "hover:text-gray-600"}}
-         relative inline-flex py-2 items-center rounded gap-2 text-xs font-medium text-gray-400 uppercase focus:outline-offset-0"
-    >
+<nav class="pagination" data-test-table-pagination-settings>
+
+  <LinkTo
+    data-test-table-pagination-navigation="previous-page"
+    @query={{hash number=this.previousPage}}
+    @disabled={{this.isFirstPage}}
+    class="link"
+  >
+    <span>
+      Previous
+    </span>
+  </LinkTo>
+
+  {{#each this.pagesCount as |page|}}
+    {{#if (lt page 1)}}
       <span>
-        {{svg-jar "arrow-left" class="stroke-3"}}
+        ...
       </span>
-      <span>
-        Previous
-      </span>
-    </LinkTo>
-  </div>
-  <div class="mx-auto inline-flex gap-8">
-    {{#each this.pagesCount as |page|}}
-      {{#if (lt page 1)}}
-        <span>
-          ...
-        </span>
-      {{else}}
-        {{#let (eq page this.currentPage) as |isCurrentPage|}}
-          <LinkTo
-            @query={{hash number=page}}
-            data-test-table-pagination-navigation="page"
-            aria-label="Go to page {{page}}"
-            aria-current={{if isCurrentPage "true" "false"}}
-            class="{{if isCurrentPage "cursor-not-allowed" "hover:text-gray-600"
-              }}
-               rounded w-8 h-8 text-gray-400 border border-transparent inline-flex items-center text-center justify-center"
-            @activeClass="bg-gradient-to-tr from-white to-gray-50 text-gray-600 border-inherit"
-          >
-            <span>
-              {{page}}
-            </span>
-          </LinkTo>
-        {{/let}}
-      {{/if}}
-    {{/each}}
-  </div>
-  <div>
-    <LinkTo
-      data-test-table-pagination-navigation="next-page"
-      @query={{hash number=this.nextPage}}
-      @disabled={{this.isLastPage}}
-      class="{{if
-          this.isLastPage
-          "cursor-not-allowed disabled:opacity-50"
-          "hover:text-gray-600"
-        }}
-         relative inline-flex py-2 items-center rounded gap-2 text-xs font-medium uppercase focus:outline-offset-0 text-gray-400"
-    >
-      <span>
-        Next
-      </span>
-      <span>
-        {{svg-jar "arrow-right" class="stroke-3"}}
-      </span>
-    </LinkTo>
-  </div>
+    {{else}}
+      {{#let (eq page this.currentPage) as |isCurrentPage|}}
+        <LinkTo
+          @query={{hash number=page}}
+          data-test-table-pagination-navigation="page"
+          aria-label="Go to page {{page}}"
+          aria-current={{if isCurrentPage "true" "false"}}
+          @activeClass="is-active"
+        >
+          <span>
+            {{page}}
+          </span>
+        </LinkTo>
+      {{/let}}
+    {{/if}}
+  {{/each}}
+
+  <LinkTo
+    data-test-table-pagination-navigation="next-page"
+    @query={{hash number=this.nextPage}}
+    @disabled={{this.isLastPage}}
+    class="link"
+  >
+    <span>
+      Next
+    </span>
+  </LinkTo>
 </nav>

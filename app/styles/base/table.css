@@ -1,0 +1,144 @@
+.table-wrapper {
+  overflow: scroll;
+  height: 100%;
+
+  table {
+    border-collapse: collapse;
+    width: max(65rem, 100%);
+    table-layout: fixed;
+  }
+
+  th,
+  caption {
+    text-align: start;
+    font-size: 1.5em;
+    font-weight: 200;
+  }
+
+  caption {
+    margin: 1.5rem;
+  }
+
+  thead th:not(:first-child),
+  td {
+    /* text-align: end; */
+  }
+
+  thead {
+    /* border-block-end: 2px solid; */
+    background: var(--bg-default);
+  }
+
+  /* thead th:first-child {
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+  } */
+
+  tbody td,
+  tbody th,
+  thead td,
+  thead th {
+    padding: 0.75em 1.5em;
+  }
+
+  tfoot {
+    border-block: 2px solid;
+    background: whitesmoke;
+  }
+
+  tbody th,
+  tbody tr:not(:last-child) td {
+    /* border-top: 1px solid #333;
+    border-bottom: 1px solid #333; */
+  }
+
+  th,
+  td {
+    padding: 0.25rem 0.75rem;
+    vertical-align: baseline;
+
+    &.is-right-aligned {
+      text-align: end;
+    }
+  }
+
+  th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    border-inline-end: none;
+  }
+
+  tbody th {
+    background: var(--bg-default);
+  }
+
+  thead th,
+  tfoot th {
+    background: var(--white-porcelain);
+    font-weight: 200;
+    font-size: 0.9em;
+
+    /* color: var(--dim-gray); */
+
+    /* &:first-child {
+      border-top-left-radius: 0.5rem;
+      border-bottom-left-radius: 0.5rem;
+    }
+
+    &:last-child {
+      border-top-right-radius: 0.75rem;
+      border-bottom-right-radius: 0.75rem;
+    } */
+  }
+
+  thead th {
+    vertical-align: bottom;
+  }
+
+  td:first-of-type,
+  :where(thead, tfoot) th:nth-child(2) {
+    border-inline-start: none;
+  }
+
+  th:first-of-type {
+    /* width: 20rem; */
+  }
+
+  th:first-child::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    width: 1px;
+    height: 100%;
+    background: var(--bg-default);
+  }
+
+  /* For the shadow: https://adrianroselli.com/2020/01/fixed-table-headers.html */
+
+  /* div[tabindex="0"][aria-labelledby][role="region"] {
+  background:
+    linear-gradient(to right, transparent 30%, rgb(255 255 255 / 0%)),
+    linear-gradient(to right, rgb(255 255 255 / 0%), white 70%) 0 100%,
+    radial-gradient(farthest-side at 0% 50%, rgb(0 0 0 / 20%), rgb(0 0 0 / 0%)),
+    radial-gradient(
+        farthest-side at 100% 50%,
+        rgb(0 0 0 / 20%),
+        rgb(0 0 0 / 0%)
+      )
+      0 100%;
+  background-repeat: no-repeat;
+  background-color: var(--bg-default);
+  background-size:
+    4em 100%,
+    4em 100%,
+    1.4em 100%,
+    1.4em 100%;
+  background-position:
+    0 0,
+    100%,
+    0 0,
+    100%;
+  background-attachment: local, local, scroll, scroll;
+} */
+}

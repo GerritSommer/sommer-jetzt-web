@@ -4,70 +4,60 @@
     type="button"
     {{on "click" (fn @editorAction "bold")}}
   >
-    {{svg-jar "bold"}}
   </button>
   <button
     class="relative grid h-10 max-h-[40px] w-10 max-w-[40px] select-none place-items-center rounded-lg text-center align-middle font-sans font-medium uppercase text-gray-900 transition-all hover:bg-gray-900/10 active:bg-gray-900/20 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
     type="button"
     {{on "click" (fn @editorAction "italic")}}
   >
-    {{svg-jar "italic"}}
   </button>
   <button
     class="relative grid h-10 max-h-[40px] w-10 max-w-[40px] select-none place-items-center rounded-lg text-center align-middle font-sans font-medium uppercase text-gray-900 transition-all hover:bg-gray-900/10 active:bg-gray-900/20 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
     type="button"
     {{on "click" (fn @editorAction "underline")}}
   >
-    {{svg-jar "underline"}}
   </button>
   <button
     class="relative grid h-10 max-h-[40px] w-10 max-w-[40px] select-none place-items-center rounded-lg text-center align-middle font-sans font-medium uppercase text-gray-900 transition-all hover:bg-gray-900/10 active:bg-gray-900/20 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
     type="button"
     {{on "click" (fn @editorAction "strikethrough")}}
   >
-    {{svg-jar "strikethrough"}}
   </button>
   <button
     class="relative grid h-10 max-h-[40px] w-10 max-w-[40px] select-none place-items-center rounded-lg text-center align-middle font-sans font-medium uppercase text-gray-900 transition-all hover:bg-gray-900/10 active:bg-gray-900/20 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
     type="button"
     {{on "click" (fn @editorAction "link")}}
   >
-    {{svg-jar "link"}}
   </button>
   <button
     class="relative grid h-10 max-h-[40px] w-10 max-w-[40px] select-none place-items-center rounded-lg text-center align-middle font-sans font-medium uppercase text-gray-900 transition-all hover:bg-gray-900/10 active:bg-gray-900/20 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
     type="button"
     {{on "click" (fn @editorAction "orderedList")}}
   >
-    {{svg-jar "ordered-list"}}
   </button>
   <button
     class="relative grid h-10 max-h-[40px] w-10 max-w-[40px] select-none place-items-center rounded-lg text-center align-middle font-sans font-medium uppercase text-gray-900 transition-all hover:bg-gray-900/10 active:bg-gray-900/20 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
     type="button"
     {{on "click" (fn @editorAction "list")}}
   >
-    {{svg-jar "list"}}
   </button>
   <button
     class="relative grid h-10 max-h-[40px] w-10 max-w-[40px] select-none place-items-center rounded-lg text-center align-middle font-sans font-medium uppercase text-gray-900 transition-all hover:bg-gray-900/10 active:bg-gray-900/20 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
     type="button"
     {{on "click" (fn @editorAction "code")}}
   >
-    {{svg-jar "code"}}
   </button>
   <button
     class="relative grid h-10 max-h-[40px] w-10 max-w-[40px] select-none place-items-center rounded-lg text-center align-middle font-sans font-medium uppercase text-gray-900 transition-all hover:bg-gray-900/10 active:bg-gray-900/20 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
     type="button"
     {{on "click" (fn @editorAction "codeBlock")}}
   >
-    {{svg-jar "code-block"}}
   </button>
   <button
     class="relative grid h-10 max-h-[40px] w-10 max-w-[40px] select-none place-items-center rounded-lg text-center align-middle font-sans font-medium uppercase text-gray-900 transition-all hover:bg-gray-900/10 active:bg-gray-900/20 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
     type="button"
     {{on "click" (fn @editorAction "paragraph")}}
   >
-    {{svg-jar "paragraph"}}
   </button>
   <Dropdown>
     <:trigger as |DropdownTrigger|>
@@ -79,7 +69,6 @@
           {{on "click" trigger.onClick}}
           {{on "keydown" trigger.onKeydown}}
         >
-          {{svg-jar "heading"}}
         </button>
       </DropdownTrigger>
     </:trigger>
@@ -98,7 +87,6 @@
                 class="hover:bg-gray-100 py-1 px-4"
                 {{on "click" (fn @editorAction "heading" (hash level=1))}}
               >
-                {{svg-jar "heading-1"}}
               </button>
             </li>
             <li>
@@ -107,7 +95,6 @@
                 class="hover:bg-gray-100 py-1 px-4"
                 {{on "click" (fn @editorAction "heading" (hash level=2))}}
               >
-                {{svg-jar "heading-2"}}
               </button>
             </li>
             <li>
@@ -116,7 +103,6 @@
                 class="hover:bg-gray-100 py-1 px-4"
                 {{on "click" (fn @editorAction "heading" (hash level=3))}}
               >
-                {{svg-jar "heading-3"}}
               </button>
             </li>
             <li>
@@ -125,7 +111,6 @@
                 class="hover:bg-gray-100 py-1 px-4"
                 {{on "click" (fn @editorAction "heading" (hash level=4))}}
               >
-                {{svg-jar "heading-4"}}
               </button>
             </li>
             <li>
@@ -134,7 +119,6 @@
                 class="hover:bg-gray-100 py-1 px-4"
                 {{on "click" (fn @editorAction "heading" (hash level=5))}}
               >
-                {{svg-jar "heading-5"}}
               </button>
             </li>
             <li>
@@ -143,7 +127,6 @@
                 class="hover:bg-gray-100 py-1 px-4"
                 {{on "click" (fn @editorAction "heading" (hash level=6))}}
               >
-                {{svg-jar "heading-6"}}
               </button>
             </li>
           </ul>
@@ -169,7 +152,6 @@
           {{on "click" trigger.onClick}}
           {{on "keydown" trigger.onKeydown}}
         >
-          {{svg-jar "colors"}}
         </button>
       </DropdownTrigger>
     </:trigger>
@@ -270,35 +252,30 @@
     class="relative grid h-10 max-h-[40px] w-10 max-w-[40px] select-none place-items-center rounded-lg text-center align-middle font-sans font-medium uppercase text-gray-900 transition-all hover:bg-gray-900/10 active:bg-gray-900/20 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
     type="button"
   >
-    {{svg-jar "highlight"}}
   </button>
   <button
     class="relative grid h-10 max-h-[40px] w-10 max-w-[40px] select-none place-items-center rounded-lg text-center align-middle font-sans font-medium uppercase text-gray-900 transition-all hover:bg-gray-900/10 active:bg-gray-900/20 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
     type="button"
     {{on "click" (fn @editorAction "alignLeft")}}
   >
-    {{svg-jar "align-left"}}
   </button>
   <button
     class="relative grid h-10 max-h-[40px] w-10 max-w-[40px] select-none place-items-center rounded-lg text-center align-middle font-sans font-medium uppercase text-gray-900 transition-all hover:bg-gray-900/10 active:bg-gray-900/20 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
     type="button"
     {{on "click" (fn @editorAction "alignCenter")}}
   >
-    {{svg-jar "align-center"}}
   </button>
   <button
     class="relative grid h-10 max-h-[40px] w-10 max-w-[40px] select-none place-items-center rounded-lg text-center align-middle font-sans font-medium uppercase text-gray-900 transition-all hover:bg-gray-900/10 active:bg-gray-900/20 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
     type="button"
     {{on "click" (fn @editorAction "alignRight")}}
   >
-    {{svg-jar "align-right"}}
   </button>
   <button
     class="relative grid h-10 max-h-[40px] w-10 max-w-[40px] select-none place-items-center rounded-lg text-center align-middle font-sans font-medium uppercase text-gray-900 transition-all hover:bg-gray-900/10 active:bg-gray-900/20 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
     type="button"
     {{on "click" (fn @editorAction "alignJustify")}}
   >
-    {{svg-jar "align-justify"}}
   </button>
   {{#if @hasImagePicker}}
     <button
@@ -306,7 +283,6 @@
       type="button"
       {{on "click" (fn @editorAction "toggleImagePicker")}}
     >
-      {{svg-jar "upload-image"}}
     </button>
   {{/if}}
   <button
@@ -315,7 +291,6 @@
     disabled={{not @canUndo}}
     {{on "click" (fn @editorAction "undo")}}
   >
-    {{svg-jar "undo"}}
   </button>
   <button
     class="relative grid h-10 max-h-[40px] w-10 max-w-[40px] select-none place-items-center rounded-lg text-center align-middle font-sans font-medium uppercase text-gray-900 transition-all hover:bg-gray-900/10 active:bg-gray-900/20 disabled:cursor-not-allowed disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
@@ -323,6 +298,5 @@
     disabled={{not @canRedo}}
     {{on "click" (fn @editorAction "redo")}}
   >
-    {{svg-jar "redo"}}
   </button>
 </div>

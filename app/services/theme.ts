@@ -5,9 +5,9 @@ import { tracked } from '@glimmer/tracking';
 export type ThemePreference = 'light' | 'dark' | 'system';
 type AppliedTheme = 'light' | 'dark';
 
-const STORAGE_KEY = 'sommer-jetzt.theme-preference';
+export const THEME_STORAGE_KEY = 'sommer-jetzt.theme-preference';
 
-function isThemePreference(value: unknown): value is ThemePreference {
+export function isThemePreference(value: unknown): value is ThemePreference {
   return value === 'light' || value === 'dark' || value === 'system';
 }
 
@@ -82,7 +82,7 @@ export default class ThemeService extends Service {
       return null;
     }
 
-    const cached = window.localStorage.getItem(STORAGE_KEY);
+    const cached = window.localStorage.getItem(THEME_STORAGE_KEY);
     return isThemePreference(cached) ? cached : null;
   }
 
@@ -91,7 +91,7 @@ export default class ThemeService extends Service {
       return;
     }
 
-    window.localStorage.setItem(STORAGE_KEY, value);
+    window.localStorage.setItem(THEME_STORAGE_KEY, value);
   }
 
   private initialize() {

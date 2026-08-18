@@ -7,12 +7,11 @@
         saved links
       </Typography::H2>
       <p></p>
-      {{!-- <div class="ml-auto">
+      {{! <div class="ml-auto">
         <Link @type="button" @variant="primary" @route="auth.users.new">
-          {{svg-jar "plus" class="inline-block"}}
           New user
         </Link>
-      </div> --}}
+      </div> }}
     </div>
     <div class="flex items-center gap-2 mb-8">
       <Forms::Input
@@ -58,7 +57,7 @@
                   {{this.sort}}
                 </span>
                 <span>
-                  {{svg-jar "chevron-down" class="text-lg"}}
+                  {{!-- {{svg-jar "chevron-down" class="text-lg"}} --}}
                 </span>
               </button>
             </DropdownTrigger>
@@ -159,7 +158,12 @@
               {{/if}}
             </Table::Body::Td>
             <Table::Body::Td scope="row" class="font-medium">
-              <a href={{pocket.resolvedUrl}} target="_blank" class="truncate" rel="noopener noreferrer">
+              <a
+                href={{pocket.resolvedUrl}}
+                target="_blank"
+                class="truncate"
+                rel="noopener noreferrer"
+              >
                 {{pocket.givenTitle}}
                 <br />
                 {{pocket.resolvedTitle}}
@@ -170,7 +174,9 @@
             </Table::Body::Td>
             <Table::Body::Td class="text-right">
               <button
-                class="button" type="button" {{on "click" (fn this.deleteItem pocket)}}
+                class="button"
+                type="button"
+                {{on "click" (fn this.deleteItem pocket)}}
                 {{! class="inline-flex items-center gap-1 font-medium" }}
               >
                 Delete

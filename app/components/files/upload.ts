@@ -2,13 +2,12 @@ import { action } from '@ember/object';
 import { service } from '@ember/service';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
-import type ModelRegistry from 'ember-data/types/registries/model';
-import type { Queue } from 'ember-file-upload/queue';
 import type FileQueueService from 'ember-file-upload/services/file-queue';
 import { UploadFile } from 'ember-file-upload';
+import type DataTransferWrapper from 'ember-file-upload/system/data-transfer-wrapper';
 
 interface Args {
-  uploadImage?: (file: UploadFile) => void;
+  uploadImage?: (file: UploadFile[], dataTransfer: DataTransferWrapper) => void;
   toggleModal: () => void;
   images: File[];
   showModal: boolean;
@@ -47,7 +46,15 @@ export default class FilesUploadComponent extends Component<Args> {
   }
 
   @action
-  async uploadImage(file: UploadFile) {
+  uploadImage(file: UploadFile) {
+    if (this.args.uploadImage && !Array.isArray(file)) {
+      this.files = [file, ...this.files];
+      // await this.args.uploadImage(file);
+    }
+  }
+
+  @action
+  uploadImages(file: UploadFile[]) {
     if (this.args.uploadImage && !Array.isArray(file)) {
       this.files = [file, ...this.files];
       // await this.args.uploadImage(file);

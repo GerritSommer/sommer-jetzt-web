@@ -7,7 +7,6 @@
       {{on "click" dropdown.actions.toggle}}
       aria-label="Change theme ({{this.triggerLabel}})"
     >
-      {{svg-jar this.triggerIcon width="1.5em" height="1.5em"}}
     </button>
   </:custom-trigger>
   <:content as |dropdown|>
@@ -24,7 +23,6 @@
             {{on "click" dropdown.actions.toggle}}
           >
             <span class="darkmode-select-option-icon">
-              {{svg-jar option.icon width="1.25em" height="1.25em"}}
             </span>
             <span class="darkmode-select-option-body">
               <span class="darkmode-select-option-title">

@@ -3,6 +3,7 @@ import ApplicationAdapter from '../adapters/application';
 import { service } from '@ember/service';
 import { reject, resolve } from 'rsvp';
 import { getOwner } from '@ember/owner';
+import { csrfHeaders } from '../utils/csrf';
 
 import type CurrentService from '../services/current';
 import type UserModel from '../models/user';
@@ -57,6 +58,8 @@ export default class HttpCookieAuthenticator extends Base {
 
       return {};
     } else {
+      console.log(response);
+
       return reject();
     }
   }
@@ -97,6 +100,7 @@ export default class HttpCookieAuthenticator extends Base {
       credentials: 'include',
       mode: 'cors',
       headers: {
+        ...csrfHeaders(),
         'Content-Type': 'application/vnd.api+json',
       },
     };

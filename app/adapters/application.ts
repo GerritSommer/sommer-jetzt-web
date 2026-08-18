@@ -1,6 +1,7 @@
 import JSONAPIAdapter from '@ember-data/adapter/json-api';
 import { underscore } from '@ember/string';
 import type ModelRegistry from 'ember-data/types/registries/model';
+import { csrfHeaders } from '../utils/csrf';
 
 interface QueryParams {
   filter?: { property: string; value: string };
@@ -32,6 +33,10 @@ export default class ApplicationAdapter extends JSONAPIAdapter {
   namespace = 'api';
   host = 'https://localhost:3000';
   useFetch = true;
+
+  get headers() {
+    return csrfHeaders();
+  }
 
   ajaxOptions(
     url: string,

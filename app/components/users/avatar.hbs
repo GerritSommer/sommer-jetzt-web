@@ -1,10 +1,6 @@
 <div class="avatar" ...attributes>
   {{#if @user.avatar.url}}
-    <img
-      src={{@user.avatar.url}}
-      alt="avatar of {{@user.name}}"
-    />
+    <img src={{@user.avatar.url}} alt="avatar of {{@user.name}}" />
   {{else}}
-    {{svg-jar "user-circle" class="text-black"}}
   {{/if}}
 </div>

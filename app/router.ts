@@ -28,4 +28,8 @@ Router.map(function () {
 
   this.route('login', function () {});
   this.route('index', { path: '' }, function () {});
+
+  this.route('design', function () {
+    this.route('colors');
+  });
 });

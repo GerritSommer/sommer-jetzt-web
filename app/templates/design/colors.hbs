@@ -1,0 +1,21 @@
+{{page-title "Colors"}}
+
+<main>
+  <div class="color-cards">
+    {{#each this.colors as |color|}}
+      <div class="color-card">
+        <span title={{color.name}}>{{color.name}}</span>
+        <span>#{{color.value}}</span>
+        <button
+          type="button"
+          class="color-block bg-{{color.class}}"
+          {{on "click" (fn this.copyToClipboard color.class)}}
+        >
+          <span class="sr-only">Copy hex code for
+            {{color.name}}
+            to clipboard</span>
+        </button>
+      </div>
+    {{/each}}
+  </div>
+</main>

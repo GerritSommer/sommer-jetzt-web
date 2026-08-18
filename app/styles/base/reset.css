@@ -28,6 +28,7 @@ html {
 
   /* Setting width: 100% isn't required because it is a default for block-level elements (html and body are block level) */
   height: 100%;
+  width: 100%;
 
   /* Sets font-size to 10px.
   Percent units are used to ensure font will scale if user has a custom font-size browser setting (for ally).
@@ -49,6 +50,7 @@ html {
 
 body {
   height: 100%;
+  width: 100%;
 
   /* Prevent the rubber band effect when the user scrolls to the top or bottom of the page (WebKit only) */
   overscroll-behavior: none;

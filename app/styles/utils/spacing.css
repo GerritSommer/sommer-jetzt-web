@@ -1,8 +1,17 @@
-.gap {
+.gap,
+.gap-1 {
   gap: 0.25em;
+}
+
+.gap-2 {
+  gap: 0.5em;
 }
 
 .mx-3 {
   margin-left: 0.75em;
   margin-right: 0.75em;
+}
+
+.h-full {
+  height: 100%;
 }

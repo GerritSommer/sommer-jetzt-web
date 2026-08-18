@@ -2,6 +2,7 @@ import Service from '@ember/service';
 import { service } from '@ember/service';
 
 import type Store from '@ember-data/store';
+import { csrfHeaders } from '../utils/csrf';
 
 export default class UploadService extends Service {
   @service declare store: Store;
@@ -12,11 +13,21 @@ export default class UploadService extends Service {
     // namespace;
     // host;
 
-    fetch(`${host}/${namespace}/${path}`, {
+    const headers = csrfHeaders();
+    const requestOptions: RequestInit = {
       method: 'POST',
       body: formData,
       credentials: 'include',
       mode: 'cors',
+    };
+
+    if (Object.keys(headers).length > 0) {
+      requestOptions.headers = headers;
+    }
+
+    fetch(`${host}/${namespace}/${path}`, {
+      ...requestOptions,
+      ...options,
     }).then((response) => {
       if (response.ok) {
         return response.json();

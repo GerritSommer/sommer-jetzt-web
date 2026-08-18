@@ -2,7 +2,6 @@
   class="border border-gray-500 rounded-lg mt-6 p-3 gap-3 text-sm flex text-gray-600"
 >
   <div class="text-4xl justify-center">
-    {{svg-jar "upload-image" title=@file.type}}
   </div>
   <div class="flex flex-col flex-1">
     <div class="flex gap-1">
@@ -15,12 +14,11 @@
           {{@file.size}}
         </span>
       </span>
-      {{!-- <button
+      {{! <button
                     type="button"
                     class="w-5 h-5 rounded hover:bg-gray-100 flex items-center justify-center text-lg -right-1 -top-1 relative"
                   >
-                    {{svg-jar "close"}}
-                  </button> --}}
+                  </button> }}
     </div>
     <span class="flex items-center gap-2">
       <Ui::Progress @progress={{@file.progress}} />

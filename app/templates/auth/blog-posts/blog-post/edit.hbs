@@ -3,12 +3,11 @@
   <Typography::H2>
     {{@model.title}}
   </Typography::H2>
-  {{!-- <div class="ml-auto">
+  {{! <div class="ml-auto">
         <Link @type="button" @variant="primary" @route="auth.blog-posts.new">
-          {{svg-jar "plus" class="inline-block"}}
           Create post
         </Link>
-      </div> --}}
+      </div> }}
   <Editor
     @onSave={{this.onSave}}
     @content={{@model.body}}

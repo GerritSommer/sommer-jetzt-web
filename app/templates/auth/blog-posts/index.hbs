@@ -7,7 +7,6 @@
       </Typography::H2>
       <div class="ml-auto">
         <Link @type="button" @variant="primary" @route="auth.blog-posts.new">
-          {{svg-jar "plus" class="inline-block"}}
           Create post
         </Link>
       </div>
@@ -34,7 +33,6 @@
                 @route="auth.blog-posts.blog-post.edit"
                 @model={{post}}
               >
-                {{svg-jar "edit" class="inline-block"}}
                 <span class="sr-only">
                   Edit
                 </span>

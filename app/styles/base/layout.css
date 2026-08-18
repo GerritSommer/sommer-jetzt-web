@@ -1,0 +1,36 @@
+body {
+  overflow: hidden;
+    display: grid;
+  grid-template:
+    "header header" 4rem
+    "sidebar main" minmax(0, 1fr)
+    / 16rem minmax(0, 1fr);
+
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body > header {
+  grid-area: header;
+}
+
+body > aside {
+  grid-area: sidebar;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+body > main {
+  grid-area: main;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}

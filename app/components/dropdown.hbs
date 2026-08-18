@@ -6,8 +6,8 @@
   >
     {{yield to="trigger"}}
   </button> --}}
-  {{#if (has-block "custom-trigger")}}
-    {{yield dropdown to="custom-trigger"}}
+  {{#if (has-block "customTrigger")}}
+    {{yield dropdown to="customTrigger"}}
   {{else}}
     <dropdown.Trigger class="trigger-bootstrap-feel">
       {{yield to="trigger"}}

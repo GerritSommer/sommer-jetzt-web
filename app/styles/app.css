@@ -3,10 +3,12 @@
 
 /* BASE */
 @import "./base/reset.css";
+@import "./base/layout.css";
 @import "./base/colors.css";
 @import "./base/input.css";
 @import "./base/button.css";
 @import "./base/divider.css";
+@import "./base/table.css";
 
 /* UTILS */
 @import "./utils/ally.css";
@@ -15,9 +17,11 @@
 
 /* COMPONENTS */
 @import "./components/avatar.css";
+@import "./components/pagination.css";
 @import "./components/dropdown.css";
 @import "./components/darkmode-select.css";
 @import "./components/top-navigation.css";
+
 
 /* PAGES */
 @import "./pages/login.css";
@@ -25,10 +29,80 @@
 body {
   font-size: 16px;
   background-color: var(--bg-default);
-  color: var(--text-default);
+  color: var(--text-color);
   font-family: sans-serif;
+  font-weight: 300;
 }
 
 main {
-  margin: 4rem 8rem;
+  /* margin: 1rem 4rem; */
 }
+
+.color-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+.color-card {
+  border: 1px solid #eee;
+  padding: 1em;
+  display: flex;
+  flex-direction: column;
+  color: #999;
+  font-weight: 200;
+  font-size: 0.85em;
+  width: 14em;
+
+  span:first-child {
+    letter-spacing: 0.1em;
+  }
+
+  span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .color-block {
+    width: 12em;
+    height: 12em;
+    border: 1px solid #eee;
+
+    &:hover {
+      border-color: #ccc;
+    }
+  }
+}
+
+/*aside {
+  display: inline-flex;
+  box-shadow: 0 1px 1px var(--ash-gray);
+  margin: 1px;
+
+  nav {
+    font-size: 0.9em;
+    font-weight: 400;
+    color: var(--black-olive);
+    letter-spacing: 0;
+
+    ul {
+      padding: 1rem 2rem;
+    }
+
+    ul li {
+      margin: 1.5rem 0;
+    }
+  }
+}*/
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+}
+
+/*body, .ember-application {
+  display: flex;
+}
+*/

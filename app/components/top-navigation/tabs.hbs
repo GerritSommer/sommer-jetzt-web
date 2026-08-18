@@ -2,23 +2,20 @@
   class="flex gap-3 border-b px-10 bg-slate-50 py-2 text-sm border-t border-slate-300"
 >
   {{#if this.session.isAuthenticated}}
-    <li class="-mb-px">
-      <LinkTo
-        @route="auth.users"
-        class="inline-block text-slate-600 font-bold"
-        {{! @activeClass="border-b border-b-gray-800" }}
-      >
+    <li>
+      <LinkTo @route="auth.users">
         Users
       </LinkTo>
     </li>
-    <li class="-mb-px">
-      <LinkTo
-        @route="auth.blog-posts"
-        class="inline-block text-slate-600 font-bold"
-        {{! @activeClass="border-b border-b-gray-800" }}
-      >
+    <li>
+      <LinkTo @route="auth.blog-posts">
         Manage Blog
       </LinkTo>
     </li>
   {{/if}}
+  <li>
+    <LinkTo @route="design.colors">
+      Design colors
+    </LinkTo>
+  </li>
 </ul>
