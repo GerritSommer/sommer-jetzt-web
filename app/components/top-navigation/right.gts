@@ -22,7 +22,7 @@ export default class TopNavigationRightComponent extends Component<TopNavigation
       </li>
       <li>
         <Dropdown>
-          <:custom-trigger as |dropdown|>
+          <:customTrigger as |dropdown|>
             <button
               type="button"
               data-ebd-id="{{dropdown.uniqueId}}-trigger"
@@ -33,47 +33,49 @@ export default class TopNavigationRightComponent extends Component<TopNavigation
                 User settings
               </span>
             </button>
-          </:custom-trigger>
-          <:content>
-            <ul>
-              {{#if this.session.isAuthenticated}}
-                <li class="dropdown-menu__item">
-                  <p>
-                    <span class="text-xs text-gray-600">
-                      Welcome
-                    </span>
-                    <br />
-                    <LinkTo
-                      @route="auth.users.user"
-                      @model={{this.current.user}}
-                      class="text-blue-700"
+          </:customTrigger>
+          <:content as |DropdownContent|>
+            <DropdownContent>
+              <ul>
+                {{#if this.session.isAuthenticated}}
+                  <li class="dropdown-menu__item">
+                    <p>
+                      <span class="text-xs text-gray-600">
+                        Welcome
+                      </span>
+                      <br />
+                      <LinkTo
+                        @route="auth.users.user"
+                        @model={{this.current.user}}
+                        class="text-blue-700"
+                      >
+                        {{this.current.user.name}}
+                      </LinkTo>
+                    </p>
+                  </li>
+                  <li class="dropdown-menu__item">
+                    <button
+                      type="button"
+                      class="flex gap-1 items-center w-full"
+                      {{on "click" this.invalidateSession}}
                     >
-                      {{this.current.user.name}}
+                      Sign out
+                      <span class="inline-block">
+                      </span>
+                    </button>
+                  </li>
+                {{else}}
+                  <li class="dropdown-menu__item">
+                    You are logged out:
+                    <LinkTo @route="login.index" class="flex center-y gap">
+                      <span>
+                      </span>
+                      Sign in
                     </LinkTo>
-                  </p>
-                </li>
-                <li class="dropdown-menu__item">
-                  <button
-                    type="button"
-                    class="flex gap-1 items-center w-full"
-                    {{on "click" this.invalidateSession}}
-                  >
-                    Sign out
-                    <span class="inline-block">
-                    </span>
-                  </button>
-                </li>
-              {{else}}
-                <li class="dropdown-menu__item">
-                  You are logged out:
-                  <LinkTo @route="login.index" class="flex center-y gap">
-                    <span>
-                    </span>
-                    Sign in
-                  </LinkTo>
-                </li>
-              {{/if}}
-            </ul>
+                  </li>
+                {{/if}}
+              </ul>
+            </DropdownContent>
           </:content>
         </Dropdown>
       </li>

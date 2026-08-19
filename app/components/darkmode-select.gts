@@ -23,7 +23,7 @@ interface ThemeOption {
 export default class DarkmodeSelectComponent extends Component<DarkmodeSelectSignature> {
   <template>
     <Dropdown @placement="bottom-end">
-      <:custom-trigger as |dropdown|>
+      <:customTrigger as |dropdown|>
         <button
           type="button"
           class="darkmode-select-trigger"
@@ -32,50 +32,47 @@ export default class DarkmodeSelectComponent extends Component<DarkmodeSelectSig
           aria-label="Change theme ({{this.triggerLabel}})"
         >
         </button>
-      </:custom-trigger>
-      <:content as |dropdown|>
-        <ul
-          class="darkmode-select-menu"
-          role="listbox"
-          aria-label="Theme options"
-        >
-          {{#each this.options as |option|}}
-            <li>
-              <button
-                type="button"
-                role="option"
-                class="darkmode-select-option
-                  {{if (eq this.theme.preference option.value) 'is-active'}}"
-                aria-selected={{eq this.theme.preference option.value}}
-                {{on "click" (fn this.chooseTheme option.value)}}
-                {{on "click" dropdown.actions.toggle}}
-              >
-                <span class="darkmode-select-option-icon">
-                </span>
-                <span class="darkmode-select-option-body">
-                  <span class="darkmode-select-option-title">
-                    {{option.label}}
+      </:customTrigger>
+      <:content as |DropdownContent dropdown|>
+        <DropdownContent>
+          <ul class="darkmode-select-menu" aria-label="Theme options">
+            {{#each this.options as |option|}}
+              <li>
+                <button
+                  type="button"
+                  class="darkmode-select-option
+                    {{if (eq this.theme.preference option.value) 'is-active'}}"
+                  aria-pressed={{eq this.theme.preference option.value}}
+                  {{on "click" (fn this.chooseTheme option.value)}}
+                  {{on "click" dropdown.actions.toggle}}
+                >
+                  <span class="darkmode-select-option-icon">
                   </span>
-                  <small>
-                    {{option.description}}
-                    {{#if
-                      (and
-                        (eq option.value "system")
-                        (eq this.theme.preference option.value)
-                      )
-                    }}
-                      {{#if (eq this.theme.appliedTheme "dark")}}
-                        Dark mode
-                      {{else}}
-                        Light mode
+                  <span class="darkmode-select-option-body">
+                    <span class="darkmode-select-option-title">
+                      {{option.label}}
+                    </span>
+                    <small>
+                      {{option.description}}
+                      {{#if
+                        (and
+                          (eq option.value "system")
+                          (eq this.theme.preference option.value)
+                        )
+                      }}
+                        {{#if (eq this.theme.appliedTheme "dark")}}
+                          Dark mode
+                        {{else}}
+                          Light mode
+                        {{/if}}
                       {{/if}}
-                    {{/if}}
-                  </small>
-                </span>
-              </button>
-            </li>
-          {{/each}}
-        </ul>
+                    </small>
+                  </span>
+                </button>
+              </li>
+            {{/each}}
+          </ul>
+        </DropdownContent>
       </:content>
     </Dropdown>
   </template>

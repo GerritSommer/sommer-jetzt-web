@@ -6,14 +6,8 @@ interface EditorMenuTextColorSignature {
   };
 }
 
-const EditorMenuTextColorComponent = <template>
-  {{yield}}
-</template> satisfies TOC<EditorMenuTextColorSignature>;
+const EditorMenuTextColorComponent: TOC<EditorMenuTextColorSignature> = <template>
+  <span>{{yield}}</span>
+</template>;
 
 export default EditorMenuTextColorComponent;
-
-declare module '@glint/environment-ember-loose/registry' {
-  export default interface Registry {
-    'Editor::Menu::TextColor': typeof EditorMenuTextColorComponent;
-  }
-}

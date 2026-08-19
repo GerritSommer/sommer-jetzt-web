@@ -8,17 +8,15 @@ interface SetPropertyModifierSignature {
   };
 }
 
-const setProperty = modifier<SetPropertyModifierSignature>(function setProperty(
-  element,
-  _positional,
-  named,
-) {
-  const writableElement = element as Element & Record<string, unknown>;
+const setProperty = modifier<SetPropertyModifierSignature>(
+  function setProperty(element, _positional, named) {
+    const writableElement = element as Element & Record<string, unknown>;
 
-  for (let key in named) {
-    writableElement[key] = named[key];
-  }
-});
+    for (let key in named) {
+      writableElement[key] = named[key];
+    }
+  },
+);
 
 export default setProperty;
 

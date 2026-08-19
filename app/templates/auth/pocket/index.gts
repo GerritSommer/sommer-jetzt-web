@@ -12,6 +12,7 @@ import Checkbox from '../../../components/forms/checkbox';
 import Td from '../../../components/table/body/td';
 import includes from '../../../helpers/includes';
 import Pagination from '../../../components/table/pagination';
+
 <template>
   {{pageTitle "Pocket"}}
   <div class="flex items-stretch flex-1">
@@ -58,32 +59,27 @@ import Pagination from '../../../components/table/pagination';
             Delete
           </button>
           <Dropdown>
-            <:trigger as |DropdownTrigger|>
-              <DropdownTrigger as |trigger|>
-                <button
-                  class="button"
-                  type="button"
-                  {{! class="inline-flex items-center gap-1 font-medium" }}
-                  {{trigger.register}}
-                  {{on "click" trigger.onClick}}
-                  {{on "keydown" trigger.onKeydown}}
-                >
-                  <span>
-                    {{@controller.sort}}
-                  </span>
-                  <span>
-                    {{!-- {{svg-jar "chevron-down" class="text-lg"}} --}}
-                  </span>
-                </button>
-              </DropdownTrigger>
-            </:trigger>
+            <:customTrigger as |dropdown|>
+              <button
+                class="button"
+                type="button"
+                data-ebd-id="{{dropdown.uniqueId}}-trigger"
+                {{! class="inline-flex items-center gap-1 font-medium" }}
+                {{on "click" dropdown.actions.toggle}}
+              >
+                <span>
+                  {{@controller.sort}}
+                </span>
+                <span>
+                  {{!-- {{svg-jar "chevron-down" class="text-lg"}} --}}
+                </span>
+              </button>
+            </:customTrigger>
             <:content as |DropdownContent|>
-              <DropdownContent as |content|>
+              <DropdownContent>
                 <ul
                   class="text-sm font-medium py-1.5 w-full min-w-36 bg-gradient-to-tr from-white to-slate-50 text-slate-600 border border-gray-200 shadow flex flex-col cursor-default select-none items-stretch rounded outline-none transition-colors dropdown-content"
                   tabindex="-1"
-                  {{content.register}}
-                  {{on "keydown" content.onKeydown}}
                 >
                   <li class="px-2 py-1">
                     <LinkTo @query={{hash sort="newest"}}>

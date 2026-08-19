@@ -6,6 +6,7 @@ import { hash } from '@ember/helper';
 import SortButton from '../../../components/table/header/sort-button';
 import Avatar from '../../../components/users/avatar';
 import Pagination from '../../../components/table/pagination';
+
 <template>
   {{pageTitle "Users"}}
 
@@ -91,7 +92,7 @@ import Pagination from '../../../components/table/pagination';
         <tbody>
           {{#each @controller.users as |user|}}
             <tr>
-              <td scope="row">
+              <td>
                 <LinkTo
                   @route="auth.users.user"
                   @model={{user}}

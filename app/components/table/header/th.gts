@@ -1,11 +1,11 @@
-import type { TemplateOnlyComponent } from '@ember/component/template-only';
+import type { TOC } from '@ember/component/template-only';
 
 interface TableHeaderThSignature {
   Element: HTMLTableCellElement;
   Blocks: { default: [] };
 }
 
-const TableHeaderTh = <template>
+const TableHeaderTh: TOC<TableHeaderThSignature> = <template>
   <th
     scope="col"
     ...attributes
@@ -13,12 +13,6 @@ const TableHeaderTh = <template>
   >
     {{yield}}
   </th>
-</template> satisfies TemplateOnlyComponent<TableHeaderThSignature>;
+</template>;
 
 export default TableHeaderTh;
-
-declare module '@glint/environment-ember-loose/registry' {
-  export default interface Registry {
-    'Table::Header::Th': typeof TableHeaderTh;
-  }
-}

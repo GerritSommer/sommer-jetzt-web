@@ -1,6 +1,7 @@
 import pageTitle from 'ember-page-title/helpers/page-title';
 import { on } from '@ember/modifier';
 import { fn } from '@ember/helper';
+
 <template>
   {{pageTitle "Colors"}}
 

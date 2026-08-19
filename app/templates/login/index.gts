@@ -1,5 +1,6 @@
 import { on } from '@ember/modifier';
 import { Input } from '@ember/component';
+
 <template>
   {{outlet}}
   <main class="login-page">

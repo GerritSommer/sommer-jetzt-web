@@ -2,6 +2,7 @@ import pageTitle from 'ember-page-title/helpers/page-title';
 import Main from '../../../../components/layout/main';
 import H2 from '../../../../components/typography/h2';
 import Editor from '../../../../components/editor';
+
 <template>
   {{pageTitle "Edit"}}
   <Main class="flex-1">

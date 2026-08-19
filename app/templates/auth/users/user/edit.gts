@@ -4,9 +4,10 @@ import { LinkTo } from '@ember/routing';
 import H2 from '../../../../components/typography/h2';
 import eq from 'ember-truth-helpers/helpers/eq';
 import or from 'ember-truth-helpers/helpers/or';
+
 <template>
   {{pageTitle "Edit"}}
-  <form {{on "submit" @controller.submit}}>
+  <form aria-label="Edit user" {{on "submit" @controller.submit}}>
     <div class="flex items-center mb-4">
       <LinkTo @route="auth.users.user" class="text-blue-700 underline">
         Cancel
@@ -60,7 +61,7 @@ import or from 'ember-truth-helpers/helpers/or';
       Save changes
     </button>
   </form>
-  <form {{on "submit" @controller.handleUpload}}>
+  <form aria-label="Upload avatar" {{on "submit" @controller.handleUpload}}>
     <label class="mb-8">
       Avatar
       <input type="file" name="avatar" class="block" />

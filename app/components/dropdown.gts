@@ -8,13 +8,13 @@ interface Signature {
     disabled?: boolean;
   };
   Blocks: {
-    trigger?: [];
-    'custom-trigger'?: [BasicDropdownDefaultBlock];
-    content: [BasicDropdownDefaultBlock];
+    trigger?: [BasicDropdownDefaultBlock['Trigger'], BasicDropdownDefaultBlock];
+    customTrigger?: [BasicDropdownDefaultBlock];
+    content: [BasicDropdownDefaultBlock['Content'], BasicDropdownDefaultBlock];
   };
 }
 
-const DropdownComponent = <template>
+const DropdownComponent: TOC<Signature> = <template>
   <BasicDropdown as |dropdown|>
     {{!-- <button
     type="button"
@@ -27,19 +27,13 @@ const DropdownComponent = <template>
       {{yield dropdown to="customTrigger"}}
     {{else}}
       <dropdown.Trigger class="trigger-bootstrap-feel">
-        {{yield to="trigger"}}
+        {{yield dropdown.Trigger dropdown to="trigger"}}
       </dropdown.Trigger>
     {{/if}}
     <dropdown.Content class="content-bootstrap-feel slide-fade">
-      {{yield dropdown to="content"}}
+      {{yield dropdown.Content dropdown to="content"}}
     </dropdown.Content>
   </BasicDropdown>
-</template> satisfies TOC<Signature>;
+</template>;
 
 export default DropdownComponent;
-
-declare module '@glint/environment-ember-loose/registry' {
-  export default interface Registry {
-    Dropdown: typeof DropdownComponent;
-  }
-}

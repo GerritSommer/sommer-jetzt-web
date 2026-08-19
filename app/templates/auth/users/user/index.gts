@@ -2,6 +2,7 @@ import { LinkTo } from '@ember/routing';
 import H2 from '../../../../components/typography/h2';
 import ChangePasswordModal from '../../../../components/users/change-password-modal';
 import { on } from '@ember/modifier';
+
 <template>
   <div class="flex items-center mb-4">
     <LinkTo @route="auth.users" class="text-blue-700">

@@ -2,7 +2,7 @@ import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
 import type { UploadFile } from 'ember-file-upload';
-import type { AuthBlogPostsBlogPostRouteModel } from 'ember-ui/routes/auth/blog-posts/blog-post';
+import type { AuthBlogPostsBlogPostEditRouteModel } from 'ember-ui/routes/auth/blog-posts/blog-post/edit';
 import type StoreService from '@ember-data/store';
 import { API_BASE_URL } from '../../../../utils/api';
 import type BlogPostModel from '../../../../models/blog-post';
@@ -16,7 +16,7 @@ interface BlogPostUploadPayload {
 export default class AuthBlogPostsBlogPostEditController extends Controller {
   @service declare store: StoreService;
 
-  declare model: AuthBlogPostsBlogPostRouteModel;
+  declare model: AuthBlogPostsBlogPostEditRouteModel;
 
   @action
   async onSave(content: string) {

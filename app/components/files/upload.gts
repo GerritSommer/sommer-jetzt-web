@@ -4,7 +4,6 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import type FileQueueService from 'ember-file-upload/services/file-queue';
 import { UploadFile } from 'ember-file-upload';
-import type DataTransferWrapper from 'ember-file-upload/system/data-transfer-wrapper';
 import Modal from '../modal';
 import fileQueue from 'ember-file-upload/helpers/file-queue';
 import FileDropzone from 'ember-file-upload/components/file-dropzone';
@@ -12,9 +11,9 @@ import { on } from '@ember/modifier';
 import or from 'ember-truth-helpers/helpers/or';
 
 interface Args {
-  uploadImage?: (file: UploadFile[], dataTransfer: DataTransferWrapper) => void;
+  uploadImage?: (file: UploadFile) => void | Promise<void>;
   toggleModal: () => void;
-  images: File[];
+  images: unknown[];
   showModal: boolean;
   onClose: () => void;
 }
@@ -94,7 +93,7 @@ export default class FilesUploadComponent extends Component<Args> {
             </div>
             {{#if (or true this.files.length)}}
               <ul>
-                {{#each this.files as |file|}}
+                {{#each this.files}}
                   {{!-- <Files::Upload::File @file={{file}} /> --}}
                 {{/each}}
               </ul>
@@ -138,18 +137,16 @@ export default class FilesUploadComponent extends Component<Args> {
 
   @action
   uploadImage(file: UploadFile) {
-    if (this.args.uploadImage && !Array.isArray(file)) {
-      this.files = [file, ...this.files];
-      // await this.args.uploadImage(file);
-    }
+    this.files = [file, ...this.files];
+    void this.args.uploadImage?.(file);
   }
 
   @action
   uploadImages(file: UploadFile[]) {
-    if (this.args.uploadImage && !Array.isArray(file)) {
-      this.files = [file, ...this.files];
-      // await this.args.uploadImage(file);
-    }
+    this.files = [...file, ...this.files];
+    file.forEach((uploadFile) => {
+      void this.args.uploadImage?.(uploadFile);
+    });
   }
 }
 

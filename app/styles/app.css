@@ -53,14 +53,14 @@ main {
   font-size: 0.85em;
   width: 14em;
 
-  span:first-child {
-    letter-spacing: 0.1em;
-  }
-
   span {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+  }
+
+  span:first-child {
+    letter-spacing: 0.1em;
   }
 
   .color-block {
@@ -74,7 +74,7 @@ main {
   }
 }
 
- aside {
+aside {
   display: inline-flex;
   box-shadow: 0 1px 1px var(--ash-gray);
   margin: 1px;
@@ -93,7 +93,7 @@ main {
       margin: 1.5rem 0;
     }
   }
-} 
+}
 
 .link {
   display: inline-flex;

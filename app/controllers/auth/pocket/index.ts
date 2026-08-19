@@ -6,13 +6,13 @@ import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { buildQueryParams } from '@ember-data/request-utils';
 import type PocketModel from '../../../models/pocket';
-import type { AuthPocketRouteModel } from '../../../routes/auth/pocket';
+import type { AuthPocketIndexRouteModel } from '../../../routes/auth/pocket/index';
 import { API_BASE_URL } from '../../../utils/api';
 
 export default class AuthPocketIndexController extends Controller {
   @service declare router: RouterService;
 
-  declare model: AuthPocketRouteModel;
+  declare model: AuthPocketIndexRouteModel;
 
   // declare model: PocketIndeMod;
 

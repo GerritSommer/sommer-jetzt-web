@@ -8,19 +8,13 @@ interface UsersAvatarSignature {
   };
 }
 
-const UsersAvatarComponent = <template>
+const UsersAvatarComponent: TOC<UsersAvatarSignature> = <template>
   <div class="avatar" ...attributes>
     {{#if @user.avatar.url}}
       <img src={{@user.avatar.url}} alt="avatar of {{@user.name}}" />
     {{else}}
     {{/if}}
   </div>
-</template> satisfies TOC<UsersAvatarSignature>;
+</template>;
 
 export default UsersAvatarComponent;
-
-declare module '@glint/environment-ember-loose/registry' {
-  export default interface Registry {
-    'Users::Avatar': typeof UsersAvatarComponent;
-  }
-}

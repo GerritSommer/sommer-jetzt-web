@@ -6,14 +6,8 @@ interface EditorMenuHeadingSignature {
   };
 }
 
-const EditorMenuHeadingComponent = <template>
-  {{yield}}
-</template> satisfies TOC<EditorMenuHeadingSignature>;
+const EditorMenuHeadingComponent: TOC<EditorMenuHeadingSignature> = <template>
+  <span>{{yield}}</span>
+</template>;
 
 export default EditorMenuHeadingComponent;
-
-declare module '@glint/environment-ember-loose/registry' {
-  export default interface Registry {
-    'Editor::Menu::Heading': typeof EditorMenuHeadingComponent;
-  }
-}

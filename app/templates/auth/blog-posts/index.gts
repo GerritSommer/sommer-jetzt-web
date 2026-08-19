@@ -3,6 +3,7 @@ import Main from '../../../components/layout/main';
 import H2 from '../../../components/typography/h2';
 import Link from '../../../components/link';
 import { LinkTo } from '@ember/routing';
+
 <template>
   {{pageTitle "Blog"}}
   <div class="flex items-stretch flex-1">

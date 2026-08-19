@@ -2,12 +2,20 @@ import Route from '@ember/routing/route';
 import type AuthPocketIndexController from '../../../controllers/auth/pocket/index';
 import type { ModelFrom } from '../../../helpers/types/model-from';
 import type Transition from '@ember/routing/transition';
-import type { AuthPocketParams } from '../pocket';
+import type { AuthPocketParams, AuthPocketRouteModel } from '../pocket';
 
 export default class AuthPocketIndexRoute extends Route {
+  model(): AuthPocketRouteModel {
+    const model = this.modelFor('auth.pocket');
+
+    assertAuthPocketRouteModel(model);
+
+    return model;
+  }
+
   setupController(
     controller: AuthPocketIndexController,
-    model: AuthUsersIndexRouteModel,
+    model: AuthPocketIndexRouteModel,
     transition: Transition,
   ) {
     const params = this.paramsFor('auth.pocket');
@@ -29,7 +37,15 @@ export default class AuthPocketIndexRoute extends Route {
   }
 }
 
-export type AuthUsersIndexRouteModel = ModelFrom<AuthPocketIndexRoute>;
+export type AuthPocketIndexRouteModel = ModelFrom<AuthPocketIndexRoute>;
+
+function assertAuthPocketRouteModel(
+  model: unknown,
+): asserts model is AuthPocketRouteModel {
+  if (typeof model !== 'object' || model === null || !('forEach' in model)) {
+    throw new Error('Expected auth.pocket model');
+  }
+}
 
 function isPocketSort(value: unknown): value is AuthPocketParams['sort'] {
   return (

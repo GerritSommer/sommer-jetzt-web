@@ -7,6 +7,7 @@ export default class BlogPostModel extends Model {
   @attr('string') declare title: string;
   @attr('string') declare description: string;
   @attr('string') declare body: string;
+  @attr() declare images: unknown[];
 
   @attr('date') declare createdAt: Date;
   @attr('date') declare updatedAt: Date;

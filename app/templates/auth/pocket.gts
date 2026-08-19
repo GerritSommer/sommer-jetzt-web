@@ -1,5 +1,6 @@
 import pageTitle from 'ember-page-title/helpers/page-title';
 import { on } from '@ember/modifier';
+
 <template>
   {{pageTitle "Pocket"}}
   {{outlet}}

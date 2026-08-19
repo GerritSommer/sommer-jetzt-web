@@ -24,7 +24,6 @@ import { common, createLowlight } from 'lowlight';
 import Dropcursor from '@tiptap/extension-dropcursor';
 import Image from '@tiptap/extension-image';
 import type { UploadFile } from 'ember-file-upload';
-import type { File } from 'ember-ui/models/user';
 import Menu from './editor/menu';
 import { on } from '@ember/modifier';
 import Upload from './files/upload';
@@ -70,8 +69,8 @@ interface EditorComponentSignature {
   Args: {
     onSave: (content: string) => void;
     content: string;
-    onAddImage?: (file: UploadFile) => void;
-    images: File[];
+    onAddImage?: (file: UploadFile) => void | Promise<void>;
+    images: unknown[];
     // model: ModelRegistry[keyof ModelRegistry];
   };
 }
@@ -101,6 +100,7 @@ export default class EditorComponent extends Component<EditorComponentSignature>
       @uploadImage={{@onAddImage}}
       @showModal={{this.showImagePicker}}
       @toggleModal={{this.toggleImagePicker}}
+      @onClose={{this.toggleImagePicker}}
       @images={{@images}}
     />
   </template>
@@ -119,7 +119,7 @@ export default class EditorComponent extends Component<EditorComponentSignature>
       element,
       extensions: [
         Color.configure({ types: [TextStyle.name, ListItem.name] }),
-        TextStyle.configure({ types: [ListItem.name] }),
+        TextStyle,
         Placeholder.configure({
           placeholder: 'Play around with the editor...',
           emptyNodeClass: 'text-gray-600',

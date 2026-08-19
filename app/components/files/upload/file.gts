@@ -10,7 +10,7 @@ interface FilesUploadFileSignature {
   };
 }
 
-const FilesUploadFileComponent = <template>
+const FilesUploadFileComponent: TOC<FilesUploadFileSignature> = <template>
   <li
     class="border border-gray-500 rounded-lg mt-6 p-3 gap-3 text-sm flex text-gray-600"
   >
@@ -44,12 +44,6 @@ const FilesUploadFileComponent = <template>
       </span>
     </div>
   </li>
-</template> satisfies TOC<FilesUploadFileSignature>;
+</template>;
 
 export default FilesUploadFileComponent;
-
-declare module '@glint/environment-ember-loose/registry' {
-  export default interface Registry {
-    'Files::Upload::File': typeof FilesUploadFileComponent;
-  }
-}

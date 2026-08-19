@@ -1,11 +1,11 @@
-import type { TemplateOnlyComponent } from '@ember/component/template-only';
+import type { TOC } from '@ember/component/template-only';
 
 interface TableSignature {
   Element: HTMLTableElement;
   Blocks: { header: []; body: []; footer: [] };
 }
 
-const Table = <template>
+const Table: TOC<TableSignature> = <template>
   <table class="min-w-full w-full table-auto divide-y divide-gray-300 bg-white">
     {{#if (has-block "header")}}
       <thead>
@@ -21,12 +21,6 @@ const Table = <template>
       {{yield to="footer"}}
     {{/if}}
   </table>
-</template> satisfies TemplateOnlyComponent<TableSignature>;
+</template>;
 
 export default Table;
-
-declare module '@glint/environment-ember-loose/registry' {
-  export default interface Registry {
-    Table: typeof Table;
-  }
-}
