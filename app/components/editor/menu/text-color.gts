@@ -6,8 +6,9 @@ interface EditorMenuTextColorSignature {
   };
 }
 
-const EditorMenuTextColorComponent: TOC<EditorMenuTextColorSignature> = <template>
-  <span>{{yield}}</span>
-</template>;
+const EditorMenuTextColorComponent: TOC<EditorMenuTextColorSignature> =
+  <template>
+    <span>{{yield}}</span>
+  </template>;
 
 export default EditorMenuTextColorComponent;
