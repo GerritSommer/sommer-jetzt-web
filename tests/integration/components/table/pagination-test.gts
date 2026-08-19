@@ -14,15 +14,14 @@ module('Integration | Component | table/pagination', function (hooks) {
 
   test('it shows the page summary and action buttons', async function (this: Context, assert) {
     this.meta = {
-      page: {
-        number: 1,
-        size: 10,
-        itemsCount: 100,
-        pagesCount: 10,
+      pagination: {
+        current: 1,
+        perPage: 10,
+        records: 100,
       },
       sort: {
         property: 'sort-property',
-        direction: 'ASC',
+        direction: 'asc',
       },
     };
 
@@ -36,11 +35,11 @@ module('Integration | Component | table/pagination', function (hooks) {
     assert
       .dom('[data-test-table-pagination-settings-summary]')
       .hasText(
-        `${this.meta.page.number} - ${this.meta.page.size} of ${this.meta.page.itemsCount} items`,
+        `${this.meta.pagination.current} - ${this.meta.pagination.perPage} of ${this.meta.pagination.records} items`,
       );
     assert
       .dom('[data-test-table-pagination-settings-size-input]')
-      .hasValue(this.meta.page.size.toString());
+      .hasValue(this.meta.pagination.perPage.toString());
 
     assert
       .dom('[data-test-table-pagination-navigation="previous-page"]')

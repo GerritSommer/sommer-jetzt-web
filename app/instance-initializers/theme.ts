@@ -50,6 +50,7 @@ function setRootAttributes(applied: AppliedTheme, preference: ThemePreference) {
 }
 
 export function initialize(_appInstance: ApplicationInstance) {
+  void _appInstance;
   const preference = readPreference();
   const applied = resolveAppliedTheme(preference);
 

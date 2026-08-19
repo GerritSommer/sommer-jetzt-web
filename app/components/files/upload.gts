@@ -18,7 +18,6 @@ interface Args {
   onClose: () => void;
 }
 
-const round = (number: number) => Math.round(number);
 const allowedTypes = ['image/gif', 'image/jpeg', 'image/png', 'image/webp'];
 
 export default class FilesUploadComponent extends Component<Args> {
@@ -118,9 +117,9 @@ export default class FilesUploadComponent extends Component<Args> {
   }
 
   get estimatedTimeRemaining() {
-    if (!this.queue) return;
+    if (!this.queue) return undefined;
     const { loaded, rate, size /* progress */ } = this.queue;
-    if (!loaded || !rate || !size) return;
+    if (!loaded || !rate || !size) return undefined;
 
     const remainingBytes = size - loaded;
     const remainingMs = remainingBytes / rate;

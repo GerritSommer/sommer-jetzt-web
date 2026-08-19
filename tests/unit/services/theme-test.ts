@@ -1,6 +1,5 @@
 import { module, test } from 'qunit';
 import { setupTest } from 'ember-ui/tests/helpers';
-import type ThemeService from 'ember-ui/services/theme';
 
 const STORAGE_KEY = 'sommer-jetzt.theme-preference';
 

@@ -12,7 +12,7 @@ const setProperty = modifier<SetPropertyModifierSignature>(
   function setProperty(element, _positional, named) {
     const writableElement = element as Element & Record<string, unknown>;
 
-    for (let key in named) {
+    for (const key in named) {
       writableElement[key] = named[key];
     }
   },

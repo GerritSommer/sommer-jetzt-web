@@ -1,28 +1,22 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-ui/tests/helpers';
 import { render } from '@ember/test-helpers';
+import { hash } from '@ember/helper';
 import SortButton from '../../../../../app/components/table/header/sort-button';
 
 module('Integration | Component | table/header/sort-button', function (hooks) {
   setupRenderingTest(hooks);
 
   test('it renders', async function (assert) {
-    // Set any properties with this.set('myProperty', 'value');
-    // Handle any actions with this.set('myAction', function(val) { ... });
-
-    await render(<template><SortButton /></template>);
-
-    assert.dom().hasText('');
-
-    // Template block usage:
     await render(
       <template>
-        <SortButton>
-          template block text
-        </SortButton>
+        <SortButton
+          @property="name"
+          @sort={{hash property="name" direction="asc"}}
+        />
       </template>,
     );
 
-    assert.dom().hasText('template block text');
+    assert.dom().hasText('up sort name descending');
   });
 });

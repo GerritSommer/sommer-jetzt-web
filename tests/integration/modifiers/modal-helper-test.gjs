@@ -49,8 +49,6 @@ module('Integration | Modifier | modal-helper', function (hooks) {
   });
 
   test('it throws error when something other than a dialog element is used', async function (assert) {
-    assert.expect(1);
-
     setupOnerror((error) => {
       assert.throws(
         () => {

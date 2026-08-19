@@ -13,7 +13,7 @@ export default class LoginIndexController extends Controller {
   @action
   signIn(event: SubmitEvent) {
     event.preventDefault();
-    this.session.authenticate('authenticator:http-cookie', {
+    void this.session.authenticate('authenticator:http-cookie', {
       name: this.name,
       password: this.password,
     });

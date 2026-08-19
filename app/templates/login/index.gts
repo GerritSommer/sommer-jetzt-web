@@ -1,7 +1,15 @@
 import { on } from '@ember/modifier';
 import { Input } from '@ember/component';
+import type { TOC } from '@ember/component/template-only';
+import type LoginIndexController from '../../controllers/login/index';
 
-<template>
+interface LoginIndexTemplateSignature {
+  Args: {
+    controller: LoginIndexController;
+  };
+}
+
+const LoginIndexTemplate: TOC<LoginIndexTemplateSignature> = <template>
   {{outlet}}
   <main class="login-page">
     <h2>
@@ -32,4 +40,6 @@ import { Input } from '@ember/component';
       </div>
     </form>
   </main>
-</template>
+</template>;
+
+export default LoginIndexTemplate;

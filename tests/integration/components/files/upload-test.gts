@@ -3,26 +3,24 @@ import { setupRenderingTest } from 'ember-ui/tests/helpers';
 import { render } from '@ember/test-helpers';
 import Upload from '../../../../app/components/files/upload';
 
+const noop = () => {};
+const emptyImages: unknown[] = [];
+
 module('Integration | Component | files/upload', function (hooks) {
   setupRenderingTest(hooks);
 
   test('it renders', async function (assert) {
-    // Set any properties with this.set('myProperty', 'value');
-    // Handle any actions with this.set('myAction', function(val) { ... });
-
-    await render(<template><Upload /></template>);
-
-    assert.dom().hasText('');
-
-    // Template block usage:
     await render(
       <template>
-        <Upload>
-          template block text
-        </Upload>
+        <Upload
+          @toggleModal={{noop}}
+          @images={{emptyImages}}
+          @showModal={{false}}
+          @onClose={{noop}}
+        />
       </template>,
     );
 
-    assert.dom().hasText('template block text');
+    assert.dom().hasText('');
   });
 });

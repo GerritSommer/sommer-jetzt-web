@@ -1,8 +1,16 @@
 import pageTitle from 'ember-page-title/helpers/page-title';
+import type { TOC } from '@ember/component/template-only';
+import type DesignColorsController from '../../controllers/design/colors';
 import { on } from '@ember/modifier';
 import { fn } from '@ember/helper';
 
-<template>
+interface DesignColorsTemplateSignature {
+  Args: {
+    controller: DesignColorsController;
+  };
+}
+
+const DesignColorsTemplate: TOC<DesignColorsTemplateSignature> = <template>
   {{pageTitle "Colors"}}
 
   <main>
@@ -24,4 +32,6 @@ import { fn } from '@ember/helper';
       {{/each}}
     </div>
   </main>
-</template>
+</template>;
+
+export default DesignColorsTemplate;

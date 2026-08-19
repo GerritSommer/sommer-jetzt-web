@@ -8,9 +8,9 @@ interface SessionData<T> {
 
 declare module 'ember-simple-auth/services/session' {
   import Evented from '@ember/object/evented';
+  import type Transition from '@ember/routing/transition';
   import Service from '@ember/service';
   import type BaseSessionStore from 'ember-simple-auth/session-stores/base';
-  import type Transition from '@ember/routing/-private/transition';
 
   export default class SessionService<T> extends Service.extend(Evented) {
     isAuthenticated: boolean;

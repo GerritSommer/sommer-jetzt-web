@@ -7,22 +7,8 @@ module('Integration | Component | ui/progress', function (hooks) {
   setupRenderingTest(hooks);
 
   test('it renders', async function (assert) {
-    // Set any properties with this.set('myProperty', 'value');
-    // Handle any actions with this.set('myAction', function(val) { ... });
+    await render(<template><Progress @progress={{50}} /></template>);
 
-    await render(<template><Progress /></template>);
-
-    assert.dom().hasText('');
-
-    // Template block usage:
-    await render(
-      <template>
-        <Progress>
-          template block text
-        </Progress>
-      </template>,
-    );
-
-    assert.dom().hasText('template block text');
+    assert.dom('[role="progressbar"]').hasAttribute('aria-valuenow', '50');
   });
 });

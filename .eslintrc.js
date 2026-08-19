@@ -1,5 +1,5 @@
 'use strict';
-/* eslint-env node */
+/* global module */
 
 module.exports = {
   root: true,

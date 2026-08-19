@@ -1,12 +1,12 @@
 import { service } from '@ember/service';
 import Controller from '@ember/controller';
+import { registerDestructor } from '@ember/destroyable';
 
 import type { ModelFrom } from 'ember-ui/helpers/types/model-from';
 import type StoreService from '@ember-data/store';
 import type RouterService from '@ember/routing/router-service';
 import type AuthUsersIndexRoute from 'ember-ui/routes/auth/users/index';
 import { tracked } from '@glimmer/tracking';
-import { debounce } from '@ember/runloop';
 import { action } from '@ember/object';
 
 export default class AuthUsersIndexController extends Controller {
@@ -16,6 +16,9 @@ export default class AuthUsersIndexController extends Controller {
   declare model: ModelFrom<AuthUsersIndexRoute>;
 
   @tracked searchValue = '';
+
+  #searchTimeout: ReturnType<typeof setTimeout> | undefined;
+  #hasRegisteredSearchCleanup = false;
 
   get users() {
     return this.model;
@@ -27,13 +30,30 @@ export default class AuthUsersIndexController extends Controller {
 
   set search(value) {
     this.searchValue = value;
-    debounce(this, this.debounceSearch, value, 250);
+
+    if (!this.#hasRegisteredSearchCleanup) {
+      this.#hasRegisteredSearchCleanup = true;
+      registerDestructor(this, this.#clearSearchTimeout);
+    }
+
+    this.#clearSearchTimeout();
+
+    this.#searchTimeout = setTimeout(() => {
+      this.debounceSearch(value);
+    }, 250);
   }
 
   @action
   debounceSearch(value: string) {
     this.router.transitionTo({ queryParams: { search: value, number: 1 } });
   }
+
+  #clearSearchTimeout = () => {
+    if (this.#searchTimeout) {
+      clearTimeout(this.#searchTimeout);
+      this.#searchTimeout = undefined;
+    }
+  };
 
   formatDate = (date?: Date) => {
     return date

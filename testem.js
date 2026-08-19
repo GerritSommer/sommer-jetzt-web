@@ -1,4 +1,6 @@
 'use strict';
+/* global module, process */
+
 if (typeof module !== 'undefined') {
   module.exports = {
     test_page: 'tests/index.html?hidepassed',

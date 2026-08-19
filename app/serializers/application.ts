@@ -1,11 +1,10 @@
 import JSONAPISerializer from '@ember-data/serializer/json-api';
 import { camelize } from '@ember/string';
-import { typeOf } from '@ember/utils';
 
 import type Store from '@ember-data/store';
 import type { ModelSchema } from '@ember-data/store/types';
 
-export type UnknownObject = Record<string, any>;
+export type UnknownObject = Record<string, unknown>;
 
 export default class ApplicationSerializer extends JSONAPISerializer {
   // attrs = {
@@ -20,6 +19,7 @@ export default class ApplicationSerializer extends JSONAPISerializer {
     id: string | number,
     requestType: string,
   ) {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
     const normalizedDocument: UnknownObject = super.normalizeArrayResponse(
       store,
       primaryModelClass,
@@ -28,22 +28,23 @@ export default class ApplicationSerializer extends JSONAPISerializer {
       requestType,
     );
 
-    if ('meta' in normalizedDocument && normalizedDocument['meta']) {
-      normalizedDocument['meta'] = camelizeKeys(normalizedDocument['meta']);
+    const meta = normalizedDocument['meta'];
+
+    if (isUnknownObject(meta)) {
+      normalizedDocument['meta'] = camelizeKeys(meta);
     }
 
     return normalizedDocument;
   }
 }
 
-function camelizeKeys(obj: UnknownObject) {
+function camelizeKeys(obj: UnknownObject): UnknownObject {
   const result: UnknownObject = {};
 
-  for (const key of Object.keys(obj)) {
+  for (const [key, value] of Object.entries(obj)) {
     const camelizedKey = camelize(key);
-    const value = obj[key];
 
-    if (typeOf(value) === 'object') {
+    if (isUnknownObject(value)) {
       result[camelizedKey] = camelizeKeys(value);
     } else {
       result[camelizedKey] = value;
@@ -51,4 +52,8 @@ function camelizeKeys(obj: UnknownObject) {
   }
 
   return result;
+}
+
+function isUnknownObject(value: unknown): value is UnknownObject {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

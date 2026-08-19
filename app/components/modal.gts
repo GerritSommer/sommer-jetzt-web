@@ -14,7 +14,7 @@ export default class ModalComponent extends Component<ModalSignature> {
   </template>
   @action
   closeModal() {
-    this.args.closeModal;
+    this.args.closeModal();
   }
 }
 

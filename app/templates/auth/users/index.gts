@@ -1,13 +1,23 @@
 import pageTitle from 'ember-page-title/helpers/page-title';
-import Dropdown from '../../../components/dropdown';
-import { on } from '@ember/modifier';
+import type { TOC } from '@ember/component/template-only';
+import type EmberArray from '@ember/array';
+import type AuthUsersIndexController from '../../../controllers/auth/users/index';
+import type UserModel from '../../../models/user';
+import type { DataArrayMeta } from 'global';
 import { LinkTo } from '@ember/routing';
-import { hash } from '@ember/helper';
 import SortButton from '../../../components/table/header/sort-button';
 import Avatar from '../../../components/users/avatar';
 import Pagination from '../../../components/table/pagination';
+import Input from '../../../components/forms/input';
 
-<template>
+interface AuthUsersIndexTemplateSignature {
+  Args: {
+    controller: AuthUsersIndexController;
+    model: EmberArray<UserModel> & { meta: DataArrayMeta };
+  };
+}
+
+const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
   {{pageTitle "Users"}}
 
   <aside>
@@ -21,12 +31,12 @@ import Pagination from '../../../components/table/pagination';
   </aside>
 
   <main class="has-no-overflowx">
-    {{!-- <Forms::Input
-    @type="search"
-    @value={{this.search}}
-    class="min-w-96"
-    placeholder="Search"
-  /> --}}
+    <Input
+      @type="search"
+      @value={{@controller.search}}
+      class="min-w-96"
+      placeholder="Search"
+    />
     <div
       class="table-wrapper"
       tabindex="0"
@@ -55,7 +65,7 @@ import Pagination from '../../../components/table/pagination';
                 </span>
                 <SortButton
                   @property="role"
-                  @sort={{@controller.model.meta.sort}}
+                  @sort={{@model.meta.sort}}
                   class="invisible group-hover/table-header-cell:visible"
                 />
               </div>
@@ -68,7 +78,7 @@ import Pagination from '../../../components/table/pagination';
                 </span>
                 <SortButton
                   @property="updatedAt"
-                  @sort={{@controller.model.meta.sort}}
+                  @sort={{@model.meta.sort}}
                   class="invisible group-hover/table-header-cell:visible"
                 />
               </div>
@@ -81,7 +91,7 @@ import Pagination from '../../../components/table/pagination';
                 </span>
                 <SortButton
                   @property="createdAt"
-                  @sort={{@controller.model.meta.sort}}
+                  @sort={{@model.meta.sort}}
                   class="invisible group-hover/table-header-cell:visible"
                 />
               </div>
@@ -90,7 +100,7 @@ import Pagination from '../../../components/table/pagination';
         </thead>
 
         <tbody>
-          {{#each @controller.users as |user|}}
+          {{#each @model as |user|}}
             <tr>
               <td>
                 <LinkTo
@@ -119,9 +129,11 @@ import Pagination from '../../../components/table/pagination';
           {{/each}}
         </tbody>
         <tfoot>
-          <Pagination @meta={{@controller.model.meta}} />
+          <Pagination @meta={{@model.meta}} />
         </tfoot>
       </table>
     </div>
   </main>
-</template>
+</template>;
+
+export default AuthUsersIndexTemplate;

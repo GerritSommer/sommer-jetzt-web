@@ -86,7 +86,7 @@ export default class TopNavigationRightComponent extends Component<TopNavigation
 
   @action
   invalidateSession() {
-    this.session.invalidate();
+    void this.session.invalidate();
   }
 }
 
