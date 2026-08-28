@@ -1,0 +1,11 @@
+:root {
+  --text-disabled: var(--rich-black);
+}
+
+.text-align-center {
+  text-align: center;
+}
+
+.vertical-align-middle {
+  vertical-align: middle;
+}

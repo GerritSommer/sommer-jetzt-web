@@ -15,3 +15,8 @@
 .h-full {
   height: 100%;
 }
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}

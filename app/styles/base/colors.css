@@ -258,6 +258,10 @@
     background-color: var(--indigo-dye);
   }
 
+  /* BACKGROUND COLORS */
+  --bg-default: var(--white-porcelain);
+
+
   /* TEXT COLOR */
   --text-color-default: var(--brand-raisin-black);
   --text-color-soft: var(--soft-grey);

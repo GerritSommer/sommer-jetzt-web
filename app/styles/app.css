@@ -3,8 +3,9 @@
 
 /* BASE */
 @import "./base/reset.css";
-@import "./base/layout.css";
 @import "./base/colors.css";
+@import "./base/typography.css";
+@import "./base/layout.css";
 @import "./base/input.css";
 @import "./base/button.css";
 @import "./base/divider.css";

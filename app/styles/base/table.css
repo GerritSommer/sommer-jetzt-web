@@ -1,15 +1,14 @@
 .table-wrapper {
-  /* overflow: scroll; */
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
 
   table {
-    /* border-collapse: collapse; */
+    flex: 1;
     width: max(65rem, 100%);
     height: 100%;
-
-    /* table-layout: fixed; */
-
-    /* position: relative; */
+    overflow: hidden;
   }
 
   th,
@@ -22,17 +21,12 @@
     }
   }
 
-  th,
-  caption {
+  th {
     text-align: start;
     font-size: 1.5em;
     font-weight: 200;
-    position: sticky;
   }
 
-  caption {
-    margin: 1.5rem;
-  }
 
   thead,
   tfoot {
@@ -40,30 +34,19 @@
   }
 
   thead {
-    /* border-block-end: 2px solid; */
     background: var(--bg-default);
     inset-block-start: 0; /* "top" */
   }
 
   tfoot {
-    border-block: 2px solid;
-    background: white;
+    /*background: white;*/
     inset-block-end: 0; /* "bottom" */
   }
 
   tbody {
-    overflow: scroll;
+    overflow: auto;
+    height: 100%;
   }
-
-  thead th:not(:first-child),
-  td {
-    /* text-align: end; */
-  }
-
-  /* thead th:first-child {
-    border-top-left-radius: 0.5rem;
-    border-top-right-radius: 0.5rem;
-  } */
 
   tbody td,
   tbody th,
@@ -72,37 +55,15 @@
     padding: 0.75em 1.5em;
   }
 
-  tbody th,
-  tbody tr:not(:last-child) td {
-    /* border-top: 1px solid #333;
-    border-bottom: 1px solid #333; */
-  }
-
   tbody th {
     background: var(--bg-default);
   }
 
   thead th,
   tfoot th {
-    background: var(--white-porcelain);
+    background: var(--bg-default);
     font-weight: 200;
     font-size: 0.9em;
-
-    /* color: var(--dim-gray); */
-
-    /* &:first-child {
-      border-top-left-radius: 0.5rem;
-      border-bottom-left-radius: 0.5rem;
-    }
-
-    &:last-child {
-      border-top-right-radius: 0.75rem;
-      border-bottom-right-radius: 0.75rem;
-    } */
-  }
-
-  thead th {
-    vertical-align: bottom;
   }
 
   th:first-child {
@@ -116,10 +77,6 @@
     border-inline-start: none;
   }
 
-  th:first-of-type {
-    /* width: 20rem; */
-  }
-
   th:first-child::after {
     content: "";
     position: absolute;
@@ -130,31 +87,10 @@
     background: var(--bg-default);
   }
 
-  /* For the shadow: https://adrianroselli.com/2020/01/fixed-table-headers.html */
+  .empty-table-row td {
+    text-align: center;
+    vertical-align: middle;
+    color: var(--text-disabled);
+  }
 
-  /* div[tabindex="0"][aria-labelledby][role="region"] {
-  background:
-    linear-gradient(to right, transparent 30%, rgb(255 255 255 / 0%)),
-    linear-gradient(to right, rgb(255 255 255 / 0%), white 70%) 0 100%,
-    radial-gradient(farthest-side at 0% 50%, rgb(0 0 0 / 20%), rgb(0 0 0 / 0%)),
-    radial-gradient(
-        farthest-side at 100% 50%,
-        rgb(0 0 0 / 20%),
-        rgb(0 0 0 / 0%)
-      )
-      0 100%;
-  background-repeat: no-repeat;
-  background-color: var(--bg-default);
-  background-size:
-    4em 100%,
-    4em 100%,
-    1.4em 100%,
-    1.4em 100%;
-  background-position:
-    0 0,
-    100%,
-    0 0,
-    100%;
-  background-attachment: local, local, scroll, scroll;
-} */
 }

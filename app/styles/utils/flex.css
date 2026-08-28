@@ -2,10 +2,18 @@
   display: flex;
 }
 
+.flex-column {
+  flex-direction: column;
+}
+
 .flex.center-y {
   align-items: center;
 }
 
 .flex.is-right-aligned {
   justify-content: flex-end;
+}
+
+.is-sticky {
+  position: sticky;
 }

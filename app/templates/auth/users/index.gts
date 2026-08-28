@@ -30,13 +30,15 @@ const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
     </nav>
   </aside>
 
-  <main class="has-no-overflowx">
-    <Input
-      @type="search"
-      @value={{@controller.search}}
-      class="min-w-96"
-      placeholder="Search"
-    />
+  <main class="flex flex-column">
+    <section class="container">
+      <Input
+        @type="search"
+        @value={{@controller.search}}
+        class="min-w-96 input"
+        placeholder="Search"
+      />
+    </section>
     <div
       class="table-wrapper"
       tabindex="0"
@@ -44,7 +46,6 @@ const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
       aria-labelledby="tableCaption_01"
     >
       <table>
-        <caption id="tableCaption_01">Users</caption>
         <thead>
           <tr>
             <th scope="col">
@@ -126,13 +127,17 @@ const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
                 </div>
               </td>
             </tr>
+            {{else}}
+              <tr class="empty-table-row">
+                <td colspan="3">
+                  No users found
+                </td>
+              </tr>
           {{/each}}
         </tbody>
-        <tfoot>
-          <Pagination @meta={{@model.meta}} />
-        </tfoot>
       </table>
     </div>
+      <Pagination @meta={{@model.meta}} />
   </main>
 </template>;
 

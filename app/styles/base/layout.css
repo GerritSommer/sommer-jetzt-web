@@ -31,4 +31,8 @@ body > main {
   &.has-no-overflow {
     overflow: hidden;
   }
+
+  .container {
+    padding: 1.5em;
+  }
 }
