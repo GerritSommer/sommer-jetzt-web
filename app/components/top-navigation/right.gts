@@ -8,6 +8,7 @@ import Dropdown from '../dropdown';
 import { on } from '@ember/modifier';
 import Avatar from '../users/avatar';
 import { LinkTo } from '@ember/routing';
+import UiDropdown from 'ember-ui/components/ui/dropdown';
 
 interface TopNavigationRightSignature {
   Element: HTMLUListElement;
@@ -15,12 +16,50 @@ interface TopNavigationRightSignature {
 }
 
 export default class TopNavigationRightComponent extends Component<TopNavigationRightSignature> {
+  @service declare session: SessionService;
+
+  @action
+  logout() {
+    this.session.invalidate();
+  }
+
   <template>
     <ul class="top-right-navigation">
       <li>
         <DarkmodeSelect />
       </li>
       <li>
+        <UiDropdown>
+          <:trigger as |id|>
+            <button
+              type="button"
+              class="darkmode-select-trigger"
+              popovertarget={{id}}
+              aria-label="menu"
+            >
+              menü
+            </button>
+          </:trigger>
+          <:menu>
+            <ul aria-label="menu options">
+              <li>
+                {{#if this.session.isAuthenticated}}
+                  <button
+                    type="button"
+                    class="dropdown-button"
+                    {{on "click" this.logout}}
+                  >
+                    Logout
+                  </button>
+                {{else}}
+                  <LinkTo @route="login">
+                    Login
+                  </LinkTo>
+                {{/if}}
+              </li>
+            </ul>
+          </:menu>
+        </UiDropdown>
         {{!--  <Dropdown>
           <:customTrigger as |dropdown|>
             <button
