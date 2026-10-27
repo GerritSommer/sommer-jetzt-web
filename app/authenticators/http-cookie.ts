@@ -6,7 +6,7 @@ import { API_BASE_URL } from '../utils/api';
 
 import type CurrentService from '../services/current';
 import type UserModel from '../models/user';
-import type { CompatStore } from '@ember-data/legacy-compat';
+import type StoreService from '../services/store';
 import type { ObjectValue } from '@warp-drive/core-types/json/raw';
 
 type JsonApiAttributes = ObjectValue;
@@ -23,7 +23,7 @@ interface UserPayload extends ObjectValue {
 export default class HttpCookieAuthenticator extends Base {
   static id = 'http-cookie';
 
-  @service declare store: CompatStore;
+  @service declare store: StoreService;
   @service declare current: CurrentService;
 
   authenticationPath = 'api/sessions';

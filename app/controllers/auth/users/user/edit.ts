@@ -5,6 +5,8 @@ import type RouterService from '@ember/routing/router-service';
 import type CurrentService from '../../../../services/current';
 import type { AuthUsersUserEditRouteModel } from '../../../../routes/auth/users/user/edit';
 import type UploadService from 'ember-ui/services/upload';
+import type StoreService from '@ember-data/store';
+import { saveRecord } from '@ember-data/legacy-compat/builders';
 
 export default class AuthUsersUserEditController extends Controller {
   declare model: AuthUsersUserEditRouteModel;
@@ -12,6 +14,7 @@ export default class AuthUsersUserEditController extends Controller {
   @service declare router: RouterService;
   @service declare current: CurrentService;
   @service declare upload: UploadService;
+  @service declare store: StoreService;
 
   @action
   async submit(event: SubmitEvent) {
@@ -34,7 +37,7 @@ export default class AuthUsersUserEditController extends Controller {
     setProperties(this.model, formChanges);
 
     try {
-      await this.model.save();
+      await this.store.request(saveRecord(this.model));
       // this.router.transitionTo('auth.users');
     } catch {
       console.log(this.model.errors);

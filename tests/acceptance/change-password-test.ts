@@ -3,7 +3,6 @@ import { setupApplicationTest } from 'ember-ui/tests/helpers';
 import { authenticateSession } from 'ember-simple-auth/test-support';
 import { visit, click, fillIn, currentURL } from '@ember/test-helpers';
 import { clearCsrfToken } from 'ember-ui/utils/csrf';
-import type { CompatStore } from '@ember-data/legacy-compat';
 import type UserModel from 'ember-ui/models/user';
 
 module('Acceptance | change password', function (hooks) {
@@ -55,7 +54,7 @@ module('Acceptance | change password', function (hooks) {
         ),
       );
     };
-    const store = this.owner.lookup('service:store') as CompatStore;
+    const store = this.owner.lookup('service:store');
     store.push({ data: user });
     const record = store.peekRecord<UserModel>('user', '1');
     if (!record) throw new Error('Expected test user');

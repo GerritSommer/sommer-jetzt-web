@@ -4,6 +4,7 @@ import { service } from '@ember/service';
 import type { UploadFile } from 'ember-file-upload';
 import type { AuthBlogPostsBlogPostEditRouteModel } from 'ember-ui/routes/auth/blog-posts/blog-post/edit';
 import type StoreService from '@ember-data/store';
+import { saveRecord } from '@ember-data/legacy-compat/builders';
 import { API_BASE_URL } from '../../../../utils/api';
 import { csrfHeaders } from '../../../../utils/csrf';
 import type BlogPostModel from '../../../../models/blog-post';
@@ -22,7 +23,7 @@ export default class AuthBlogPostsBlogPostEditController extends Controller {
   @action
   async onSave(content: string) {
     this.model.body = content;
-    await this.model.save();
+    await this.store.request(saveRecord(this.model));
   }
 
   @action

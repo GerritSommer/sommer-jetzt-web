@@ -5,6 +5,7 @@ const EmberApp = require('ember-cli/lib/broccoli/ember-app');
 const { compatBuild } = require('@embroider/compat');
 
 module.exports = async function (defaults) {
+  const { setConfig } = await import('@warp-drive/build-config');
   const { buildOnce } = await import('@embroider/vite');
 
   const app = new EmberApp(defaults, {
@@ -16,6 +17,13 @@ module.exports = async function (defaults) {
       forbidEval: true,
     },
     // Add options here
+  });
+
+  setConfig(app, app.project.root, {
+    deprecations: {
+      DEPRECATE_TRACKING_PACKAGE: false,
+      ENABLE_LEGACY_REQUEST_METHODS: false,
+    },
   });
 
   return compatBuild(app, buildOnce, {

@@ -1,6 +1,7 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import type StoreService from '@ember-data/store';
+import { query as queryRequest } from '@ember-data/legacy-compat/builders';
 import type UserModel from '../../models/user';
 import type { QueryParams } from '../../../types/global';
 import type { ModelFrom } from '../../helpers/types/model-from';
@@ -40,7 +41,7 @@ export default class AuthUsersRoute extends Route {
     },
   };
 
-  model(parameters: Record<string, unknown>) {
+  async model(parameters: Record<string, unknown>) {
     const number = numberParam(parameters, 'number', 1);
     const size = numberParam(parameters, 'size', 10);
     const sortDirection = sortDirectionParam(parameters);
@@ -64,7 +65,10 @@ export default class AuthUsersRoute extends Route {
       };
     }
 
-    return this.store.query<UserModel>('user', query);
+    const { content } = await this.store.request(
+      queryRequest<UserModel>('user', query),
+    );
+    return content;
   }
 }
 

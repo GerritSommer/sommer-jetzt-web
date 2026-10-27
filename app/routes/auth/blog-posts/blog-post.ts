@@ -2,6 +2,7 @@ import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import type { ModelFrom } from 'ember-ui/helpers/types/model-from';
 import type StoreService from '@ember-data/store';
+import { findRecord } from '@ember-data/legacy-compat/builders';
 import type BlogPostModel from '../../../models/blog-post';
 import { stringParam } from '../../../utils/route-params';
 
@@ -14,10 +15,12 @@ export default class AuthBlogPostsBlogPostRoute extends Route {
       'blog-post',
       blogPostId,
     );
-    return (
-      cachedRecord ||
-      (await this.store.findRecord<BlogPostModel>('blog-post', blogPostId))
+    if (cachedRecord) return cachedRecord;
+
+    const { content } = await this.store.request(
+      findRecord<BlogPostModel>('blog-post', blogPostId),
     );
+    return content;
   }
 }
 
