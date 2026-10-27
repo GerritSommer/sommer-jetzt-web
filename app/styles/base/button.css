@@ -1,7 +1,16 @@
-.ui-button {
+@keyframes spinAround {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(359deg);
+  }
+}
+
+.button {
   border-radius: 5px; /* optional */
   display: inline-block;
-  padding: 0.35em 0.75em;
+  padding: 0.5em 0.75em;
   line-height: 1.2;
   margin-right: 4px;
   border: solid 1px #c0c0c0;
@@ -29,6 +38,23 @@
     background: gradient(linear, 0% 0%, 0% 100%, from(#fefefe), to(#f0f0f0));
   }
 
+  &.is-full-width {
+    width: 100%;
+  }
+
+  &.has-text-centered {
+    text-align: center;
+  }
+
+  &.is-primary {
+    background: #3e4347;
+    box-shadow:
+      inset 0 1px 0 rgb(0 0 0 / 80%),
+      0 1px 3px rgb(255 255 255 / 10%);
+    color: #eee;
+    text-shadow: 0 1px 0 rgb(0 0 0);
+  }
+
   /* &.dark {
     border: solid 1px #32373b;
     background: #3e4347;
@@ -46,4 +72,30 @@
       background: gradient(linear, 0% 0%, 0% 100%, from(#547085), to(#3d4f5d));
     }
   } */
+}
+
+.button.is-loading {
+  box-shadow: none;
+  color: transparent !important;
+  pointer-events: none;
+  text-shadow: none;
+  position: relative;
+}
+
+.button.is-loading::after {
+  position: absolute;
+  left: calc(50% - 1em * 0.5);
+  top: calc(50% - 1em * 0.5);
+  position: absolute !important;
+
+  animation: spinAround 500ms infinite linear;
+  border: 2px solid #eee;
+  border-radius: 50%;
+  border-right-color: transparent;
+  border-top-color: transparent;
+  content: "";
+  display: block;
+  height: 1em;
+  position: relative;
+  width: 1em;
 }

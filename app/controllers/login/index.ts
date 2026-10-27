@@ -9,13 +9,19 @@ export default class LoginIndexController extends Controller {
 
   @tracked name = '';
   @tracked password = '';
+  @tracked isAuthenticating = false;
 
   @action
-  signIn(event: SubmitEvent) {
+  async signIn(event: SubmitEvent) {
     event.preventDefault();
-    void this.session.authenticate('authenticator:http-cookie', {
-      name: this.name,
-      password: this.password,
-    });
+    this.isAuthenticating = true;
+    try {
+      await this.session.authenticate('authenticator:http-cookie', {
+        name: this.name,
+        password: this.password,
+      });
+    } finally {
+      this.isAuthenticating = false;
+    }
   }
 }

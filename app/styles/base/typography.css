@@ -2,6 +2,10 @@
   --text-disabled: var(--rich-black);
 }
 
+::selection {
+  background: #ccc;
+}
+
 .text-align-center {
   text-align: center;
 }
@@ -37,4 +41,8 @@ h2 {
 
 h3 {
   font-size: 1.5em;
+}
+
+.label {
+  font-weight: bolder;
 }
