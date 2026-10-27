@@ -12,7 +12,7 @@
     border-collapse: collapse;
 
     &.is-loading {
-      background-color: var(--white-plum-grey);
+      /* background-color: var(--white-plum-grey); */
     }
   }
 
