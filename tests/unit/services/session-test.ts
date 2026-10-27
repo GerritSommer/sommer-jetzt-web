@@ -1,14 +1,24 @@
 import { module, test } from 'qunit';
 import { setupTest } from 'ember-ui/tests/helpers';
 import BaseAuthenticator from 'ember-simple-auth/authenticators/base';
+import SessionService from 'ember-ui/services/session';
+import type Owner from '@ember/owner';
 
 class TestAuthenticator extends BaseAuthenticator {
+  static id = 'test-session';
+
   authenticate() {
     return Promise.resolve({});
   }
 
   restore() {
     return Promise.reject(new Error('No session to restore'));
+  }
+}
+
+class TestSessionService extends SessionService {
+  createAuthenticators(owner: Owner) {
+    return [new TestAuthenticator(owner)];
   }
 }
 
@@ -22,7 +32,7 @@ module('Unit | Service | session', function (hooks) {
   });
 
   test('re-entering application setup installs authentication redirects only once', async function (assert) {
-    this.owner.register('authenticator:test-session', TestAuthenticator);
+    this.owner.register('service:session', TestSessionService);
     const session = this.owner.lookup('service:session');
     const redirects: string[] = [];
     session.handleAuthentication = (route: string) => {

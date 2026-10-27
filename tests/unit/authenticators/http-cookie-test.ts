@@ -1,7 +1,8 @@
 import { module, test } from 'qunit';
 import { setupTest } from 'ember-ui/tests/helpers';
 import { clearCsrfToken } from 'ember-ui/utils/csrf';
-import type HttpCookieAuthenticator from 'ember-ui/authenticators/http-cookie';
+import HttpCookieAuthenticator from 'ember-ui/authenticators/http-cookie';
+import type BaseStore from 'ember-simple-auth/session-stores/base';
 
 module('Unit | Authenticator | http-cookie', function (hooks) {
   setupTest(hooks);
@@ -17,6 +18,30 @@ module('Unit | Authenticator | http-cookie', function (hooks) {
     globalThis.fetch = originalFetch;
     clearCsrfToken();
     document.cookie = 'CSRF-TOKEN=; Max-Age=0; path=/';
+  });
+
+  test('restores sessions saved with the previous authenticator name', async function (assert) {
+    globalThis.fetch = () =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify({
+            data: {
+              type: 'user',
+              id: '1',
+              attributes: { name: 'test-user', role: 'guest' },
+            },
+          }),
+        ),
+      );
+    const session = this.owner.lookup('service:session');
+    await (session.store as BaseStore).persist({
+      authenticated: { authenticator: 'authenticator:http-cookie' },
+    });
+
+    await session.setup();
+
+    assert.true(session.isAuthenticated);
+    assert.strictEqual(this.owner.lookup('service:current').user?.id, '1');
   });
 
   test('bootstrap and restoration avoid preflights while login and logout keep CSRF protection', async function (assert) {
@@ -39,9 +64,7 @@ module('Unit | Authenticator | http-cookie', function (hooks) {
         }),
       );
     };
-    const authenticator = this.owner.lookup(
-      'authenticator:http-cookie',
-    ) as HttpCookieAuthenticator;
+    const authenticator = new HttpCookieAuthenticator(this.owner);
     await authenticator.authenticate({
       name: 'test-user',
       password: 'test-password',

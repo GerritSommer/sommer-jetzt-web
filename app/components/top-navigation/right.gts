@@ -4,9 +4,7 @@ import { action } from '@ember/object';
 import type SessionService from '../../services/session';
 import type CurrentService from '../../services/current';
 import DarkmodeSelect from '../darkmode-select';
-import Dropdown from '../dropdown';
 import { on } from '@ember/modifier';
-import Avatar from '../users/avatar';
 import { LinkTo } from '@ember/routing';
 import UiDropdown from 'ember-ui/components/ui/dropdown';
 
@@ -17,10 +15,11 @@ interface TopNavigationRightSignature {
 
 export default class TopNavigationRightComponent extends Component<TopNavigationRightSignature> {
   @service declare session: SessionService;
+  @service declare current: CurrentService;
 
   @action
   logout() {
-    this.session.invalidate();
+    void this.session.invalidate();
   }
 
   <template>
@@ -120,9 +119,6 @@ export default class TopNavigationRightComponent extends Component<TopNavigation
       </li>
     </ul>
   </template>
-  @service declare session: SessionService;
-  @service declare current: CurrentService;
-
   @action
   invalidateSession() {
     void this.session.invalidate();

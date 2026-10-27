@@ -21,6 +21,8 @@ interface UserPayload extends ObjectValue {
 }
 
 export default class HttpCookieAuthenticator extends Base {
+  static id = 'http-cookie';
+
   @service declare store: CompatStore;
   @service declare current: CurrentService;
 
