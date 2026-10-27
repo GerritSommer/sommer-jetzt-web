@@ -28,5 +28,6 @@ Router.map(function () {
 
   this.route('design', function () {
     this.route('colors');
+    this.route('components');
   });
 });

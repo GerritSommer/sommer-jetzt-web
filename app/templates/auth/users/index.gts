@@ -45,7 +45,7 @@ const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
       role="region"
       aria-labelledby="tableCaption_01"
     >
-      <table>
+      <table class="is-loading">
         <thead>
           <tr>
             <th scope="col">

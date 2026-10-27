@@ -5,6 +5,7 @@ import type { UploadFile } from 'ember-file-upload';
 import type { AuthBlogPostsBlogPostEditRouteModel } from 'ember-ui/routes/auth/blog-posts/blog-post/edit';
 import type StoreService from '@ember-data/store';
 import { API_BASE_URL } from '../../../../utils/api';
+import { csrfHeaders } from '../../../../utils/csrf';
 import type BlogPostModel from '../../../../models/blog-post';
 
 interface BlogPostUploadPayload {
@@ -32,6 +33,7 @@ export default class AuthBlogPostsBlogPostEditController extends Controller {
         {
           fileKey: 'blog_post[images]',
           withCredentials: true,
+          headers: csrfHeaders(),
         },
       );
       const data: unknown = await response.json();

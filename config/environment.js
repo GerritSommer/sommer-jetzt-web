@@ -6,6 +6,10 @@ module.exports = function (environment) {
     environment,
     rootURL: '/',
     locationType: 'history',
+    apiHost: (
+      process.env.EMBER_API_HOST ||
+      (environment === 'production' ? '' : 'https://localhost:3000')
+    ).replace(/\/$/, ''),
     EmberENV: {
       EXTEND_PROTOTYPES: false,
       FEATURES: {

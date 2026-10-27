@@ -41,6 +41,8 @@ export default class ApplicationAdapter extends JSONAPIAdapter {
     method: HTTPMethod,
     options?: { credentials?: 'include'; mode?: 'cors' },
   ) {
+    const isRead = ['GET', 'HEAD', 'OPTIONS'].includes(method.toUpperCase());
+    this.headers = isRead ? {} : csrfHeaders();
     const fetchOptions = options ? { ...options } : {};
 
     // Send cookie with request

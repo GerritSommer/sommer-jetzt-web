@@ -21,7 +21,7 @@ export default class TopNavigationRightComponent extends Component<TopNavigation
         <DarkmodeSelect />
       </li>
       <li>
-        <Dropdown>
+        {{!--  <Dropdown>
           <:customTrigger as |dropdown|>
             <button
               type="button"
@@ -77,7 +77,7 @@ export default class TopNavigationRightComponent extends Component<TopNavigation
               </ul>
             </DropdownContent>
           </:content>
-        </Dropdown>
+        </Dropdown> --}}
       </li>
     </ul>
   </template>

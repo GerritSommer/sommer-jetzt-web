@@ -1,7 +1,7 @@
 import Base from 'ember-simple-auth/authenticators/base';
 import { service } from '@ember/service';
 import { reject, resolve } from 'rsvp';
-import { csrfHeaders } from '../utils/csrf';
+import { csrfHeaders, captureCsrfToken, clearCsrfToken } from '../utils/csrf';
 import { API_BASE_URL } from '../utils/api';
 
 import type CurrentService from '../services/current';
@@ -43,6 +43,7 @@ export default class HttpCookieAuthenticator extends Base {
   }
 
   async authenticate(options?: { name: string; password: string }) {
+    await this.sendRequest('GET');
     const response = await this.sendRequest('POST', options);
 
     if (response.ok) {
@@ -59,6 +60,7 @@ export default class HttpCookieAuthenticator extends Base {
 
   async invalidate() {
     const response = await this.sendRequest('DELETE');
+    if (response.ok) clearCsrfToken();
 
     return response.ok ? resolve() : reject();
   }
@@ -72,16 +74,22 @@ export default class HttpCookieAuthenticator extends Base {
       credentials: 'include',
       mode: 'cors',
       headers: {
-        ...csrfHeaders(),
-        'Content-Type': 'application/vnd.api+json',
+        Accept: 'application/vnd.api+json',
+        ...(type === 'GET' ? {} : csrfHeaders()),
       },
     };
 
     if (body) {
+      options.headers = {
+        ...options.headers,
+        'Content-Type': 'application/vnd.api+json',
+      };
       options['body'] = JSON.stringify(body);
     }
 
-    return fetch(`${API_BASE_URL}/sessions`, options);
+    const response = await fetch(`${API_BASE_URL}/sessions`, options);
+    captureCsrfToken(response);
+    return response;
   }
 
   private setCurrentUser(userPayload: UserPayload) {

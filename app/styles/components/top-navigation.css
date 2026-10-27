@@ -17,6 +17,8 @@
 .top-navigation h1 {
   color: var(--text-default);
   font-size: 1.4em;
+  margin-bottom: unset;
+  margin-top: -0.2em;
 
   svg {
     font-size: 0.75em;
@@ -37,11 +39,12 @@
     small {
       font-size: 0.75em;
       font-weight: 400;
+      transform: translate(-0.15em, -0.04em);
     }
   }
 }
 
-.top-navigation ul {
+.top-navigation > nav > ul {
   font-size: 0.9em;
   display: flex;
   gap: 1em;

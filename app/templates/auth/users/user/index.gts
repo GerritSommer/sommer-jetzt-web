@@ -44,6 +44,7 @@ const AuthUsersUserIndexTemplate: TOC<AuthUsersUserIndexTemplateSignature> =
         <ChangePasswordModal as |openPasswordChangeModal|>
           <button
             type="button"
+            data-test-open-change-password
             class="border rounded px-2 py-1 bg-slate-200"
             {{on "click" openPasswordChangeModal}}
           >

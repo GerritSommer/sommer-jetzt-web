@@ -1,6 +1,13 @@
 import ESASessionService from 'ember-simple-auth/services/session';
 
-export default class SessionService extends ESASessionService<object> {}
+export default class SessionService extends ESASessionService<object> {
+  private setupPromise?: ReturnType<ESASessionService<object>['setup']>;
+
+  setup() {
+    this.setupPromise ??= super.setup();
+    return this.setupPromise;
+  }
+}
 
 // // Don't remove this declaration: this is what enables TypeScript to resolve
 // // this service using `Owner.lookup('service:session')`, as well

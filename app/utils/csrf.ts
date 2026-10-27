@@ -1,4 +1,14 @@
 const CSRF_COOKIE_NAME = 'CSRF-TOKEN';
+let responseToken: string | null = null;
+
+export function captureCsrfToken(response: Response): void {
+  const token = response.headers.get('X-CSRF-Token');
+  if (token) responseToken = token;
+}
+
+export function clearCsrfToken(): void {
+  responseToken = null;
+}
 
 function getCookie(name: string): string | null {
   if (typeof document === 'undefined') {
@@ -17,7 +27,7 @@ function getCookie(name: string): string | null {
 }
 
 export function getCsrfToken(): string | null {
-  return getCookie(CSRF_COOKIE_NAME);
+  return getCookie(CSRF_COOKIE_NAME) || responseToken;
 }
 
 export function csrfHeaders(): Record<string, string> {

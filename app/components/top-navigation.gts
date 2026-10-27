@@ -44,6 +44,11 @@ export default class TopNavigationComponent extends Component {
               Design colors
             </LinkTo>
           </li>
+          <li>
+            <LinkTo @route="design.components" @activeClass="is-active">
+              Components
+            </LinkTo>
+          </li>
         </ul>
         <Right />
       </nav>

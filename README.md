@@ -43,7 +43,16 @@ Make use of the many generators for code, try `npm exec ember help generate` for
 
 ### Deploying
 
-Specify what it takes to deploy your app.
+Build with `EMBER_API_HOST=https://api.example.com npm run build` when the API
+uses another origin. Omit `EMBER_API_HOST` for a same-origin API at `/api`.
+The development default remains `https://localhost:3000`.
+Serve `dist/` over HTTPS with an SPA fallback to `index.html`.
+Configure the Rails API's `FRONTEND_ORIGINS` to include the frontend origin.
+The client captures CSRF tokens from API response headers when the API cookie
+is not readable from the frontend hostname.
+
+See the [production rollout checklist](../../services/rails_api/deploy/README.md)
+for migrations, proxy limits, secret rotation, and scheduled cleanup.
 
 ## Further Reading / Useful Links
 

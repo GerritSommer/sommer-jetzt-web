@@ -1,36 +1,49 @@
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  text-align: center;
+.ui-button {
+  border-radius: 5px; /* optional */
+  display: inline-block;
+  padding: 0.35em 0.75em;
+  line-height: 1.2;
+  margin-right: 4px;
+  border: solid 1px #c0c0c0;
+  background: var(--silk-white-kneading);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 80%),
+    0 1px 3px rgb(0 0 0 / 10%);
   font-size: 1em;
-  line-height: 1.25em;
-  transition-property: all;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
-  padding: 0.5em 0.75em;
-  border-radius: 0.375em;
-  box-shadow: inset 0 0.5px 0.5px 0 #000;
-  background: linear-gradient(#121212, #101010, #171717);
-  border: 0.5px solid rgb(11 11 13 / 20%);
-  filter: drop-shadow(0 0.75px 0.75px #333);
-  color: var(--text-default);
+  font-weight: normal;
+  text-decoration: none;
+  color: #717171;
+  text-shadow: 0 1px 0 rgb(255 255 255);
 
-  &:disabled {
-    pointer-events: none;
-    opacity: 0.5;
+  /* &:active {
+    background: #616161;
+    box-shadow:
+      inset 0 0 8px rgb(0 0 0 / 0.5%),
+      0 1px 0 rgb(255 255 255 / 80%);
+    color: #f0f0f0;
+    text-shadow: 0 0 3px rgb(0 0 0 / 50%);
+  } */
+
+  &:hover {
+    background: var(--purple-water);
+    background: gradient(linear, 0% 0%, 0% 100%, from(#fefefe), to(#f0f0f0));
   }
 
-  &:active,
-  &:focus {
-    box-shadow: 0 0 #0000;
-  }
-}
+  /* &.dark {
+    border: solid 1px #32373b;
+    background: #3e4347;
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 10%), 0 1px 3px rgb(0 0 0 / 10%);
+    color: #feffff;
+    text-shadow: 0 1px 0 rgb(0 0 0 / 50%);
 
-.button.primary {
-  color: #ccc;
-  border: 0.5px solid rgb(11 11 13 / 25%);
-  filter: drop-shadow(0 1px 1px #ccc);
-  box-shadow: inset 0 0.5px 0.5px 0 rgb(212 212 216 / 35%);
-  background: linear-gradient(#52525b, #3f3f46, #27272a);
+    &:active {
+      border: none;
+      background: #2f3237;
+      box-shadow: inset 0 0 8px rgb(0 0 0 / 50%), 0 1px 0 rgb(255 255 255 / 10%);
+    }
+    &:hover {
+      background: #3d4f5d;
+      background: gradient(linear, 0% 0%, 0% 100%, from(#547085), to(#3d4f5d));
+    }
+  } */
 }
