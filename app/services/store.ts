@@ -1,21 +1,18 @@
-import Store from 'ember-data/store';
+import { useLegacyStore } from '@warp-drive/legacy';
+import JSONAPICache from '@ember-data/json-api';
 import {
-  LegacyNetworkHandler,
   adapterFor,
   normalize,
   pushPayload,
   serializeRecord,
   serializerFor,
 } from '@ember-data/legacy-compat';
-import RequestManager from '@ember-data/request';
-import Fetch from '@ember-data/request/fetch';
-import { CacheHandler } from '@ember-data/store';
 
-export default class StoreService extends Store {
-  requestManager = new RequestManager()
-    .use([LegacyNetworkHandler, Fetch])
-    .useCache(CacheHandler);
-
+export default class StoreService extends useLegacyStore({
+  cache: JSONAPICache,
+  linksMode: false,
+  legacyRequests: false,
+}) {
   adapterFor = adapterFor;
   serializerFor = serializerFor;
   pushPayload = pushPayload;

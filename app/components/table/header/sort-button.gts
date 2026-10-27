@@ -25,7 +25,7 @@ export default class TableHeaderSortButtonComponent extends Component<TableHeade
     }
     return 'desc';
   }
-  
+
   <template>
     <LinkTo
       @query={{hash
@@ -33,7 +33,7 @@ export default class TableHeaderSortButtonComponent extends Component<TableHeade
         sortDirection=this.alternateDirection
       }}
       ...attributes
-      class="inline-block align-text-top bg-gradient-to-tr from-slate-50 to-slate-100 text-slate-400 rounded"
+      class="button"
     >
       {{#if (eq this.alternateDirection "asc")}}
         <IconsChevronDown class="font-size-s" stroke-width="2.5" />
@@ -47,7 +47,6 @@ export default class TableHeaderSortButtonComponent extends Component<TableHeade
       </span>
     </LinkTo>
   </template>
-  
 }
 
 declare module '@glint/environment-ember-loose/registry' {
