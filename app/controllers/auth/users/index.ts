@@ -24,6 +24,11 @@ export default class AuthUsersIndexController extends Controller {
     return this.model;
   }
 
+  get role() {
+    const role = this.router.currentRoute?.queryParams['role'];
+    return role === 'admin' || role === 'guest' || role === 'owner' ? role : '';
+  }
+
   get search() {
     return this.searchValue;
   }

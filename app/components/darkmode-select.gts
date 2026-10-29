@@ -7,10 +7,10 @@ import { on } from '@ember/modifier';
 import eq from 'ember-truth-helpers/helpers/eq';
 import { fn } from '@ember/helper';
 import and from 'ember-truth-helpers/helpers/and';
-import UiDropdown from 'ember-ui/components/ui/dropdown';
 import IconsComputer from './icons/computer';
 import IconsSun from './icons/sun';
 import IconsMoon from './icons/moon';
+import DropdownMenu from './dropdown/menu';
 
 interface DarkmodeSelectSignature {
   Element: HTMLDivElement;
@@ -69,23 +69,17 @@ export default class DarkmodeSelectComponent extends Component<DarkmodeSelectSig
   }
 
   <template>
-    <UiDropdown>
-      <:trigger as |id|>
-        <button
-          type="button"
-          class="darkmode-select-trigger"
-          popovertarget={{id}}
-          aria-label="Change theme ({{this.triggerLabel}})"
-        >
-          {{#if (eq this.theme.preference "dark")}}
-            <IconsMoon class="text-md" />
-          {{else if (eq this.theme.preference "light")}}
-            <IconsSun class="text-md" />
-          {{else}}
-            <IconsComputer class="text-md" />
-          {{/if}}
-        </button>
-      </:trigger>
+    <DropdownMenu class="is-text" @label="Change theme ({{this.triggerLabel}})">
+      <:label>
+        {{#if (eq this.theme.preference "dark")}}
+          <IconsMoon class="is-medium" />
+        {{else if (eq this.theme.preference "light")}}
+          <IconsSun class="is-medium" />
+        {{else}}
+          <IconsComputer class="is-medium" />
+        {{/if}}
+      </:label>
+
       <:menu>
         <ul class="darkmode-select-menu" aria-label="Theme options">
           {{#each this.options as |option|}}
@@ -112,18 +106,6 @@ export default class DarkmodeSelectComponent extends Component<DarkmodeSelectSig
                   </span>
                   <small>
                     {{option.description}}
-                    {{!-- {{#if
-                      (and
-                        (eq option.value "system")
-                        (eq this.theme.preference option.value)
-                      )
-                    }}
-                      {{#if (eq this.theme.appliedTheme "dark")}}
-                        Dark mode
-                      {{else}}
-                        Light mode
-                      {{/if}}
-                    {{/if}} --}}
                   </small>
                 </span>
               </button>
@@ -131,60 +113,8 @@ export default class DarkmodeSelectComponent extends Component<DarkmodeSelectSig
           {{/each}}
         </ul>
       </:menu>
-    </UiDropdown>
-    {{!-- <Dropdown @placement="bottom-end">
-      <:customTrigger as |dropdown|>
-        <button
-          type="button"
-          class="darkmode-select-trigger"
-          data-ebd-id="{{dropdown.uniqueId}}-trigger"
-          {{on "click" dropdown.actions.toggle}}
-          aria-label="Change theme ({{this.triggerLabel}})"
-        >
-        </button>
-      </:customTrigger>
-      <:content as |DropdownContent dropdown|>
-        <DropdownContent>
-          <ul class="darkmode-select-menu" aria-label="Theme options">
-            {{#each this.options as |option|}}
-              <li>
-                <button
-                  type="button"
-                  class="darkmode-select-option
-                    {{if (eq this.theme.preference option.value) 'is-active'}}"
-                  aria-pressed={{eq this.theme.preference option.value}}
-                  {{on "click" (fn this.chooseTheme option.value)}}
-                  {{on "click" dropdown.actions.toggle}}
-                >
-                  <span class="darkmode-select-option-icon">
-                  </span>
-                  <span class="darkmode-select-option-body">
-                    <span class="darkmode-select-option-title">
-                      {{option.label}}
-                    </span>
-                    <small>
-                      {{option.description}}
-                      {{#if
-                        (and
-                          (eq option.value "system")
-                          (eq this.theme.preference option.value)
-                        )
-                      }}
-                        {{#if (eq this.theme.appliedTheme "dark")}}
-                          Dark mode
-                        {{else}}
-                          Light mode
-                        {{/if}}
-                      {{/if}}
-                    </small>
-                  </span>
-                </button>
-              </li>
-            {{/each}}
-          </ul>
-        </DropdownContent>
-      </:content>
-    </Dropdown> --}}
+
+    </DropdownMenu>
   </template>
 }
 

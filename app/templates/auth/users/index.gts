@@ -1,14 +1,20 @@
 import pageTitle from 'ember-page-title/helpers/page-title';
-import type { TOC } from '@ember/component/template-only';
-import type EmberArray from '@ember/array';
-import type AuthUsersIndexController from '../../../controllers/auth/users/index';
-import type UserModel from '../../../models/user';
-import type { DataArrayMeta } from 'global';
 import { LinkTo } from '@ember/routing';
 import SortButton from '../../../components/table/header/sort-button';
 import Avatar from '../../../components/users/avatar';
 import Pagination from '../../../components/table/pagination';
 import Input from '../../../components/forms/input';
+import UiDropdown from 'ember-ui/components/ui/dropdown';
+import { hash } from '@ember/helper';
+import DropdownMenu from 'ember-ui/components/dropdown/menu';
+import eq from 'ember-truth-helpers/helpers/eq';
+import or from 'ember-truth-helpers/helpers/or';
+
+import type { TOC } from '@ember/component/template-only';
+import type EmberArray from '@ember/array';
+import type AuthUsersIndexController from '../../../controllers/auth/users/index';
+import type UserModel from '../../../models/user';
+import type { DataArrayMeta } from 'global';
 
 interface AuthUsersIndexTemplateSignature {
   Args: {
@@ -31,13 +37,55 @@ const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
   </aside>
 
   <main class="flex flex-column">
-    <section class="container">
+    <section class="container flex gap-2">
       <Input
         @type="search"
         @value={{@controller.search}}
         class="min-w-96 input"
         placeholder="Search"
       />
+      <DropdownMenu class="is-pill">
+        <:label>
+          {{or @controller.role "Role"}}
+        </:label>
+        <:menu>
+          <ul data-test-users-role-options>
+            <li>
+              <LinkTo
+                @query={{hash role="" number=1}}
+                class={{if (eq @controller.role "") "is-active"}}
+              >
+                all
+              </LinkTo>
+            </li>
+            <li>
+              <LinkTo
+                @query={{hash role="admin" number=1}}
+                class="{{if (eq @controller.role 'admin') 'is-active'}}"
+              >
+                admin
+              </LinkTo>
+            </li>
+            <li>
+              <LinkTo
+                @query={{hash role="owner" number=1}}
+                class="{{if (eq @controller.role 'owner') 'is-active'}}"
+              >
+                owner
+              </LinkTo>
+            </li>
+            <li>
+              <LinkTo
+                @query={{hash role="guest" number=1}}
+                class="{{if (eq @controller.role 'guest') 'is-active'}}"
+              >
+                guest
+              </LinkTo>
+            </li>
+          </ul>
+        </:menu>
+      </DropdownMenu>
+
     </section>
     <div
       class="table-wrapper"
@@ -51,11 +99,7 @@ const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
             <th scope="col">
               <div class="flex gap-2 center-y">
                 <span>Name</span>
-                <SortButton
-                  @property="name"
-                  @sort={{@model.meta.sort}}
-                  class="invisible group-hover/table-header-cell:visible"
-                />
+                <SortButton @property="name" @sort={{@model.meta.sort}} />
               </div>
             </th>
 
@@ -64,11 +108,7 @@ const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
                 <span>
                   Role
                 </span>
-                <SortButton
-                  @property="role"
-                  @sort={{@model.meta.sort}}
-                  class="invisible group-hover/table-header-cell:visible"
-                />
+                <SortButton @property="role" @sort={{@model.meta.sort}} />
               </div>
             </th>
 
@@ -77,11 +117,7 @@ const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
                 <span>
                   Last updated
                 </span>
-                <SortButton
-                  @property="updatedAt"
-                  @sort={{@model.meta.sort}}
-                  class="invisible group-hover/table-header-cell:visible"
-                />
+                <SortButton @property="updatedAt" @sort={{@model.meta.sort}} />
               </div>
             </th>
 
@@ -90,11 +126,7 @@ const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
                 <span>
                   Created
                 </span>
-                <SortButton
-                  @property="createdAt"
-                  @sort={{@model.meta.sort}}
-                  class="invisible group-hover/table-header-cell:visible"
-                />
+                <SortButton @property="createdAt" @sort={{@model.meta.sort}} />
               </div>
             </th>
           </tr>
@@ -107,7 +139,7 @@ const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
                 <LinkTo
                   @route="auth.users.user"
                   @model={{user}}
-                  class="flex gap-2 center-y"
+                  class="flex gap-2 center-y link"
                 >
                   <Avatar @user={{user}} class="is-medium" />
                   <span>{{user.name}}</span>
@@ -127,17 +159,17 @@ const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
                 </div>
               </td>
             </tr>
-            {{else}}
-              <tr class="empty-table-row">
-                <td colspan="3">
-                  No users found
-                </td>
-              </tr>
+          {{else}}
+            <tr class="empty-table-row">
+              <td colspan="4">
+                No users found
+              </td>
+            </tr>
           {{/each}}
         </tbody>
       </table>
     </div>
-      <Pagination @meta={{@model.meta}} />
+    <Pagination @meta={{@model.meta}} />
   </main>
 </template>;
 

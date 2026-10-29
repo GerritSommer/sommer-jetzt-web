@@ -3,7 +3,7 @@ import { service } from '@ember/service';
 import type CurrentService from '../services/current';
 import type { Type } from '@warp-drive/core-types/symbols';
 
-export type UserRole = 'admin' | 'guest';
+export type UserRole = 'admin' | 'guest' | 'owner';
 export interface Avatar {
   file_name: string;
   url: string;

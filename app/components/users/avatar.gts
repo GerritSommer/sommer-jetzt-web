@@ -1,5 +1,7 @@
 import type { TOC } from '@ember/component/template-only';
 import type UserModel from 'ember-ui/models/user';
+import UsersAvatar from 'ember-ui/components/users/avatar';
+import IconsPerson from 'ember-ui/components/icons/person';
 
 interface UsersAvatarSignature {
   Element: HTMLElement;
@@ -13,6 +15,7 @@ const UsersAvatarComponent: TOC<UsersAvatarSignature> = <template>
     {{#if @user.avatar.url}}
       <img src={{@user.avatar.url}} alt="avatar of {{@user.name}}" />
     {{else}}
+      <IconsPerson width="1.75em" height="1.75em" class="text-soft" />
     {{/if}}
   </div>
 </template>;

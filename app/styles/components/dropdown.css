@@ -1,8 +1,19 @@
-/* CSS Anchor Positioning */
-.dropdown-menu[popover] {
+@starting-style {
+  [popover]:popover-open {
+    opacity: 0;
+    transform: translateY(-10%);
+  }
+}
+
+/* .dropdown-menu-button {
+} */
+
+.dropdown-menu-content[popover] {
+  position: fixed;
   position-anchor: auto;
-  position-area: bottom span-right;
-  margin-top: 0.25em;
+  position-area: bottom;
+  inset: auto;
+  margin: 0.25rem 0 0;
   padding: 0;
 
   /* Entry Animations */
@@ -24,48 +35,27 @@
     inset 0 1px 0 rgb(255 255 255 / 80%),
     0 1px 3px rgb(0 0 0 / 10%);
 
-  .dropdown-menu-content {
-    /* padding: 0.35em 0.75em; */
-    /* margin-top: 0.4em; */
+  ul {
+    min-width: 10rem;
   }
 
-  .dropdown-button {
-    padding: 0.35em 0.75em;
-    line-height: 1.2;
-    background: var(--silk-white-kneading);
-    font-size: 1em;
-    font-weight: normal;
-    text-decoration: none;
-    color: #717171;
-    text-shadow: 0 1px 0 rgb(255 255 255);
+  li {
+    a,
+    .dropdown-button {
+      display: inline-block;
+      width: 100%;
+      padding: 0.25em 0.5em;
 
-    &:hover {
-      background: var(--purple-water);
-      background: gradient(linear, 0% 0%, 0% 100%, from(#fefefe), to(#f0f0f0));
+      &.is-active {
+        background: #3e4347;
+        color: #eee;
+        text-shadow: none;
+      }
+
+      &:hover {
+        background-color: #ddd;
+        color: #333;
+      }
     }
   }
 }
-
-.dropdown-menu[popover] ~ [popover] {
-  position-area: right span-bottom;
-}
-
-.dropdown-menu[popover]:popover-open {
-  display: flex;
-  flex-direction: column;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@starting-style {
-  [popover]:popover-open {
-    opacity: 0;
-    transform: translateY(-10%);
-  }
-}
-
-/* Highlighting Active Parent Items */
-
-/* .dropdown-menu[popover]:has(+ [popover]:popover-open) > button[popovertarget] {
-  background: oklch(0deg 0 0deg / 15%);
-} */

@@ -61,6 +61,7 @@ export default class AuthUsersRoute extends Route {
 
     if (role) {
       query['filter'] = {
+        ...query['filter'],
         roleEq: role,
       };
     }
@@ -81,5 +82,5 @@ function sortDirectionParam(params: Record<string, unknown>): 'asc' | 'desc' {
 function roleParam(params: Record<string, unknown>): UserRole | '' {
   const role = params['role'];
 
-  return role === 'admin' || role === 'guest' ? role : '';
+  return role === 'admin' || role === 'guest' || role === 'owner' ? role : '';
 }

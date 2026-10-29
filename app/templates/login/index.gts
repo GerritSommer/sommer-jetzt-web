@@ -17,7 +17,10 @@ const LoginIndexTemplate: TOC<LoginIndexTemplateSignature> = <template>
     <h2>
       Sign in
     </h2>
-    <form {{on "submit" @controller.signIn}}>
+    <form {{on "submit" @controller.signIn}} id="login-form">
+      {{! template-lint-disable require-input-label }}
+      <input type="submit" hidden />
+
       <div>
         <label class="label" for="name">
           User name
@@ -38,6 +41,7 @@ const LoginIndexTemplate: TOC<LoginIndexTemplateSignature> = <template>
       <div>
         <button
           type="submit"
+          form="login-form"
           class="button is-full-width has-text-centered is-primary
             {{if @controller.isAuthenticating 'is-loading'}}"
         >

@@ -1,12 +1,14 @@
 import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import { action } from '@ember/object';
-import type SessionService from '../../services/session';
-import type CurrentService from '../../services/current';
 import DarkmodeSelect from '../darkmode-select';
 import { on } from '@ember/modifier';
 import { LinkTo } from '@ember/routing';
-import UiDropdown from 'ember-ui/components/ui/dropdown';
+import DropdownMenu from '../dropdown/menu';
+import UsersAvatar from '../users/avatar';
+
+import type SessionService from '../../services/session';
+import type CurrentService from '../../services/current';
 
 interface TopNavigationRightSignature {
   Element: HTMLUListElement;
@@ -18,8 +20,13 @@ export default class TopNavigationRightComponent extends Component<TopNavigation
   @service declare current: CurrentService;
 
   @action
-  logout() {
+  invalidateSession() {
     void this.session.invalidate();
+  }
+
+  @action
+  logout() {
+    this.session.invalidate();
   }
 
   <template>
@@ -28,21 +35,24 @@ export default class TopNavigationRightComponent extends Component<TopNavigation
         <DarkmodeSelect />
       </li>
       <li>
-        <UiDropdown>
-          <:trigger as |id|>
-            <button
-              type="button"
-              class="darkmode-select-trigger"
-              popovertarget={{id}}
-              aria-label="menu"
-            >
-              menü
-            </button>
-          </:trigger>
+        <DropdownMenu class="is-text" @label="user menu">
+          <:label>
+            <UsersAvatar @user={{this.current.user}} class="is-medium" />
+          </:label>
+
           <:menu>
-            <ul aria-label="menu options">
-              <li>
-                {{#if this.session.isAuthenticated}}
+            <ul data-test-users-role-options>
+              {{#if this.session.isAuthenticated}}
+                <li>
+                  <LinkTo
+                    @route="auth.users.user"
+                    @model={{this.current.user}}
+                    class="text-blue-700"
+                  >
+                    {{this.current.user.name}}
+                  </LinkTo>
+                </li>
+                <li>
                   <button
                     type="button"
                     class="dropdown-button"
@@ -50,79 +60,21 @@ export default class TopNavigationRightComponent extends Component<TopNavigation
                   >
                     Logout
                   </button>
-                {{else}}
+                </li>
+              {{else}}
+                <li>
                   <LinkTo @route="login">
                     Login
                   </LinkTo>
-                {{/if}}
-              </li>
+                </li>
+              {{/if}}
             </ul>
           </:menu>
-        </UiDropdown>
-        {{!--  <Dropdown>
-          <:customTrigger as |dropdown|>
-            <button
-              type="button"
-              data-ebd-id="{{dropdown.uniqueId}}-trigger"
-              {{on "click" dropdown.actions.toggle}}
-            >
-              <Avatar @user={{this.current.user}} class="small" />
-              <span class="sr-only">
-                User settings
-              </span>
-            </button>
-          </:customTrigger>
-          <:content as |DropdownContent|>
-            <DropdownContent>
-              <ul>
-                {{#if this.session.isAuthenticated}}
-                  <li class="dropdown-menu__item">
-                    <p>
-                      <span class="text-xs text-gray-600">
-                        Welcome
-                      </span>
-                      <br />
-                      <LinkTo
-                        @route="auth.users.user"
-                        @model={{this.current.user}}
-                        class="text-blue-700"
-                      >
-                        {{this.current.user.name}}
-                      </LinkTo>
-                    </p>
-                  </li>
-                  <li class="dropdown-menu__item">
-                    <button
-                      type="button"
-                      class="flex gap-1 items-center w-full"
-                      {{on "click" this.invalidateSession}}
-                    >
-                      Sign out
-                      <span class="inline-block">
-                      </span>
-                    </button>
-                  </li>
-                {{else}}
-                  <li class="dropdown-menu__item">
-                    You are logged out:
-                    <LinkTo @route="login.index" class="flex center-y gap">
-                      <span>
-                      </span>
-                      Sign in
-                    </LinkTo>
-                  </li>
-                {{/if}}
-              </ul>
-            </DropdownContent>
-          </:content>
-        </Dropdown> --}}
+
+        </DropdownMenu>
       </li>
     </ul>
   </template>
-  @action
-  invalidateSession() {
-    void this.session.invalidate();
-  }
 }
 
 declare module '@glint/environment-ember-loose/registry' {

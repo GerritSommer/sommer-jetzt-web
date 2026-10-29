@@ -59,13 +59,13 @@
       font-weight: bold;
     }
   }
-}
 
-.top-right-navigation {
-  display: flex;
-  gap: 1em;
-  margin-left: auto;
-  align-items: center;
+  &.top-right-navigation {
+    display: flex;
+    gap: 0;
+    margin-left: auto;
+    align-items: center;
+  }
 }
 
 .top-right-navigation .avatar img,

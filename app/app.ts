@@ -7,16 +7,6 @@ import Resolver from 'ember-resolver';
 import loadInitializers from 'ember-load-initializers';
 import config from 'ember-ui/config/environment';
 import 'ember-ui/styles/app.css';
-import { setConfig } from 'ember-basic-dropdown/config';
-
-const dropdownRootElement =
-  typeof config.APP.rootElement === 'string'
-    ? config.APP.rootElement
-    : undefined;
-
-setConfig({
-  rootElement: dropdownRootElement,
-});
 
 if (macroCondition(isDevelopingApp())) {
   importSync('./deprecation-workflow');

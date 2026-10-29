@@ -46,3 +46,7 @@ h3 {
 .label {
   font-weight: bolder;
 }
+
+.text-soft {
+  color: var(--text-color-soft);
+}

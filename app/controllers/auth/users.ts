@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 
 import type { ModelFrom } from '../../helpers/types/model-from';
 import type AuthUsersRoute from '../../routes/auth/users';
+import type { AuthUsersQueryParams } from '../../routes/auth/users';
 
 export default class AuthUsersController extends Controller {
   queryParams = [
@@ -17,7 +18,7 @@ export default class AuthUsersController extends Controller {
   @tracked number = 1;
   @tracked size = 10;
   @tracked search = '';
-  @tracked role = '';
+  @tracked role: AuthUsersQueryParams['role'] = '';
   @tracked sortProperty = 'name';
   @tracked sortDirection = 'desc';
 

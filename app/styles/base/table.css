@@ -67,8 +67,9 @@
   thead th,
   tfoot th {
     background: var(--bg-default);
-    font-weight: 200;
     font-size: 0.9em;
+    font-weight: bold;
+    color: #666;
   }
 
   th:first-child {

@@ -33,12 +33,12 @@ export default class TableHeaderSortButtonComponent extends Component<TableHeade
         sortDirection=this.alternateDirection
       }}
       ...attributes
-      class="button"
+      class="button is-transparent"
     >
       {{#if (eq this.alternateDirection "asc")}}
-        <IconsChevronDown class="font-size-s" stroke-width="2.5" />
+        <IconsChevronDown class="font-size-s" stroke-width=".3em" />
       {{else}}
-        <IconsChevronUp class="font-size-s" stroke-width="2.5" />
+        <IconsChevronUp class="font-size-s" stroke-width=".3em" />
       {{/if}}
       <span class="sr-only">
         sort
