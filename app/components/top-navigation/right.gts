@@ -44,11 +44,7 @@ export default class TopNavigationRightComponent extends Component<TopNavigation
             <ul data-test-users-role-options>
               {{#if this.session.isAuthenticated}}
                 <li>
-                  <LinkTo
-                    @route="auth.users.user"
-                    @model={{this.current.user}}
-                    class="text-blue-700"
-                  >
+                  <LinkTo @route="auth.users.user" @model={{this.current.user}}>
                     {{this.current.user.name}}
                   </LinkTo>
                 </li>

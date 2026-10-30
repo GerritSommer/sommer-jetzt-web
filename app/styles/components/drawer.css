@@ -1,0 +1,168 @@
+.drawer {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+  transition-property: display, overlay;
+  transition-behavior: allow-discrete;
+  transition-duration: var(--duration-drawer);
+}
+
+.drawer::backdrop {
+  background: var(--color-backdrop);
+  opacity: 0;
+  transition: opacity var(--duration-drawer) ease;
+}
+
+.drawer:popover-open::backdrop {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.drawer-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 36rem);
+  min-height: min(50svh, 32rem);
+  max-height: min(80svh, 44rem);
+  padding: var(--layout-space-4);
+  overflow: auto;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-radius: var(--radius-large) var(--radius-large) 0 0;
+  box-shadow: var(--shadow-drawer);
+  translate: 0 100%;
+  transition-property: translate;
+  transition-duration: var(--duration-drawer);
+  transition-timing-function: ease;
+}
+
+.drawer:popover-open .drawer-content {
+  translate: 0 var(--drawer-drag-offset, 0);
+
+  @starting-style {
+    translate: 0 100%;
+  }
+}
+
+.drawer[data-dragging="true"] .drawer-content {
+  transition-duration: 0s;
+}
+
+.drawer-scroller {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+
+  &::after {
+    content: "";
+    width: 100%;
+    height: 100svh;
+    order: -1;
+    flex: 1 0 100svh;
+  }
+}
+
+.drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.drawer-slide {
+  position: relative;
+  display: flex;
+  flex: 1 0 100%;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  min-height: 100%;
+  scroll-snap-align: end;
+}
+
+.drawer-anchors {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.drawer-anchor {
+  height: 50px;
+  width: 100%;
+  scroll-snap-align: end;
+
+  &:first-of-type {
+    translate: 0 -100%;
+  }
+}
+
+.drawer-curtain {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  cursor: default;
+  background: transparent;
+  border: 0;
+}
+
+.drawer-drag {
+  display: flex;
+  width: 100%;
+  gap: var(--layout-space-2);
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 var(--layout-space-4);
+  color: inherit;
+  cursor: grab;
+  background: transparent;
+  border: 0;
+  touch-action: none;
+  user-select: none;
+}
+
+.drawer-drag span:first-child {
+  width: 2rem;
+  height: 0.25rem;
+  background: var(--color-drag-handle);
+  border-radius: var(--radius-pill);
+}
+
+@supports (animation-timeline: scroll()) {
+  :root {
+    timeline-scope: --drawer;
+  }
+
+  :root:has(.drawer:popover-open) {
+    --closed: 1;
+
+    animation: drawer-open both linear reverse;
+    animation-timeline: --drawer;
+    animation-range: entry;
+  }
+
+  .drawer-slide {
+    view-timeline: --drawer;
+  }
+
+  @keyframes drawer-open {
+    0% {
+      --closed: 0;
+    }
+  }
+}

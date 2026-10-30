@@ -10,7 +10,7 @@ export default class TopNavigationComponent extends Component {
     <header class="top-navigation">
       <nav aria-label="settings navigation">
         <h1>
-          <LinkTo @route="application">
+          <LinkTo @route="application" class="text-color-brand">
             <span>
               sommer
               <small>

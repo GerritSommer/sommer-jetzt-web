@@ -1,9 +1,13 @@
-:root {
-  --text-disabled: var(--rich-black);
+body {
+  font-size: var(--font-size-base);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-light);
 }
 
 ::selection {
-  background: #ccc;
+  background: var(--color-selected);
 }
 
 .text-align-center {
@@ -32,7 +36,7 @@ h3,
 h4,
 h5,
 h6 {
-  margin-bottom: 1em;
+  margin-bottom: var(--space-4);
 }
 
 h2 {
@@ -48,5 +52,13 @@ h3 {
 }
 
 .text-soft {
-  color: var(--text-color-soft);
+  color: var(--color-text-muted);
+}
+
+.text-yellow {
+  color: var(--arylide-yellow);
+}
+
+.text-color-brand {
+  color: var(--color-logo);
 }

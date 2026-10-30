@@ -1,13 +1,11 @@
 .avatar img {
   position: relative;
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--radius-pill);
   object-fit: cover;
   object-position: center;
-
-  /* border: 1px solid currentcolor; */
   width: 1em;
   height: 1em;
-  box-shadow: 0 0 1px var(--soft-grey);
+  box-shadow: 0 0 1px var(--color-avatar-shadow);
 }
 
 .avatar.is-medium img {

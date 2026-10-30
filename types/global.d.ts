@@ -1,11 +1,9 @@
 import '@glint/environment-ember-loose';
 
 import type { HelperLike } from '@glint/template';
-import type EmberBasicDropdownRegistry from 'ember-basic-dropdown/template-registry';
 import type EmberTruthRegistry from 'ember-truth-helpers/template-registry';
 import type EmberFileUploadRegistry from 'ember-file-upload/template-registry';
 import type { Value } from '@warp-drive/core-types/json/raw';
-import type DropdownComponent from 'ember-ui/components/dropdown';
 import type EditorMenuComponent from 'ember-ui/components/editor/menu';
 import type EditorMenuHeadingComponent from 'ember-ui/components/editor/menu/heading';
 import type EditorMenuTextColorComponent from 'ember-ui/components/editor/menu/text-color';
@@ -60,14 +58,11 @@ export type QueryParams = {
 
 declare module '@glint/environment-ember-loose/registry' {
   export default interface Registry
-    extends EmberBasicDropdownRegistry,
-      EmberTruthRegistry,
-      EmberFileUploadRegistry {
+    extends EmberTruthRegistry, EmberFileUploadRegistry {
     'page-title': HelperLike<{
       Args: { Positional: [title: string] };
       Return: void;
     }>;
-    Dropdown: typeof DropdownComponent;
     'Editor::Menu': typeof EditorMenuComponent;
     'Editor::Menu::Heading': typeof EditorMenuHeadingComponent;
     'Editor::Menu::TextColor': typeof EditorMenuTextColorComponent;

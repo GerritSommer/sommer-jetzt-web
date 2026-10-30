@@ -6,7 +6,6 @@ import type { ThemePreference } from '../services/theme';
 import { on } from '@ember/modifier';
 import eq from 'ember-truth-helpers/helpers/eq';
 import { fn } from '@ember/helper';
-import and from 'ember-truth-helpers/helpers/and';
 import IconsComputer from './icons/computer';
 import IconsSun from './icons/sun';
 import IconsMoon from './icons/moon';
@@ -43,14 +42,6 @@ export default class DarkmodeSelectComponent extends Component<DarkmodeSelectSig
     },
   ];
 
-  get triggerIcon() {
-    if (this.theme.preference === 'system') {
-      return 'theme-auto';
-    }
-
-    return this.theme.preference === 'dark' ? 'theme-dark' : 'theme-light';
-  }
-
   get triggerLabel() {
     switch (this.theme.preference) {
       case 'dark':
@@ -63,13 +54,20 @@ export default class DarkmodeSelectComponent extends Component<DarkmodeSelectSig
   }
 
   @action
-  chooseTheme(value: ThemePreference) {
-    console.log(value);
+  chooseTheme(value: ThemePreference, event: MouseEvent) {
     this.theme.setPreference(value);
+    const button = event.currentTarget;
+    if (button instanceof HTMLElement) {
+      button.closest<HTMLElement>('[popover]')?.hidePopover();
+    }
   }
 
   <template>
-    <DropdownMenu class="is-text" @label="Change theme ({{this.triggerLabel}})">
+    <DropdownMenu
+      class="is-text"
+      @label="Change theme ({{this.triggerLabel}})"
+      data-test-theme-trigger
+    >
       <:label>
         {{#if (eq this.theme.preference "dark")}}
           <IconsMoon class="is-medium" />
@@ -88,7 +86,12 @@ export default class DarkmodeSelectComponent extends Component<DarkmodeSelectSig
                 type="button"
                 class="darkmode-select-option
                   {{if (eq this.theme.preference option.value) 'is-active'}}"
-                aria-pressed={{eq this.theme.preference option.value}}
+                aria-pressed={{if
+                  (eq this.theme.preference option.value)
+                  "true"
+                  "false"
+                }}
+                data-test-theme-option={{option.value}}
                 {{on "click" (fn this.chooseTheme option.value)}}
               >
                 <span class="darkmode-select-option-icon">

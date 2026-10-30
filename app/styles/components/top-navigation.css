@@ -1,21 +1,20 @@
 .top-navigation {
   display: flex;
+  padding: var(--space-3) var(--space-5);
 
-  /* margin: 0 1.25em; */
-  padding: 0.75em 1.25em;
-  box-shadow: 0 1px 0 var(--white-plum-grey);
-  margin-bottom: 1px;
+  /* box-shadow: 0 1px 0 var(--color-border); */
+  background: var(--color-background-1);
 
   nav {
     display: flex;
     align-items: center;
     width: 100%;
-    gap: 3em;
+    gap: var(--space-12);
   }
 }
 
 .top-navigation h1 {
-  color: var(--text-default);
+  color: var(--color-text);
   font-size: 1.4em;
   margin-bottom: unset;
   margin-top: -0.2em;
@@ -29,7 +28,7 @@
     text-decoration: none;
     display: flex;
     align-items: center;
-    gap: 0.25em;
+    gap: var(--space-1);
   }
 
   span {
@@ -47,15 +46,14 @@
 .top-navigation > nav > ul {
   font-size: 0.9em;
   display: flex;
-  gap: 1em;
+  gap: var(--space-4);
   align-items: center;
 
   a {
     text-decoration: none;
-    color: var(--text-soft);
+    color: var(--color-text-muted);
 
     &.is-active {
-      /* color: #fff; */
       font-weight: bold;
     }
   }

@@ -5,6 +5,15 @@
     <title>EmberUi</title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      try {
+        const preference = localStorage.getItem('sommer-jetzt.theme-preference');
+        if (preference === 'light' || preference === 'dark' || preference === 'system') {
+          document.documentElement.dataset.themePreference = preference;
+        }
+      } catch {}
+    </script>
 
     {{content-for "head"}}
 

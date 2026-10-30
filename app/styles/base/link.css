@@ -1,5 +1,9 @@
 .link {
   text-decoration: underline;
   text-underline-offset: 0.15em;
-  color: #2b4162;
+
+  /* color: var(--color-link); */
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
 }

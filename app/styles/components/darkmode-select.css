@@ -1,24 +1,3 @@
-/* .darkmode-select-trigger {
-  background: transparent;
-  border: 0;
-  border-radius: 9999px;
-  color: var(--text-default);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.35rem;
-  transition: background-color 0.2s ease;
-}
- */
-
-/* .darkmode-select-trigger:hover,
-.darkmode-select-trigger:focus-visible {
-  cursor: pointer;
-  background-color: rgb(255 255 255 / 10%);
-  outline: none;
-}
- */
-
 ul.darkmode-select-menu {
   list-style: none;
   margin: 0;
@@ -36,22 +15,21 @@ ul.darkmode-select-menu {
   align-items: center;
   color: inherit;
   display: flex;
-  gap: 1rem;
-  padding: 0.35rem 0.5rem;
+  gap: var(--layout-space-4);
+  padding: 0.35rem var(--layout-space-2);
   text-align: left;
   width: 100%;
 }
 
 .darkmode-select-option:hover,
 .darkmode-select-option:focus-visible {
-  background-color: rgb(255 255 255 / 8%);
-  outline: none;
+  background-color: var(--color-surface-hover);
   cursor: pointer;
 }
 
 .darkmode-select-option.is-active {
-  background-color: var(--white-grey);
-  color: var(--outer-space);
+  background-color: var(--color-selected);
+  color: var(--color-text);
 }
 
 .darkmode-select-option-icon {
@@ -67,6 +45,26 @@ ul.darkmode-select-menu {
 }
 
 .darkmode-select-option-body small {
-  color: var(--text-soft);
+  color: var(--theme-description-color, var(--color-text-muted));
   display: block;
+}
+
+@container style(--surface-contrast: white) {
+  .darkmode-select-option-body small {
+    --theme-description-color: color-mix(
+      in oklab,
+      var(--color-surface),
+      white 80%
+    );
+  }
+}
+
+@container style(--surface-contrast: black) {
+  .darkmode-select-option-body small {
+    --theme-description-color: color-mix(
+      in oklab,
+      var(--color-surface),
+      black 60%
+    );
+  }
 }

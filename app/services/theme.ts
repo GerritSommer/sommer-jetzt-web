@@ -78,20 +78,28 @@ export default class ThemeService extends Service {
   }
 
   private readStoredPreference(): ThemePreference | null {
-    if (typeof window === 'undefined' || !('localStorage' in window)) {
+    if (typeof window === 'undefined') {
       return null;
     }
 
-    const cached = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return isThemePreference(cached) ? cached : null;
+    try {
+      const cached = window.localStorage.getItem(THEME_STORAGE_KEY);
+      return isThemePreference(cached) ? cached : null;
+    } catch {
+      return null;
+    }
   }
 
   private persistPreference(value: ThemePreference) {
-    if (typeof window === 'undefined' || !('localStorage' in window)) {
+    if (typeof window === 'undefined') {
       return;
     }
 
-    window.localStorage.setItem(THEME_STORAGE_KEY, value);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, value);
+    } catch {
+      return;
+    }
   }
 
   private initialize() {
