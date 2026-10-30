@@ -129,6 +129,14 @@ const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
                 <SortButton @property="createdAt" @sort={{@model.meta.sort}} />
               </div>
             </th>
+
+            <th scope="col">
+              <div class="flex gap-2 center-y is-right-aligned">
+                <span>
+                  actions
+                </span>
+              </div>
+            </th>
           </tr>
         </thead>
 
@@ -158,6 +166,16 @@ const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
                   {{@controller.formatDate user.createdAt}}
                 </div>
               </td>
+              <th>
+                <DropdownMenu @label="actions" class="is-text">
+                  <:label>
+                    ...
+                  </:label>
+                  <:menu>
+                    menu
+                  </:menu>
+                </DropdownMenu>
+              </th>
             </tr>
           {{else}}
             <tr class="empty-table-row">

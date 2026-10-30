@@ -1,9 +1,13 @@
 import Service from '@ember/service';
+import { service } from '@ember/service';
+import type SessionService from './session';
 import { waitForPromise } from '@ember/test-waiters';
 import { API_BASE_URL } from '../utils/api';
 import { csrfHeaders, captureCsrfToken } from '../utils/csrf';
 
 export default class AccountService extends Service {
+  @service declare session: SessionService;
+
   changePassword(currentPassword: string, password: string): Promise<void> {
     return waitForPromise(
       this.requestPasswordChange(currentPassword, password),
@@ -37,6 +41,7 @@ export default class AccountService extends Service {
     captureCsrfToken(response);
     if (response.ok) return;
     if (response.status === 401) {
+      this.session.notifySessionExpired();
       throw new Error('Your session expired. Please sign in again.');
     }
 

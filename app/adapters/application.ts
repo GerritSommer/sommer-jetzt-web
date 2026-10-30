@@ -1,8 +1,11 @@
 import JSONAPIAdapter from '@ember-data/adapter/json-api';
+import { service } from '@ember/service';
+import type SessionService from '../services/session';
 import { underscore } from '@ember/string';
 import type { HTTPMethod } from '@warp-drive/core-types/request';
 import { csrfHeaders } from '../utils/csrf';
 import { API_HOST, API_NAMESPACE } from '../utils/api';
+import type NotificationsService from 'ember-ui/services/notifications';
 
 type QueryParams = Record<string, unknown> & {
   filter?: Record<string, string | string[]>;
@@ -31,10 +34,24 @@ type QueryParams = Record<string, unknown> & {
 // }
 
 export default class ApplicationAdapter extends JSONAPIAdapter {
+  @service declare session: SessionService;
+  @service declare notifications: NotificationsService;
+
   namespace = API_NAMESPACE;
   host = API_HOST;
   useFetch = true;
   headers = csrfHeaders();
+
+  handleResponse(...args: Parameters<JSONAPIAdapter['handleResponse']>) {
+    if (args[0] === 401) {
+      this.notifications.add(
+        'error',
+        'Your session has expired. Please login.',
+      );
+    }
+
+    return super.handleResponse(...args);
+  }
 
   ajaxOptions(
     url: string,

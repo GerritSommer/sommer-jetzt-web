@@ -31,6 +31,15 @@ module('Unit | Service | session', function (hooks) {
     assert.ok(service);
   });
 
+  test('an unauthenticated session does not show an expiry notification', function (assert) {
+    this.owner.lookup('service:session').notifySessionExpired();
+
+    assert.strictEqual(
+      this.owner.lookup('service:notifications').notifications.length,
+      0,
+    );
+  });
+
   test('re-entering application setup installs authentication redirects only once', async function (assert) {
     this.owner.register('service:session', TestSessionService);
     const session = this.owner.lookup('service:session');

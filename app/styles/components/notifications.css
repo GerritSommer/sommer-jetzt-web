@@ -1,0 +1,84 @@
+.notifications {
+  position: fixed;
+  inset-block-start: calc(var(--layout-header-height) + var(--space-4));
+  inset-inline-end: var(--space-4);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(26em, calc(100vw - 2 * var(--space-4)));
+  max-height: calc(100dvh - var(--layout-header-height) - 2 * var(--space-4));
+  pointer-events: none;
+}
+
+.notifications-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: auto;
+}
+
+.notifications[hidden] {
+  display: none;
+}
+
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.notification {
+  --notification-color: var(--color-notification-info);
+
+  display: flex;
+  align-items: start;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  color: var(--notification-color);
+  background: rgb(from var(--notification-color) r g b / 5%);
+  border: 2px solid rgb(from var(--notification-color) r g b / 75%);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-elevation);
+  pointer-events: auto;
+}
+
+.notification[data-notification-type="error"] {
+  --notification-color: var(--color-notification-error);
+}
+
+.notification[data-notification-type="warning"] {
+  --notification-color: var(--color-notification-warning);
+}
+
+.notification-content {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.notification-type {
+  display: block;
+  margin-block-end: var(--space-1);
+  color: var(--notification-color);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.notification-dismiss {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-small);
+  font-size: 1.25em;
+}
+
+.notification-dismiss:hover {
+  color: var(--color-text);
+  background: var(--color-surface-hover);
+}

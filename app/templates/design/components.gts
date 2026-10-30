@@ -1,37 +1,37 @@
 import UiDrawer from 'ember-ui/components/ui/drawer';
 import pageTitle from 'ember-page-title/helpers/page-title';
 import UiDropdown from 'ember-ui/components/ui/dropdown';
+import { LinkTo } from '@ember/routing';
 
 const ComponentsTemplate = <template>
   {{pageTitle "Components"}}
 
+  <aside>
+    <nav aria-label="sub-navigation">
+      <ul>
+        <li>
+          <LinkTo @route="design.components.drawer">
+            Drawer
+          </LinkTo>
+        </li>
+        <li>
+          <LinkTo @route="design.components.dropdown">
+            Dropdown
+          </LinkTo>
+        </li>
+        <li>
+          <LinkTo @route="design.components.notifications">
+            Notifications
+          </LinkTo>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
   <main class="container">
     <h2>Components</h2>
 
-    <section class="container">
-      <h3>
-        Drawer
-      </h3>
-      <UiDrawer>
-        my content
-      </UiDrawer>
-    </section>
-
-    <section class="container">
-      <h3>
-        Dropdown
-      </h3>
-      <UiDropdown @label="Toggle dropdown">
-        <:menu>
-          <ul>
-            <li>item</li>
-            <li>item</li>
-            <li>item</li>
-            <li>item</li>
-          </ul>
-        </:menu>
-      </UiDropdown>
-    </section>
+    {{outlet}}
   </main>
 </template>;
 

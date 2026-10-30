@@ -1,9 +1,13 @@
 import Service from '@ember/service';
+import { service } from '@ember/service';
+import type SessionService from './session';
 
 import { csrfHeaders } from '../utils/csrf';
 import { API_BASE_URL } from '../utils/api';
 
 export default class UploadService extends Service {
+  @service declare session: SessionService;
+
   async upload(formData: FormData, path: string, options: RequestInit = {}) {
     const headers = csrfHeaders();
     const requestOptions: RequestInit = {
@@ -22,6 +26,7 @@ export default class UploadService extends Service {
       ...options,
     });
 
+    if (response.status === 401) this.session.notifySessionExpired();
     const json: unknown = await response.json();
 
     return json;

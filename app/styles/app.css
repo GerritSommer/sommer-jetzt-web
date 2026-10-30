@@ -21,5 +21,6 @@
 @import "./components/darkmode-select.css";
 @import "./components/top-navigation.css";
 @import "./components/drawer.css";
+@import "./components/notifications.css";
 @import "./pages/login.css";
 @import "./pages/colors.css";

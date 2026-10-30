@@ -26,6 +26,9 @@
   --color-focus: light-dark(#365f9a, #9dc2ff);
   --color-accent: light-dark(#344960, #b2cefa);
   --color-on-accent: light-dark(white, #151c26);
+  --color-notification-error: light-dark(#a61b29, #ffabb3);
+  --color-notification-warning: light-dark(#835000, #f5ce80);
+  --color-notification-info: light-dark(#245b9a, #a3cbff);
 
   /* Input */
   --color-input-background: light-dark(#575a640a, #ffffff08);

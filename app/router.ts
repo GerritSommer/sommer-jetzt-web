@@ -28,6 +28,10 @@ Router.map(function () {
 
   this.route('design', function () {
     this.route('colors');
-    this.route('components');
+    this.route('components', function() {
+      this.route('dropdown');
+      this.route('drawer');
+      this.route('notifications');
+    });
   });
 });

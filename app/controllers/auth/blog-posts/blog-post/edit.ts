@@ -4,6 +4,7 @@ import { service } from '@ember/service';
 import type { UploadFile } from 'ember-file-upload';
 import type { AuthBlogPostsBlogPostEditRouteModel } from 'ember-ui/routes/auth/blog-posts/blog-post/edit';
 import type StoreService from '@ember-data/store';
+import type SessionService from '../../../../services/session';
 import { saveRecord } from '@ember-data/legacy-compat/builders';
 import { API_BASE_URL } from '../../../../utils/api';
 import { csrfHeaders } from '../../../../utils/csrf';
@@ -17,6 +18,7 @@ interface BlogPostUploadPayload {
 
 export default class AuthBlogPostsBlogPostEditController extends Controller {
   @service declare store: StoreService;
+  @service declare session: SessionService;
 
   declare model: AuthBlogPostsBlogPostEditRouteModel;
 
@@ -37,6 +39,7 @@ export default class AuthBlogPostsBlogPostEditController extends Controller {
           headers: csrfHeaders(),
         },
       );
+      if (response.status === 401) this.session.notifySessionExpired();
       const data: unknown = await response.json();
       if (response.ok) {
         assertBlogPostUploadPayload(data);
@@ -45,6 +48,14 @@ export default class AuthBlogPostsBlogPostEditController extends Controller {
         console.log(data);
       }
     } catch (response) {
+      if (
+        response &&
+        typeof response === 'object' &&
+        'status' in response &&
+        response.status === 401
+      ) {
+        this.session.notifySessionExpired();
+      }
       console.error('File upload failed', response);
     }
   }
