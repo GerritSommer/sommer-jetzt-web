@@ -2,8 +2,6 @@ import { on } from '@ember/modifier';
 import { Input } from '@ember/component';
 import type { TOC } from '@ember/component/template-only';
 import type LoginIndexController from '../../controllers/login/index';
-import type UiInput from 'ember-ui/components/ui/input';
-import type UiButton from 'ember-ui/components/ui/button';
 
 interface LoginIndexTemplateSignature {
   Args: {
@@ -18,9 +16,6 @@ const LoginIndexTemplate: TOC<LoginIndexTemplateSignature> = <template>
       Sign in
     </h2>
     <form {{on "submit" @controller.signIn}} id="login-form">
-      {{! template-lint-disable require-input-label }}
-      <input type="submit" hidden />
-
       <div>
         <label class="label" for="name">
           User name
@@ -38,16 +33,13 @@ const LoginIndexTemplate: TOC<LoginIndexTemplateSignature> = <template>
           class="input"
         />
       </div>
-      <div>
-        <button
-          type="submit"
-          form="login-form"
-          class="button is-full-width has-text-centered is-primary
-            {{if @controller.isAuthenticating 'is-loading'}}"
-        >
-          Sign in
-        </button>
-      </div>
+      <button
+        type="submit"
+        class="button is-full-width has-text-centered is-primary
+          {{if @controller.isAuthenticating 'is-loading'}}"
+      >
+        Sign in
+      </button>
     </form>
   </main>
 </template>;

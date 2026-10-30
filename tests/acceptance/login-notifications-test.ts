@@ -1,5 +1,11 @@
 import { module, test } from 'qunit';
-import { click, fillIn, visit } from '@ember/test-helpers';
+import {
+  click,
+  fillIn,
+  focus,
+  getRootElement,
+  visit,
+} from '@ember/test-helpers';
 import { setupApplicationTest } from 'ember-ui/tests/helpers';
 import type LoginIndexController from 'ember-ui/controllers/login/index';
 
@@ -15,6 +21,24 @@ module('Acceptance | login notifications', function (hooks) {
 
   hooks.afterEach(function () {
     globalThis.fetch = originalFetch;
+  });
+
+  test('the sign-in button shows a visible focus indicator', async function (assert) {
+    await visit('/login');
+    await focus('#password');
+    await focus('button[type="submit"]');
+
+    const button = getRootElement().querySelector<HTMLButtonElement>(
+      'button[type="submit"]',
+    );
+    if (!button) throw new Error('Expected the sign-in button');
+
+    assert.dom(button).isFocused();
+    assert.true(button.matches(':focus-visible'));
+    assert.strictEqual(getComputedStyle(button).outlineStyle, 'solid');
+    assert.strictEqual(getComputedStyle(button).outlineWidth, '2px');
+    assert.strictEqual(button.form?.id, 'login-form');
+    assert.dom('#login-form [type="submit"]').exists({ count: 1 });
   });
 
   test('a failed login shows a dismissible error and allows retrying', async function (assert) {

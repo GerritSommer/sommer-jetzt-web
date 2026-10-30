@@ -1,0 +1,67 @@
+.icon-kebab {
+  display: inline-block;
+  vertical-align: middle;
+
+  .icon-kebab-orbit {
+    transform-origin: 12px 12px;
+    transition: transform var(--duration-normal) ease;
+  }
+
+  .icon-kebab-dot {
+    transition:
+      transform var(--duration-normal) ease,
+      opacity var(--duration-normal) ease;
+  }
+
+  .is-top-left,
+  .is-top-right {
+    transform: translateY(-7px);
+  }
+
+  .is-bottom-left,
+  .is-bottom-right {
+    transform: translateY(7px);
+  }
+
+  .is-top-right,
+  .is-bottom-left {
+    opacity: 0;
+  }
+}
+
+/* Hovering the whole control also animates the icon inside it. */
+.icon-kebab:hover,
+:where(button, a):is(:hover, :focus-visible):not(
+    :disabled,
+    [aria-disabled="true"]
+  )
+  .icon-kebab {
+  .icon-kebab-orbit {
+    transform: rotate(90deg);
+  }
+
+  .is-top-left {
+    transform: translate(-5px, -5px);
+  }
+
+  .is-top-right {
+    transform: translate(5px, -5px);
+    opacity: 1;
+  }
+
+  .is-bottom-left {
+    transform: translate(-5px, 5px);
+    opacity: 1;
+  }
+
+  .is-bottom-right {
+    transform: translate(5px, 5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-kebab .icon-kebab-orbit,
+  .icon-kebab .icon-kebab-dot {
+    transition: none;
+  }
+}

@@ -15,6 +15,7 @@
 @import "./utils/flex.css";
 @import "./utils/spacing.css";
 @import "./components/avatar.css";
+@import "./components/icons.css";
 @import "./components/sidebar.css";
 @import "./components/pagination.css";
 @import "./components/dropdown.css";

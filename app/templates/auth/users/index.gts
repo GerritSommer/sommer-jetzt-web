@@ -7,6 +7,7 @@ import Input from '../../../components/forms/input';
 import UiDropdown from 'ember-ui/components/ui/dropdown';
 import { hash } from '@ember/helper';
 import DropdownMenu from 'ember-ui/components/dropdown/menu';
+import IconsKebab from 'ember-ui/components/icons/kebab';
 import eq from 'ember-truth-helpers/helpers/eq';
 import or from 'ember-truth-helpers/helpers/or';
 
@@ -169,7 +170,7 @@ const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
               <th>
                 <DropdownMenu @label="actions" class="is-text">
                   <:label>
-                    ...
+                    <IconsKebab />
                   </:label>
                   <:menu>
                     menu
