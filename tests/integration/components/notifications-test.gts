@@ -20,7 +20,7 @@ module('Integration | Component | notifications', function (hooks) {
     const notifications = this.owner.lookup('service:notifications');
     const error = notifications.error('Unable to save');
     notifications.warning('Unsaved changes');
-    notifications.info('A new version is available', { timeout: null });
+    notifications.info('A new version is available', { autoDismiss: false });
     await settled();
 
     assert.dom('[data-test-notification]').exists({ count: 3 });

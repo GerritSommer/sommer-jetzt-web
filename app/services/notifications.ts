@@ -12,7 +12,10 @@ export interface Notification {
 }
 
 export interface NotificationOptions {
-  timeout?: number | null;
+  /** Delay in milliseconds; defaults to the service's defaultTimeout. */
+  timeout?: number;
+  /** Set to false to keep the notification visible until manually dismissed. */
+  autoDismiss?: boolean;
 }
 
 type NotificationListener = (notifications: readonly Notification[]) => void;
@@ -20,7 +23,7 @@ type NotificationListener = (notifications: readonly Notification[]) => void;
 export default class NotificationsService extends Service {
   @tracked notifications: readonly Notification[] = [];
 
-  defaultTimeout = 50000;
+  defaultTimeout = 8000;
 
   private nextId = 1;
   private timers = new Map<number, ReturnType<typeof setTimeout>>();
@@ -40,12 +43,9 @@ export default class NotificationsService extends Service {
   ) {
     const timeout =
       options.timeout === undefined ? this.defaultTimeout : options.timeout;
-    if (
-      timeout !== null &&
-      (!Number.isFinite(timeout) || timeout < 0 || timeout > 2147483647)
-    ) {
+    if (!Number.isFinite(timeout) || timeout < 0 || timeout > 2147483647) {
       throw new RangeError(
-        'Notification timeout must be null or a non-negative number of milliseconds up to 2147483647.',
+        'Notification timeout must be a non-negative number of milliseconds up to 2147483647.',
       );
     }
 
@@ -54,7 +54,7 @@ export default class NotificationsService extends Service {
     const notification: Notification = { id: this.nextId++, type, message };
     this.updateNotifications([...this.notifications, notification]);
 
-    if (timeout !== null && timeout > 0) {
+    if (options.autoDismiss !== false) {
       this.timers.set(
         notification.id,
         setTimeout(() => this.dismiss(notification.id), timeout),
@@ -65,11 +65,11 @@ export default class NotificationsService extends Service {
   }
 
   error(message: string, options: NotificationOptions = {}) {
-    return this.add('error', message, { timeout: options.timeout ?? null });
+    return this.add('error', message, options);
   }
 
   warning(message: string, options: NotificationOptions = {}) {
-    return this.add('warning', message, { timeout: options.timeout ?? null });
+    return this.add('warning', message, options);
   }
 
   info(message: string, options: NotificationOptions = {}) {
