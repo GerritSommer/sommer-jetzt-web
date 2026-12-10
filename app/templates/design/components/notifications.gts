@@ -2,6 +2,7 @@ import type { TOC } from '@ember/component/template-only';
 import { fn } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { pageTitle } from 'ember-page-title';
+import type DesignComponentsNotificationsController from '../../../controllers/design/components/notifications';
 
 interface NotificationsSignature {
   Args: {

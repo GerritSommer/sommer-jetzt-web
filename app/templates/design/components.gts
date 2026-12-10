@@ -10,6 +10,11 @@ const ComponentsTemplate = <template>
     <nav aria-label="sub-navigation">
       <ul>
         <li>
+          <LinkTo @route="design.components.buttons">
+            Buttons
+          </LinkTo>
+        </li>
+        <li>
           <LinkTo @route="design.components.drawer">
             Drawer
           </LinkTo>

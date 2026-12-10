@@ -29,6 +29,7 @@ Router.map(function () {
   this.route('design', function () {
     this.route('colors');
     this.route('components', function() {
+      this.route('buttons');
       this.route('dropdown');
       this.route('drawer');
       this.route('notifications');
