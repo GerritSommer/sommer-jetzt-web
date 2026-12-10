@@ -10,22 +10,27 @@
   /* Backgrounds */
   --color-background: light-dark(var(--white-porcelain), var(--dark-1));
   --color-background-1: light-dark(var(--silk-white-kneading), var(--dark-2));
-  --color-background-2: light-dark(var(--silk-white-kneading), var(--dark-2));
+  --color-background-2: light-dark(var(--silk-white-kneading), var(--dark-3));
   --color-surface: light-dark(var(--silk-white-kneading), #25282e);
   --color-surface-hover: light-dark(var(--purple-water), #343941);
 
   /* Text */
   --color-selected: light-dark(#dde5f0, #35455c);
-  --color-text: light-dark(#28282e, #f9f9f9);
+  --color-text: light-dark(#28282e, #ccc);
   --color-text-muted: light-dark(#606975, var(--white-plum-grey));
   --color-link: light-dark(#2b4162, #2b73ba);
   --color-logo: light-dark(#ef233c, var(--arylide-yellow));
 
   /* Border */
   --color-border: light-dark(#c9cdd3, var(--outer-space-2));
+  --color-border-1: light-dark(#c9cdd3, #343331);
+
+  /* Focus and accents */
   --color-focus: light-dark(#365f9a, #9dc2ff);
   --color-accent: light-dark(#344960, #b2cefa);
-  --color-on-accent: light-dark(white, #151c26);
+  --color-on-accent: light-dark(#151c26, white);
+
+  /* Notification colors */
   --color-notification-error: light-dark(#a61b29, #ffabb3);
   --color-notification-warning: light-dark(#835000, #f5ce80);
   --color-notification-info: light-dark(#245b9a, #a3cbff);
@@ -35,12 +40,9 @@
   --color-backdrop: rgb(15 23 42 / 28%);
   --color-drag-handle: rgb(100 116 139);
   --color-avatar-shadow: var(--soft-grey);
-  --color-divider-highlight: rgb(255 255 255 / 20%);
-  --color-divider-shadow: rgb(0 0 0 / 65%);
   --shadow-input:
     inset 0 1px 1px rgb(0 0 0 / 7.5%), inset 0 2px 4px rgb(0 0 0 / 2.5%);
   --shadow-drawer: 0 -1rem 3rem rgb(15 23 42 / 22%);
-  --shadow-divider: 9px -1px 2px rgb(0 0 0 / 50%);
   --surface-contrast: light-dark(black, white);
   --shadow-elevation:
     0 2px 8px light-dark(#0000001a, transparent),

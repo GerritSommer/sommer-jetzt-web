@@ -56,7 +56,13 @@
   --dim-gray: #6d686f;
   --raisin-black: #1c1c23;
   --indigo-dye: #2b4162;
-  --dark-1: var(--oxford-blue);
-  --dark-2: #293241;
-  --dark-3: var(--black-olive-2);
+
+  /* --dark-1: #14161b; */
+  --dark-1: #ffffff08;
+  --dark-2: #2c2c2c;
+  --dark-3: #292929;
+
+  --light-1: #fffc;
+  --light-2: #f0f0f0;
+  --light-3: #fff;
 }

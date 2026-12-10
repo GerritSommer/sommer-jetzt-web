@@ -1,0 +1,19 @@
+.blog-post-body p {
+  margin: 1em 0;
+}
+
+.blog-post-body :is(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+
+.blog-post-body ul {
+  list-style: disc;
+}
+
+.blog-post-body ol {
+  list-style: decimal;
+}
+
+.blog-post-body a {
+  text-decoration: underline;
+}

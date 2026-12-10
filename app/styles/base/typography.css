@@ -26,8 +26,24 @@ body {
   font-size: 0.85em;
 }
 
-.text-md {
+.text-size-md {
   font-size: 1.25em;
+}
+
+.text-size-lg {
+  font-size: 1.5em;
+}
+
+.text-size-xl {
+  font-size: 1.75em;
+}
+
+.text-size-xxl {
+  font-size: 2em;
+}
+
+.text-size-xxxl {
+  font-size: 2.25em;
 }
 
 h1,
@@ -36,7 +52,12 @@ h3,
 h4,
 h5,
 h6 {
-  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-4);
+  padding-top: var(--space-3);
+}
+
+h1 {
+  font-size: 2em;
 }
 
 h2 {
@@ -61,4 +82,12 @@ h3 {
 
 .text-color-brand {
   color: var(--color-logo);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+p {
+  margin: 0 1.5em 2em;
 }

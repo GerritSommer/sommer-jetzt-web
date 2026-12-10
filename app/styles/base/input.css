@@ -12,6 +12,7 @@
   cursor: text;
   box-sizing: border-box;
   overflow: clip;
+  width: 100%;
   transition:
     background-color var(--duration-fast),
     box-shadow var(--duration-fast),

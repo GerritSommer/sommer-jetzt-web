@@ -5,7 +5,6 @@ import Notifications from '../components/notifications';
 <template>
   {{pageTitle "sommer.jetzt"}}
   <TopNavigation />
-  {{! <hr class="divider mx-3"> }}
 
   {{outlet}}
   <Notifications />

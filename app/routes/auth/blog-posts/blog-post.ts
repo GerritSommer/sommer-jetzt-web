@@ -15,10 +15,10 @@ export default class AuthBlogPostsBlogPostRoute extends Route {
       'blog-post',
       blogPostId,
     );
-    if (cachedRecord) return cachedRecord;
+    if (typeof cachedRecord?.bodyHtml === 'string') return cachedRecord;
 
     const { content } = await this.store.request(
-      findRecord<BlogPostModel>('blog-post', blogPostId),
+      findRecord<BlogPostModel>('blog-post', blogPostId, { reload: true }),
     );
     return content;
   }

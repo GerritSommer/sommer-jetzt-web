@@ -13,7 +13,6 @@
   display: inline-block;
   padding: var(--space-2) var(--space-3);
   line-height: 1.2;
-  margin-right: 4px;
   border-width: var(--border-width);
   border-style: solid;
   border-color: transparent;
@@ -21,14 +20,17 @@
   font-weight: normal;
   text-decoration: none;
   color: var(--color-text);
+  height: 3.75rem;
+  max-height: 3.75rem;
 
   &:not(.is-text) {
     border-color: var(--color-border);
     background: var(--color-surface);
-    box-shadow: var(--shadow-elevation);
+
+    /* box-shadow: var(--shadow-elevation); */
   }
 
-  &:hover {
+  &:not(:disabled, [disabled], .button.is-disabled):hover {
     background: var(--color-surface-hover);
   }
 
@@ -45,6 +47,20 @@
     color: var(--color-on-accent);
     box-shadow: var(--shadow-elevation);
   }
+
+  &.is-icon-only {
+  }
+}
+
+.button[disabled],
+button[disabled],
+.button.is-disabled,
+button.is-disabled,
+button:disabled {
+  appearance: none;
+  pointer-events: none;
+  cursor: not-allowed;
+  color: color-mix(in srgb, currentcolor 30%, transparent);
 }
 
 .button.is-loading {
@@ -60,7 +76,7 @@
   top: calc(50% - 1em * 0.5);
   position: absolute !important;
   animation: spin-around 500ms infinite linear;
-  border: 2px solid var(--color-on-accent);
+  border: 2px solid var(--color-text);
   border-radius: 50%;
   border-right-color: transparent;
   border-top-color: transparent;
@@ -70,16 +86,45 @@
   width: 1em;
 }
 
+.button.is-raised.is-loading::after {
+  border-color: var(--color-button-raised-text);
+  border-right-color: transparent;
+  border-top-color: transparent;
+}
+
 .button.is-transparent {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
 }
 
-.button.is-transparent:hover {
+.button.is-transparent:not(:disabled, [disabled], .button.is-disabled):hover {
   background: var(--color-surface-hover);
 }
 
 .button.is-pill {
   border-radius: var(--radius-pill);
+}
+
+.button.is-raised {
+  border-radius: var(--radius-medium);
+  font-size: 100%;
+  background: #2c2c34;
+  box-shadow:
+    0 0 0 1px rgb(from #ccc r g b / 5%),
+    inset 0 1px 0 rgb(from #ccc r g b / 10%);
+  text-shadow: none;
+  border: 0;
+}
+
+.button.is-raised:not(:disabled, [disabled], .button.is-disabled):hover {
+  cursor: pointer;
+  background: linear-gradient(#a0a0a0a1, #2e2e2e);
+}
+
+.button.is-raised:active {
+  background: rgb(0 0 0 / 20%);
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 60%),
+    0 1px 0 rgb(255 255 255 / 10%);
 }

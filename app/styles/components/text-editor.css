@@ -1,0 +1,115 @@
+.editor-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  margin-block-end: var(--space-3);
+  border-radius: var(--radius-large);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.text-editor .editor-menu {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+.editor-menu-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.editor-menu-group + .editor-menu-group {
+  padding-inline-start: var(--space-2);
+}
+
+.editor-menu button.button {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+}
+
+.editor-menu .button[aria-pressed="true"] {
+  color: var(--color-text);
+  background: var(--color-surface-hover);
+  box-shadow: inset 0 0 0 1px var(--color-focus);
+}
+
+.text-editor [contenteditable="true"] {
+  min-height: 20rem;
+  border-radius: var(--radius-large);
+  padding: var(--space-2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.text-editor {
+  background: var(--color-background-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-large);
+}
+
+.editor-save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+.text-editor .tiptap ul {
+  list-style: disc;
+}
+
+.text-editor .tiptap ol {
+  list-style: decimal;
+}
+
+.text-editor .tiptap :is(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+
+:is(.text-editor .tiptap, .blog-post-body) code:not(pre > code) {
+  background: var(--color-background-2);
+  border-radius: var(--radius-small);
+  padding: var(--space-1);
+}
+
+:is(.text-editor .tiptap, .blog-post-body) pre {
+  padding: var(--space-4);
+  overflow: auto;
+  border-radius: var(--radius-large);
+  background: var(--color-background-2);
+}
+
+:is(.text-editor .tiptap, .blog-post-body) pre :is(.hljs-comment, .hljs-quote) {
+  color: light-dark(#57606a, #a2adbb);
+}
+
+:is(.text-editor .tiptap, .blog-post-body)
+  pre
+  :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal) {
+  color: light-dark(#a21642, #ff98b4);
+}
+
+:is(.text-editor .tiptap, .blog-post-body)
+  pre
+  :is(.hljs-string, .hljs-regexp, .hljs-addition) {
+  color: light-dark(#126140, #88d9ad);
+}
+
+:is(.text-editor .tiptap, .blog-post-body)
+  pre
+  :is(.hljs-number, [class~="hljs-built_in"], .hljs-attr, .hljs-type) {
+  color: light-dark(#0759a5, #91c6ff);
+}
+
+:is(.text-editor .tiptap, .blog-post-body)
+  pre
+  :is(.hljs-title, .hljs-function, .hljs-variable) {
+  color: light-dark(#6833a3, #d6adff);
+}

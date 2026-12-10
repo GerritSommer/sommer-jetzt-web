@@ -1,4 +1,4 @@
-.avatar img {
+.avatar svg {
   position: relative;
   border-radius: var(--radius-pill);
   object-fit: cover;
@@ -8,7 +8,24 @@
   box-shadow: 0 0 1px var(--color-avatar-shadow);
 }
 
-.avatar.is-medium img {
-  width: 1.5em;
-  height: 1.5em;
+.avatar.is-medium svg {
+  width: 1.75em;
+  height: 1.75em;
+}
+
+img.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  width: 1em;
+  height: 1em;
+
+  &.size-xl {
+    width: 3em;
+    height: 3em;
+  }
+
+  &.size-xxl {
+    width: 5em;
+    height: 5em;
+  }
 }

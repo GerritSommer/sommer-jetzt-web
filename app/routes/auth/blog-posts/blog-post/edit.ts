@@ -2,6 +2,7 @@ import Route from '@ember/routing/route';
 import type { ModelFrom } from '../../../../helpers/types/model-from';
 import BlogPostModel from '../../../../models/blog-post';
 import type { AuthBlogPostsBlogPostRouteModel } from '../blog-post';
+import type AuthBlogPostsBlogPostEditController from '../../../../controllers/auth/blog-posts/blog-post/edit';
 
 export default class AuthBlogPostsBlogPostEditRoute extends Route {
   model(): AuthBlogPostsBlogPostRouteModel {
@@ -10,6 +11,16 @@ export default class AuthBlogPostsBlogPostEditRoute extends Route {
     assertBlogPostModel(model);
 
     return model;
+  }
+
+  resetController(
+    controller: AuthBlogPostsBlogPostEditController,
+    isExiting: boolean,
+  ) {
+    if (isExiting) controller.saveFailed = false;
+    if (isExiting && controller.model.hasDirtyAttributes) {
+      controller.model.rollbackAttributes();
+    }
   }
 }
 

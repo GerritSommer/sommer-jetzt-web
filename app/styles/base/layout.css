@@ -14,8 +14,13 @@ header {
 main {
   grid-area: main;
   overflow-y: auto;
+  margin: 1em 0 0 1em;
 
-  /* background: var(--gunmetal-2); */
+  &.main-content {
+    max-width: 100rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 body > aside {
@@ -47,4 +52,5 @@ body:has(> aside) {
 
 .container {
   padding: var(--space-6);
+  margin-bottom: var(--space-4);
 }

@@ -7,5 +7,22 @@
   font-size: 0.9em;
   font-weight: bold;
   box-shadow: 0 -1px 0 0 var(--color-border);
-  color: var(--color-text-muted);
+  color: var(--color-text);
+
+  a:not(.is-active):hover,
+  a:not(.is-disabled):hover {
+    text-decoration: underline;
+  }
+
+  a.is-active {
+    color: var(--color-text-muted);
+  }
+
+  a.is-disabled:not(.is-active) {
+    color: var(--color-text-muted);
+  }
+
+  a.is-active,
+  a.is-disabled {
+  }
 }

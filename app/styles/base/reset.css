@@ -76,21 +76,20 @@ textarea,
 button {
   font: inherit;
   color: inherit;
-  border: none;
-  border-radius: 0;
+  border-color: transparent;
+  /* border-radius: 0; */
   background: none;
 }
 
 button,
 button:disabled {
   appearance: none;
-  border-radius: 0;
+  /* border-radius: 0; */
   text-align: inherit;
   background: none;
   box-shadow: none;
-  padding: 0;
   cursor: pointer;
-  border: none;
+  border-color: transparent;
   color: inherit;
   font: inherit;
 }

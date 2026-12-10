@@ -3,7 +3,8 @@
   padding: var(--space-3) var(--space-5);
 
   /* box-shadow: 0 1px 0 var(--color-border); */
-  background: var(--color-background-1);
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border-1);
 
   nav {
     display: flex;
@@ -44,7 +45,7 @@
 }
 
 .top-navigation > nav > ul {
-  font-size: 0.9em;
+  font-size: 1.1em;
   display: flex;
   gap: var(--space-4);
   align-items: center;
@@ -66,11 +67,11 @@
   }
 }
 
-.top-right-navigation .avatar img,
+/* .top-right-navigation .avatar img,
 .top-right-navigation .avatar svg {
   width: 2em;
   height: 2em;
-}
+} */
 
 .top-right-navigation > li button {
   display: flex;
