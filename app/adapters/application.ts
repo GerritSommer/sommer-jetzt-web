@@ -6,6 +6,7 @@ import type { HTTPMethod } from '@warp-drive/core-types/request';
 import { csrfHeaders } from '../utils/csrf';
 import { API_HOST, API_NAMESPACE } from '../utils/api';
 import type NotificationsService from 'ember-ui/services/notifications';
+import type RouterService from '@ember/routing/router-service';
 
 type QueryParams = Record<string, unknown> & {
   filter?: Record<string, string | string[]>;
@@ -35,6 +36,7 @@ type QueryParams = Record<string, unknown> & {
 
 export default class ApplicationAdapter extends JSONAPIAdapter {
   @service declare session: SessionService;
+  @service declare router: RouterService;
   @service declare notifications: NotificationsService;
 
   namespace = API_NAMESPACE;
@@ -48,6 +50,10 @@ export default class ApplicationAdapter extends JSONAPIAdapter {
         'error',
         'Your session has expired. Please login.',
       );
+    }
+
+    if (this.router.currentRouteName?.includes('private')) {
+      void this.session.invalidate();
     }
 
     return super.handleResponse(...args);

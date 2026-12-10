@@ -119,7 +119,7 @@ export default class NotificationsComponent extends Component {
               aria-atomic="true"
             >
               <span class="notification-type">{{notification.type}}</span>
-              <p>{{notification.message}}</p>
+              {{notification.message}}
             </div>
             <button
               type="button"
