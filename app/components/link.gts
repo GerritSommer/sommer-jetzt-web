@@ -2,17 +2,27 @@ import { LinkTo } from '@ember/routing';
 import type { TOC } from '@ember/component/template-only';
 import eq from 'ember-truth-helpers/helpers/eq';
 type LinkToArgs = {
+  /** Name of the destination route. */
   route: string;
   model?: unknown;
   models?: unknown[];
+  /** Requested query parameters. Currently not forwarded to `LinkTo`. */
   query?: Record<string, unknown>;
+  /** Requested disabled state. Currently not forwarded to `LinkTo`. */
   disabled?: boolean;
+  /** Requested active CSS class. Currently not forwarded to `LinkTo`. */
   activeClass?: string;
+  /** Requested active-route override. Currently not forwarded to `LinkTo`. */
   'current-when'?: string | boolean;
+  /** Requested default click handling. Currently not forwarded to `LinkTo`. */
   preventDefault?: boolean;
+  /** Requested replacement of the current history entry. Currently not forwarded to `LinkTo`. */
   replace?: boolean;
+  /** Requested tag override. The component currently renders an anchor. */
   tagName?: string;
+  /** Visual variant for button styling. */
   variant?: 'primary';
+  /** Set to `button` to apply button styling while keeping link behavior. */
   type?: 'button';
 };
 

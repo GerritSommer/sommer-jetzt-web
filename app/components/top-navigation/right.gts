@@ -15,6 +15,7 @@ interface TopNavigationRightSignature {
   Blocks: { trigger: [] };
 }
 
+/** Renders theme and account controls for the current session. */
 export default class TopNavigationRightComponent extends Component<TopNavigationRightSignature> {
   @service declare session: SessionService;
   @service declare current: CurrentService;

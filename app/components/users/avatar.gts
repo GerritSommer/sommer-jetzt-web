@@ -6,6 +6,7 @@ import IconsPerson from 'ember-ui/components/icons/person';
 interface UsersAvatarSignature {
   Element: HTMLElement;
   Args: {
+    /** User whose avatar is shown. Falls back to a generic icon if no avatar URL is available. */
     user?: UserModel;
   };
 }

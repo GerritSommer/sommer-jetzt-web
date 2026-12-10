@@ -27,6 +27,7 @@ interface DrawerPointerEvent extends PointerEvent {
   currentTarget: HTMLElement;
 }
 
+/** Bottom drawer with native popover dismissal and a draggable handle. */
 export default class UiDrawer extends Component<UiDrawerSignature> {
   drawerId = `drawer-${guidFor(this)}`;
 

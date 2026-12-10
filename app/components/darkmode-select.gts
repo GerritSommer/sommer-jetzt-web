@@ -21,6 +21,7 @@ interface ThemeOption {
   description: string;
 }
 
+/** Lets the user choose a light, dark, or system theme. */
 export default class DarkmodeSelectComponent extends Component<DarkmodeSelectSignature> {
   @service declare theme: ThemeService;
 

@@ -13,10 +13,12 @@ import eq from 'ember-truth-helpers/helpers/eq';
 export interface TablePaginationComponentSignature {
   Element: HTMLElement;
   Args: {
+    /** Collection metadata containing the current page, page size, and total records. */
     meta: DataArrayMeta;
   };
 }
 
+/** Builds previous, next, and numbered links using the current route's query parameters. */
 export default class TablePaginationComponent extends Component<TablePaginationComponentSignature> {
   <template>
     {{! Showing 1 to 10 of 97 results }}

@@ -5,6 +5,7 @@ import type CurrentService from '../services/current';
 import { LinkTo } from '@ember/routing';
 import Right from './top-navigation/right';
 
+/** Renders the main navigation and shows authenticated destinations when signed in. */
 export default class TopNavigationComponent extends Component {
   <template>
     <header class="top-navigation">

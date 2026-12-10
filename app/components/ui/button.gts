@@ -2,8 +2,8 @@ import Component from '@glimmer/component';
 import OrHelper from 'ember-truth-helpers/helpers/or';
 
 export interface UiButtonSignature {
-  // The arguments accepted by the component
   Args: {
+    /** Value passed to the native button type. Defaults to `button`. */
     type?: 'button' | 'password' | 'submit' | 'search';
   };
   // Any blocks yielded by the component

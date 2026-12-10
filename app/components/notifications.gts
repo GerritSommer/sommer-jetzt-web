@@ -13,6 +13,7 @@ interface PresentedNotification extends Notification {
   isDismissing: boolean;
 }
 
+/** Displays notifications from the notification service and handles their dismissal. */
 export default class NotificationsComponent extends Component {
   @service declare notifications: NotificationsService;
 

@@ -29,7 +29,9 @@ export type InputType =
 interface FormsInputSignature {
   Element: HTMLInputElement;
   Args: {
+    /** Current input value. Pass a writable binding to receive edits. */
     value?: string | null;
+    /** Native input type. Defaults to `text`. */
     type?: InputType;
   };
 }

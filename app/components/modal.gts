@@ -2,6 +2,7 @@ import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import modalHelper from '../modifiers/modal-helper';
 
+/** Native modal dialog controlled by the caller. */
 export default class ModalComponent extends Component<ModalSignature> {
   <template>
     <dialog
@@ -30,7 +31,9 @@ export interface ModalSignature {
     default: [ModalComponent['closeModal']];
   };
   Args: {
+    /** Called when content invokes the yielded close action. */
     closeModal: () => void;
+    /** Whether the dialog is shown as a modal. */
     isModalOpen: boolean;
   };
 }

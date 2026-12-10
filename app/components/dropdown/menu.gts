@@ -4,8 +4,11 @@ import { cached } from '@glimmer/tracking';
 
 export interface DropdownMenuSignature {
   Args: {
+    /** Accessible name for the default trigger and fallback visible label. */
     label?: string;
-    placement?: string; // e.g. 'bottom-start'
+    /** Requested placement, such as `bottom-start`. Currently unused. */
+    placement?: string;
+    /** Requested disabled state. Currently unused. */
     disabled?: boolean;
   };
   Blocks: {
@@ -16,6 +19,7 @@ export interface DropdownMenuSignature {
   Element: HTMLButtonElement;
 }
 
+/** Native popover that supports a custom trigger or an icon with an accessible label. */
 export default class DropdownMenuComponent extends Component<DropdownMenuSignature> {
   @cached
   get triggerId() {

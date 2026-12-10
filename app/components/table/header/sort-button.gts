@@ -9,7 +9,9 @@ import IconsChevronUp from 'ember-ui/components/icons/chevron-up';
 export interface TableHeaderSortButtonComponentSignature {
   Element: HTMLAnchorElement;
   Args: {
+    /** Field to sort by when the link is activated. */
     property: string;
+    /** Current sort field and direction, used to determine the next direction. */
     sort: DataArrayMeta['sort'];
   };
 }

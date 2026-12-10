@@ -7,6 +7,7 @@ import Input from '../forms/input';
 import { on } from '@ember/modifier';
 import type AccountService from '../../services/account';
 
+/** Manages password validation, submission, and feedback in an account dialog. */
 export default class UsersChangePasswordModalComponent extends Component<UsersChangePasswordModalComponentSignature> {
   @service declare account: AccountService;
 

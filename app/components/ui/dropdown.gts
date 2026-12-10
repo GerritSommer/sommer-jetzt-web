@@ -5,8 +5,8 @@ import { action } from '@ember/object';
 import { on } from '@ember/modifier';
 
 export interface UiDropdownSignature {
-  // The arguments accepted by the component
   Args: {
+    /** Visible label for the default trigger. Ignored with a custom trigger. */
     label?: string;
   };
   // Any blocks yielded by the component
