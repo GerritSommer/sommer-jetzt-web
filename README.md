@@ -1,7 +1,6 @@
-# ember-ui
+# Sommer Jetzt Web
 
-This README outlines the details of collaborating on this Ember application.
-A short introduction of this app could easily go here.
+Ember frontend for the standalone `sommer-jetzt-api` Rails service.
 
 ## Prerequisites
 
@@ -14,14 +13,23 @@ You will need the following things properly installed on your computer.
 ## Installation
 
 - `git clone <repository-url>` this repository
-- `cd ember-ui`
-- `npm install`
+- `cd sommer-jetzt-web`
+- `npm ci`
 
 ## Running / Development
 
-- `npm run start`
-- Visit your app at [http://localhost:4200](http://localhost:4200).
-- Visit your tests at [http://localhost:4200/tests](http://localhost:4200/tests).
+Generate a local HTTPS certificate with [mkcert](https://github.com/FiloSottile/mkcert).
+Run `mkcert -install` once if your machine does not already trust its local CA.
+
+```sh
+mkdir -p ssl
+mkcert -cert-file ssl/server.crt -key-file ssl/server.key localhost 127.0.0.1 ::1
+npm run start
+```
+
+Open [https://localhost:4200](https://localhost:4200).
+Start Rails separately at `https://localhost:3000`. Keep the generated TLS
+files and local environment overrides outside Git.
 
 ### Code Generators
 
@@ -51,8 +59,8 @@ Configure the Rails API's `FRONTEND_ORIGINS` to include the frontend origin.
 The client captures CSRF tokens from API response headers when the API cookie
 is not readable from the frontend hostname.
 
-See the [production rollout checklist](../../services/rails_api/deploy/README.md)
-for migrations, proxy limits, secret rotation, and scheduled cleanup.
+See `deploy/README.md` in the `sommer-jetzt-api` repository for the backend
+rollout checklist.
 
 ## Further Reading / Useful Links
 

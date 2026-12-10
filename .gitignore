@@ -18,3 +18,14 @@
 
 # broccoli-debug
 /DEBUG/
+
+# Local configuration and TLS material
+/.env*
+!/.env.example
+/.aws/
+/ssl/
+*.key
+*.pem
+*.p12
+*.pfx
+.DS_Store
