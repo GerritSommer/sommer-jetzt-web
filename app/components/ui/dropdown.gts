@@ -1,8 +1,6 @@
 import Component from '@glimmer/component';
 import { guidFor } from '@ember/object/internals';
 import UiButton from 'ember-ui/components/ui/button';
-import { action } from '@ember/object';
-import { on } from '@ember/modifier';
 
 export interface UiDropdownSignature {
   Args: {
@@ -11,21 +9,17 @@ export interface UiDropdownSignature {
   };
   // Any blocks yielded by the component
   Blocks: {
-    menu: [];
+    menu: [dropdownMenuID: string];
     trigger: [dropdownMenuID: string];
   };
   // The element to which `...attributes` is applied in the component template
   Element: null;
 }
 
+/** Native popover with a default or custom trigger and opt-in dismissal controls. */
 export default class UiDropdown extends Component<UiDropdownSignature> {
   get dropdownMenuID() {
     return `dropdown-menu-${guidFor(this)}`;
-  }
-
-  @action
-  closeMenu(event: MouseEvent & { currentTarget: HTMLElement }) {
-    event.currentTarget.hidePopover();
   }
 
   <template>
@@ -36,14 +30,9 @@ export default class UiDropdown extends Component<UiDropdownSignature> {
         {{@label}}
       </UiButton>
     {{/if}}
-    <menu
-      id={{this.dropdownMenuID}}
-      popover
-      class="dropdown-menu"
-      {{on "click" this.closeMenu}}
-    >
+    <menu id={{this.dropdownMenuID}} popover class="dropdown-menu">
       <div class="dropdown-menu-content">
-        {{yield to="menu"}}
+        {{yield this.dropdownMenuID to="menu"}}
       </div>
     </menu>
   </template>

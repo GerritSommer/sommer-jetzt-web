@@ -19,13 +19,20 @@ interface DropdownSignature {
       Dropdown
     </h3>
     <UiDropdown @label="Toggle dropdown">
-      <:menu>
+      <:menu as |popoverId|>
         <ul>
           <li>item</li>
           <li>item</li>
           <li>item</li>
           <li>item</li>
         </ul>
+        <button
+          type="button"
+          popovertarget={{popoverId}}
+          popovertargetaction="hide"
+        >
+          Close
+        </button>
       </:menu>
     </UiDropdown>
 
