@@ -1,71 +1,57 @@
 # Sommer Jetzt Web
 
-Ember frontend for the standalone `sommer-jetzt-api` Rails service.
+Sommer Jetzt is a personal site with a signed-in workspace for writing blog
+posts and managing user accounts. The blog editor uses Tiptap for rich text
+and highlighted code blocks. The read view displays HTML sanitized by the API.
 
-## Prerequisites
+This is the Ember frontend. The separate `sommer-jetzt-api` Rails service handles
+sign-in, permissions, and persistence.
 
-You will need the following things properly installed on your computer.
+## Local setup
 
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/) (with npm)
-- [Google Chrome](https://google.com/chrome/)
+Use Node.js 22 or 24, npm, and [mkcert](https://github.com/FiloSottile/mkcert).
+Start the Rails API using its README and confirm that
+[https://localhost:3000/up](https://localhost:3000/up) responds.
 
-## Installation
-
-- `git clone <repository-url>` this repository
-- `cd sommer-jetzt-web`
-- `npm ci`
-
-## Running / Development
-
-Generate a local HTTPS certificate with [mkcert](https://github.com/FiloSottile/mkcert).
-Run `mkcert -install` once if your machine does not already trust its local CA.
+From the root of this checkout:
 
 ```sh
+npm ci
+mkcert -install
 mkdir -p ssl
 mkcert -cert-file ssl/server.crt -key-file ssl/server.key localhost 127.0.0.1 ::1
 npm run start
 ```
 
-Open [https://localhost:4200](https://localhost:4200).
-Start Rails separately at `https://localhost:3000`. Keep the generated TLS
-files and local environment overrides outside Git.
+Run `mkcert -install` once per machine. Open
+[https://localhost:4200](https://localhost:4200) and sign in with the development
+account set up in Rails. The public home page and the design gallery at
+`/design/components` are accessible without signing in.
 
-### Code Generators
+The app defaults to `https://localhost:3000/api` in development. To use a
+different API, set `EMBER_API_HOST` to its origin before starting Vite. Leave
+`/api` off the value because the frontend adds it. Set Rails' `FRONTEND_ORIGINS`
+to include the frontend's exact HTTPS origin.
 
-Make use of the many generators for code, try `npm exec ember help generate` for more details
+## Checks
 
-### Running Tests
+```sh
+npm run lint
+npm test
+npm run build
+```
 
-- `npm run test`
+`npm test` uses headless Chrome via Testem. `npm run build` writes the production
+bundle to `dist/`.
 
-### Linting
+## Deployment
 
-- `npm run lint`
-- `npm run lint:fix`
+Serve `dist/` over HTTPS with an SPA fallback to `index.html`. With a
+same-origin deployment, leave `EMBER_API_HOST` unset and proxy `/api` to Rails
+before applying the SPA fallback. For a separate API origin, build with
+`EMBER_API_HOST=https://api.example.com npm run build` and configure the
+frontend origin in Rails.
 
-### Building
-
-- `npm exec vite build --mode development` (development)
-- `npm run build` (production)
-
-### Deploying
-
-Build with `EMBER_API_HOST=https://api.example.com npm run build` when the API
-uses another origin. Omit `EMBER_API_HOST` for a same-origin API at `/api`.
-The development default remains `https://localhost:3000`.
-Serve `dist/` over HTTPS with an SPA fallback to `index.html`.
-Configure the Rails API's `FRONTEND_ORIGINS` to include the frontend origin.
-The client captures CSRF tokens from API response headers when the API cookie
-is not readable from the frontend hostname.
-
-See `deploy/README.md` in the `sommer-jetzt-api` repository for the backend
-rollout checklist.
-
-## Further Reading / Useful Links
-
-- [ember.js](https://emberjs.com/)
-- [Vite](https://vite.dev)
-- Development Browser Extensions
-  - [ember inspector for chrome](https://chrome.google.com/webstore/detail/ember-inspector/bmdblncegkenkacieihfhpjfppoconhi)
-  - [ember inspector for firefox](https://addons.mozilla.org/en-US/firefox/addon/ember-inspector/)
+Frontend build settings are public. Keep credentials and local TLS keys out
+of Git. See `deploy/README.md` in `sommer-jetzt-api` for the backend rollout
+checklist. The frontend is released under the [MIT License](LICENSE).
