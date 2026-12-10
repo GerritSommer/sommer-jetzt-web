@@ -43,9 +43,22 @@
 article.blog-post {
   margin: 1em 2em;
 
-  & h1,
+  p {
+    line-height: 3;
+  }
+
+  h1 {
+    padding-bottom: var(--space-2);
+    color: var(--color-logo);
+  }
+
+  .description {
+    margin-bottom: var(--space-12);
+    margin-left: 0;
+  }
+
   h2,
   h3 {
-    color: var(--color-logo);
+    color: rgb(from var(--color-logo) r g b / 75%);
   }
 }

@@ -38,6 +38,10 @@
   margin-right: var(--space-6);
 }
 
+.mb-6 {
+  margin-bottom: var(--space-6);
+}
+
 .max-w-80 {
   max-width: 80rem;
 }

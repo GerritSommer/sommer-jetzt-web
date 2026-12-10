@@ -14,8 +14,6 @@ const BlogPostIndex: TOC<{ Args: { model: BlogPostModel } }> = <template>
   <main class="main-content">
     <article class="blog-post" data-test-blog-post>
       <h1>{{@model.title}}</h1>
-      <LinkTo @route="auth.blog-posts.blog-post.edit" @model={{@model}}>Edit
-        post</LinkTo>
       <p class="description">{{@model.description}}</p>
       <div
         class="blog-post-body"
@@ -24,6 +22,9 @@ const BlogPostIndex: TOC<{ Args: { model: BlogPostModel } }> = <template>
       >
         {{renderPostBody @model.bodyHtml}}
       </div>
+      <LinkTo @route="auth.blog-posts.blog-post.edit" @model={{@model}}>
+        Edit post
+      </LinkTo>
     </article>
   </main>
 </template>;
