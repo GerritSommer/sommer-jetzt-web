@@ -1,8 +1,8 @@
+@import "./base/reset.css";
 @import "./base/tokens.css";
 @import "./base/colors.css";
 @import "./base/theme.css";
 @import "./base/typography.css";
-@import "./base/reset.css";
 @import "./base/layout.css";
 @import "./base/input.css";
 @import "./base/button.css";
