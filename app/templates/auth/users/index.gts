@@ -4,7 +4,6 @@ import SortButton from '../../../components/table/header/sort-button';
 import Avatar from '../../../components/users/avatar';
 import Pagination from '../../../components/table/pagination';
 import Input from '../../../components/forms/input';
-import UiDropdown from 'ember-ui/components/ui/dropdown';
 import { hash } from '@ember/helper';
 import DropdownMenu from 'ember-ui/components/dropdown/menu';
 import IconsKebab from 'ember-ui/components/icons/kebab';
@@ -44,6 +43,7 @@ const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
         @value={{@controller.search}}
         class="min-w-96 input"
         placeholder="Search"
+        aria-label="Search users"
       />
       <DropdownMenu class="is-pill">
         <:label>
@@ -167,13 +167,19 @@ const AuthUsersIndexTemplate: TOC<AuthUsersIndexTemplateSignature> = <template>
                   {{@controller.formatDate user.createdAt}}
                 </div>
               </td>
-              <th>
-                <DropdownMenu @label="actions" class="is-text">
+              <th class="is-right-aligned">
+                <DropdownMenu @label="actions {{user.name}}" class="is-text">
                   <:label>
-                    <IconsKebab />
+                    <IconsKebab height="1em" width="1em" />
                   </:label>
                   <:menu>
-                    menu
+                    <ul>
+                      <li>
+                        <button class="dropdown-button" type="button">
+                          option 1
+                        </button>
+                      </li>
+                    </ul>
                   </:menu>
                 </DropdownMenu>
               </th>

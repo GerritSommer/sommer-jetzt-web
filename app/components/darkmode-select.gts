@@ -71,11 +71,11 @@ export default class DarkmodeSelectComponent extends Component<DarkmodeSelectSig
     >
       <:label>
         {{#if (eq this.theme.preference "dark")}}
-          <IconsMoon class="is-medium" />
+          <IconsMoon class="text-size-md" />
         {{else if (eq this.theme.preference "light")}}
-          <IconsSun class="is-medium" />
+          <IconsSun class="text-size-md" />
         {{else}}
-          <IconsComputer class="is-medium" />
+          <IconsComputer class="text-size-md" />
         {{/if}}
       </:label>
 
@@ -97,11 +97,11 @@ export default class DarkmodeSelectComponent extends Component<DarkmodeSelectSig
               >
                 <span class="darkmode-select-option-icon">
                   {{#if (eq option.value "dark")}}
-                    <IconsMoon class="text-md" />
+                    <IconsMoon class="text-size-md" />
                   {{else if (eq option.value "light")}}
-                    <IconsSun class="text-md" />
+                    <IconsSun class="text-size-md" />
                   {{else}}
-                    <IconsComputer class="text-md" />
+                    <IconsComputer class="text-size-md" />
                   {{/if}}
                 </span>
                 <span class="darkmode-select-option-body">

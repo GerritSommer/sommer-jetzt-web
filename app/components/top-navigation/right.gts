@@ -36,7 +36,7 @@ export default class TopNavigationRightComponent extends Component<TopNavigation
         <DarkmodeSelect />
       </li>
       <li>
-        <DropdownMenu class="is-text" @label="user menu">
+        <DropdownMenu class="is-text is-icon-only" @label="user menu">
           <:label>
             <UsersAvatar @user={{this.current.user}} class="is-medium" />
           </:label>

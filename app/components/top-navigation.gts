@@ -7,6 +7,8 @@ import Right from './top-navigation/right';
 
 /** Renders the main navigation and shows authenticated destinations when signed in. */
 export default class TopNavigationComponent extends Component {
+  @service declare session: SessionService;
+
   <template>
     <header class="top-navigation">
       <nav aria-label="settings navigation">
@@ -23,33 +25,50 @@ export default class TopNavigationComponent extends Component {
         <ul>
           <li>
             <LinkTo
-              @route="auth"
+              @route="application"
               @activeClass="is-active"
-              @current-when="auth.index"
+              @current-when="index.index"
             >
-              Admin
+              Home
             </LinkTo>
           </li>
-          <li>
-            <LinkTo @route="auth.users" @activeClass="is-active">
-              Users
-            </LinkTo>
-          </li>
-          <li>
-            <LinkTo @route="auth.blog-posts" @activeClass="is-active">
-              Blog
-            </LinkTo>
-          </li>
-          <li>
-            <LinkTo @route="design.colors" @activeClass="is-active">
-              Design colors
-            </LinkTo>
-          </li>
-          <li>
-            <LinkTo @route="design.components" @activeClass="is-active">
-              Components
-            </LinkTo>
-          </li>
+          {{#if this.session.isAuthenticated}}
+            <li>
+              <LinkTo
+                @route="auth"
+                @activeClass="is-active"
+                @current-when="auth.index"
+              >
+                Admin
+              </LinkTo>
+            </li>
+            <li>
+              <LinkTo @route="auth.users" @activeClass="is-active">
+                Users
+              </LinkTo>
+            </li>
+            <li>
+              <LinkTo @route="auth.blog-posts" @activeClass="is-active">
+                Blog
+              </LinkTo>
+            </li>
+            <li>
+              <LinkTo @route="design.colors" @activeClass="is-active">
+                Design colors
+              </LinkTo>
+            </li>
+            <li>
+              <LinkTo @route="design.components" @activeClass="is-active">
+                Components
+              </LinkTo>
+            </li>
+          {{else}}
+            <li>
+              <LinkTo @route="design.components" @activeClass="is-active">
+                Components
+              </LinkTo>
+            </li>
+          {{/if}}
         </ul>
         <Right />
       </nav>
